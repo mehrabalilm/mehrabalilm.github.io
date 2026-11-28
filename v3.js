@@ -27,10 +27,10 @@ function prayerStrip(){
   try{
     var city=getCity(), n=nextPrayerInfo(city).nx, s=npState();
     var tm=fmtT(n.d,city[3]);
-    var act = s==='on' ? '<span>🔔 التنبيه شغّال، يصلك حتى والتطبيق مقفول</span><button class="nplnk" onclick="npTest()">جرّب تنبيه الآن</button>'
+    var act = s==='on' ? '<button class="nplnk" onclick="npTest()">🔔 جرّب التنبيه</button>'
       : s==='denied' ? '<span>الإشعارات محظورة لهذا الموقع، فعّلها من إعدادات المتصفح</span>'
       : s==='unsupported' ? '<span>لتصلك التنبيهات والتطبيق مقفول: ثبّت الموقع على الشاشة الرئيسية</span>'
-      : '<button class="npbtn" onclick="npEnable()">🔔 فعّل تنبيه الأذان</button><span>يصلك حتى والتطبيق مقفول</span>';
+      : '<button class="npbtn" onclick="npEnable()">🔔 فعّل تنبيه الأذان</button>';
     return `<div class="npstrip" id="npstrip"><div class="npi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC.prayer}</svg></div><div class="npt"><div class="npl">الصلاة القادمة · ${city[0]}</div><div class="npn ruqaa">${n.n} · ${tm}</div><div class="npb">${act}</div></div><div class="npc" id="npcd">--:--:--</div></div>`;
   }catch(e){return ''}
 }
