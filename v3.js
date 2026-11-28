@@ -442,3 +442,125 @@ function setNav(r){
   /* wait ~3s after the page loads, then show if Chrome has offered install */
   setTimeout(function(){ show(); window.addEventListener('beforeinstallprompt',function(){ setTimeout(show,300); }); },3000);
 })();
+
+/* ===== اسألِ المحراب: AI assistant (tajweed + religion only) ===== */
+(function(){
+  var API='https://mehrab-ask.hamodedarwish86.workers.dev/ask';
+  var st=document.createElement('style'); st.textContent=`
+.askcard{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:14px 16px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(145deg,rgba(212,175,55,.14),rgba(8,30,24,.85));box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;color:var(--ink);width:100%;font:inherit;text-align:right}
+.askcard .ai{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(240,210,122,.55);display:flex;align-items:center;justify-content:center;color:var(--gold2);flex:none;background:rgba(0,0,0,.2);font-size:20px}
+.askcard .at{flex:1;min-width:0}.askcard .an{font-size:18px;color:var(--gold2);line-height:1.5}.askcard .as{font-size:12.5px;color:var(--ink-faint,#9db8ac)}
+.askov{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:var(--bg,#050f0c);color:var(--ink);animation:askin .25s ease}
+@keyframes askin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.askh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid var(--border)}
+.askh b{flex:1;font-size:19px;color:var(--gold2);font-weight:400}
+.askh button{background:none;border:0;color:var(--ink);font-size:26px;line-height:1;padding:4px 8px;cursor:pointer}
+.askmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.askm{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.9;font-size:16px;word-wrap:break-word}
+.askm.u{align-self:flex-start;background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1b1305;border-bottom-right-radius:6px}
+.askm.a{align-self:flex-end;background:var(--card2,#143229);border:1px solid var(--border);border-bottom-left-radius:6px}
+.askm.a b{color:var(--gold2);font-weight:600}
+.askm.e{align-self:center;background:rgba(240,178,122,.12);border:1px solid rgba(240,178,122,.4);color:#f0b27a;font-size:14.5px}
+.askm.t{align-self:flex-end;color:var(--ink-dim,#bdb7a0)}
+.askchips{display:flex;flex-direction:column;gap:8px;margin:auto 0}
+.askchips .hint{text-align:center;color:var(--ink-dim,#bdb7a0);font-size:15px;margin-bottom:4px}
+.askchip{border:1px solid var(--border);background:var(--card,#0f261f);color:var(--ink);border-radius:16px;padding:11px 14px;font:inherit;font-size:15px;text-align:right;cursor:pointer}
+.askf{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--bg2,#0a1c16)}
+.askf textarea{flex:1;resize:none;max-height:110px;min-height:44px;border-radius:16px;border:1px solid var(--border);background:var(--card,#0f261f);color:var(--ink);padding:10px 14px;font:inherit;font-size:16px;line-height:1.6}
+.askf button{border:0;border-radius:50%;width:46px;height:46px;flex:none;background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1b1305;font-size:20px;cursor:pointer}
+.askf button:disabled{opacity:.45}
+`; document.head.appendChild(st);
+  var busy=false;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function fmt(s){ return esc(s).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[\*\-]\s+/gm,'• ').replace(/\n/g,'<br>'); }
+  function add(cls,html){ var m=document.createElement('div'); m.className='askm '+cls; m.innerHTML=html; var box=document.getElementById('askmsgs'); box.appendChild(m); box.scrollTop=box.scrollHeight; return m; }
+  function clearChips(){ var c=document.getElementById('askchips'); if(c) c.remove(); }
+  async function send(q){
+    q=(q||'').trim(); if(!q||busy) return; busy=true; clearChips();
+    var btn=document.getElementById('asksend'); if(btn) btn.disabled=true;
+    add('u',esc(q)); var t=add('t','…جاري الكتابة');
+    var msg='';
+    try{
+      var r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})});
+      var j={}; try{ j=await r.json(); }catch(e){}
+      if(r.ok&&j.a){ t.remove(); add('a',fmt(j.a)); }
+      else{
+        t.remove();
+        msg = j.error==='limit_ip' ? 'وصلت للحد اليومي من الأسئلة، جرّب غداً بإذن الله' : j.error==='limit_all' ? 'المساعد وصل لحدّه اليومي، جرّب غداً بإذن الله' : 'تعذّرت الإجابة الآن، جرّب مرة أخرى';
+        add('e',msg);
+      }
+    }catch(e){ t.remove(); add('e','تعذّر الاتصال بالإنترنت، جرّب مرة أخرى'); }
+    busy=false; if(btn) btn.disabled=false;
+    var ta=document.getElementById('askin'); if(ta) ta.focus();
+  }
+  function close(fromPop){
+    var o=document.getElementById('askov'); if(o) o.remove();
+    document.body.style.overflow='';
+    if(!fromPop&&history.state&&history.state.ask) history.back();
+  }
+  window.openAsk=function(){
+    if(document.getElementById('askov')) return;
+    var o=document.createElement('div'); o.className='askov'; o.id='askov';
+    o.innerHTML='<div class="askh"><b>اسألِ المحراب</b><button aria-label="إغلاق" id="askx">×</button></div>'
+      +'<div class="askmsgs" id="askmsgs"><div class="askchips" id="askchips"><div class="hint">اسأل عن التجويد أو الدين</div>'
+      +'<button class="askchip">ما حكم النون الساكنة إذا جاء بعدها باء؟</button>'
+      +'<button class="askchip">ما الفرق بين المد المتصل والمنفصل؟</button>'
+      +'<button class="askchip">كم عدد أركان الإسلام؟</button></div></div>'
+      +'<div class="askf"><textarea id="askin" rows="1" maxlength="400" placeholder="اكتب سؤالك"></textarea><button id="asksend" aria-label="إرسال">➤</button></div>';
+    document.body.appendChild(o); document.body.style.overflow='hidden';
+    try{ history.pushState({ask:1},''); }catch(e){}
+    o.querySelector('#askx').onclick=function(){ close(false); };
+    o.querySelectorAll('.askchip').forEach(function(c){ c.onclick=function(){ send(c.textContent); }; });
+    var ta=o.querySelector('#askin'), b=o.querySelector('#asksend');
+    b.onclick=function(){ var v=ta.value; ta.value=''; ta.style.height=''; send(v); };
+    ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); b.click(); } });
+    ta.addEventListener('input',function(){ ta.style.height='auto'; ta.style.height=Math.min(110,ta.scrollHeight)+'px'; });
+  };
+  window.addEventListener('popstate',function(){ if(document.getElementById('askov')) close(true); });
+  function card(){
+    var s=document.getElementById('npstrip'); if(!s||document.getElementById('askcard')) return;
+    var b=document.createElement('button'); b.className='askcard'; b.id='askcard'; b.onclick=window.openAsk;
+    b.innerHTML='<div class="ai">✦</div><div class="at"><div class="an">اسألِ المحراب</div><div class="as">مساعد للتجويد والدين</div></div>';
+    s.parentNode.insertBefore(b,s.nextSibling);
+  }
+  var _vH=window.vHome;
+  if(typeof _vH==='function') window.vHome=function(){ var r=_vH.apply(this,arguments); try{card()}catch(e){} return r; };
+  try{ card(); }catch(e){}
+})();
+
+/* one-time notice for the new assistant, then a refresh hint if an update is waiting */
+(function(){
+  var V='29nov-ask';
+  try{
+    if(localStorage.getItem('mal_ask')===V) return;
+    if(!localStorage.getItem('mal_upd')){ localStorage.setItem('mal_ask',V); return; }
+    function show(){
+      if(localStorage.getItem('mal_ask')===V||document.querySelector('.upd')) return;
+      var d=document.createElement('div');d.className='upd';
+      d.innerHTML='<div class="upd-c"><div class="upd-t">✨ جديد: اسألِ المحراب</div><div class="upd-s">مساعد يجيبك عن أسئلة التجويد والدين، من كتب التجويد المعتمدة.</div><button type="button">جرّبه الآن</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">لاحقاً</button></div>';
+      var bs=d.querySelectorAll('button');
+      bs[0].onclick=function(){localStorage.setItem('mal_ask',V);d.remove();try{window.openAsk()}catch(e){}};
+      bs[1].onclick=function(){localStorage.setItem('mal_ask',V);d.remove();};
+      document.body.appendChild(d);
+    }
+    setTimeout(show,1200);
+  }catch(e){}
+})();
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var shown=false;
+  function banner(){
+    if(shown||document.getElementById('updhint')) return; shown=true;
+    var b=document.createElement('div'); b.id='updhint';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:95;background:#143229;border:1px solid #c9a227;color:#f4ecd0;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    b.innerHTML='<span style="flex:1">يوجد تحديث جديد، حدّث الصفحة لرؤيته</span><button type="button" style="border:0;border-radius:12px;padding:8px 16px;background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1b1305;font:inherit;cursor:pointer">تحديث</button>';
+    b.querySelector('button').onclick=function(){ location.reload(); };
+    document.body.appendChild(b);
+  }
+  function watch(w){ if(!w) return; w.addEventListener('statechange',function(){ if(w.state==='installed'&&navigator.serviceWorker.controller) setTimeout(banner,4000); }); }
+  navigator.serviceWorker.getRegistration().then(function(r){
+    if(!r) return;
+    if(r.waiting) setTimeout(banner,4000);
+    r.addEventListener('updatefound',function(){ watch(r.installing); });
+  }).catch(function(){});
+})();
