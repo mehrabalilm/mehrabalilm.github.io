@@ -1,4 +1,27 @@
 /* Mehrab Al-Ilm v3 redesign layer (loaded after the main app script) */
+
+/* Tuhfa: abwab regrouped to match the edition of Sheikh Muhammad Tamim Al-Zoabi (10 abwab) */
+(function(){try{
+  var T=CONTENT.tuhfa_lessons; if(!T||T.length!==11) return;
+  var o={}; T.forEach(function(l){o[l.id]=l});
+  var gh=function(q){return /غنة|المشددتين/.test(q.q)};
+  var q5=o[5].quiz||[];
+  var ex5=o[5].explanation||'', cut=ex5.indexOf('وللميم الساكنة');
+  var exA=cut>0?ex5.slice(0,cut).trim():ex5, exB=cut>0?ex5.slice(cut).trim():ex5;
+  var N=[
+   {id:1,title:'المقدمة',range:[1,5],explanation:o[1].explanation,quiz:o[1].quiz},
+   {id:2,title:'أحكام النون الساكنة والتنوين',range:[6,16],explanation:[o[2],o[3],o[4]].map(function(l){return l.explanation}).join('<br><br>'),quiz:[].concat(o[2].quiz,o[3].quiz,o[4].quiz)},
+   {id:3,title:'أحكام النون والميم المشددتين',range:[17,17],explanation:exA,quiz:q5.filter(gh)},
+   {id:4,title:'أحكام الميم الساكنة',range:[18,23],explanation:exB,quiz:q5.filter(function(q){return !gh(q)})},
+   {id:5,title:'حكم لام «أل» ولام الفعل',range:[24,29],explanation:o[6].explanation,quiz:o[6].quiz},
+   {id:6,title:'المثلان والمتقاربان والمتجانسان',range:[30,34],explanation:o[7].explanation,quiz:o[7].quiz},
+   {id:7,title:'أقسام المد',range:[35,41],explanation:o[8].explanation,quiz:o[8].quiz},
+   {id:8,title:'أحكام المد',range:[42,47],explanation:o[9].explanation,quiz:o[9].quiz},
+   {id:9,title:'أقسام المد اللازم',range:[48,57],explanation:o[10].explanation,quiz:o[10].quiz},
+   {id:10,title:'الخاتمة',range:[58,61],explanation:o[11].explanation,quiz:o[11].quiz}
+  ];
+  T.length=0; N.forEach(function(l){T.push(l)});
+}catch(e){console.error('tuhfa regroup',e)}})();
 (function(){
 var st=document.createElement('style');st.id='v3css';st.textContent=`
 /* ================= v3 redesign layer ================= */
@@ -150,7 +173,7 @@ const IC={
 };
 const ico=k=>`<div class="ibadge"><svg viewBox="0 0 24 24">${IC[k]}</svg></div>`;
 const SECTIONS={
- tuhfa:{h:'#/tuhfa',t:'تحفة الأطفال',d:'٦١ بيتاً بالشرح والصوت والاختبار',full:'متن الجمزوري في أحكام النون الساكنة والتنوين والمدود، مقسّم إلى دروس بالشرح المبسط والاختبار والصوت',s:'١١ درساً'},
+ tuhfa:{h:'#/tuhfa',t:'تحفة الأطفال',d:'٦١ بيتاً بالشرح والصوت والاختبار',full:'متن الجمزوري في أحكام النون الساكنة والتنوين والمدود، مقسّم إلى دروس بالشرح المبسط والاختبار والصوت',s:'١٠ أبواب'},
  jaz:{h:'#/jaz',t:'المقدمة الجزرية',d:'متن ابن الجزري بالنص المحقق والصوت',full:'متن الإمام ابن الجزري فيما يجب على قارئ القرآن أن يعلمه، بالنص المحقق والشرح والصوت لكل باب',s:'١٩ باباً'},
  mushaf:{h:'#/mushaf',t:'المصحف الشريف',d:'٦٠٤ صفحة، بحث، وتلاوة بأربعة قرّاء',full:'القرآن الكريم كاملاً بالنص العثماني، مع بحث فوري في الآيات وتلاوة بأربعة قرّاء',s:'١١٤ سورة'},
  adhkar:{h:'#/adhkar',t:'الأذكار',d:'الصباح والمساء والنوم مع عدّاد',full:'أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر',s:'٤ أقسام'},
