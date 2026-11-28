@@ -349,3 +349,73 @@ function setNav(r){
   var idle=false; setTimeout(function(){idle=true;f();document.body.classList.add('idle')},5000);
   window.addEventListener('scroll',f,{passive:true}); window.addEventListener('hashchange',function(){setTimeout(f,50)}); f();
 })();
+
+/* ===== v34: honest push status on the prayer page + accurate note ===== */
+(function(){
+  var KOK='mal_push_ok';
+  function sleepP(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  /* full replacement of syncPush: same behaviour, but records the real result and the reason */
+  window.syncPush=async function(opts){
+    opts=opts||{}; var ok=false; window._pushErr='';
+    try{
+      var cfg=LS.get('mal_notif',{on:false,before:0});
+      if(!pushSupported()){ window._pushErr='unsupported'; }
+      else if(Notification.permission!=='granted'){ window._pushErr='perm'; }
+      else if(!cfg.on){ window._pushErr='off'; }
+      else{
+        var reg=await Promise.race([navigator.serviceWorker.ready, sleepP(10000).then(function(){return null})]);
+        if(!reg){ window._pushErr='sw'; }
+        else{
+          var sub=await reg.pushManager.getSubscription();
+          if(!sub){
+            var k=await (await fetch(PUSH_API+'/vapid')).json();
+            sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(k.key)});
+          }
+          var r=await fetch(PUSH_API+'/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),city:pushCityPayload(),before:cfg.before||0,welcome:!!opts.welcome})});
+          ok=r.ok; if(!ok) window._pushErr='server';
+        }
+      }
+    }catch(e){ ok=false; window._pushErr='net'; }
+    window._pushOn=ok;
+    try{ if(ok) localStorage.setItem(KOK,String(Date.now())); else if(window._pushErr!=='off') localStorage.removeItem(KOK); }catch(e){}
+    try{ document.dispatchEvent(new Event('pushstate')); }catch(e){}
+    return ok;
+  };
+  function statusHtml(){
+    var c=npCfg(); if(!c.on) return '';
+    var s=npState();
+    if(s==='unsupported') return '<span class="pst bad">⚠ هذا المتصفح لا يدعم التنبيهات والتطبيق مقفول. ثبّت الموقع على الشاشة الرئيسية.</span>';
+    if(s==='denied') return '<span class="pst bad">⚠ الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات المتصفح ثم ارجع.</span>';
+    if(window._pushBusy) return '<span class="pst">… جاري تفعيل التنبيه في الخلفية</span>';
+    var ok=0; try{ ok=+localStorage.getItem(KOK)||0; }catch(e){}
+    if(ok) return '<span class="pst good">✓ مشترك في التنبيهات: تصلك والتطبيق مقفول</span>';
+    return '<span class="pst bad">⚠ لم يكتمل الاشتراك في الخلفية. </span><button class="nplnk" onclick="pushRetry()">إعادة المحاولة</button>';
+  }
+  function paint(){ var el=document.getElementById('pushst'); if(el) el.innerHTML=statusHtml(); }
+  window.pushRetry=async function(){ window._pushBusy=true; paint(); await window.syncPush({welcome:true}); window._pushBusy=false; paint(); if(!window._pushOn) showToast('تعذّر الاشتراك الآن، تأكد من الاتصال بالإنترنت وجرّب مرة أخرى'); };
+  document.addEventListener('pushstate',function(){ window._pushBusy=false; paint(); });
+  var st=document.createElement('style'); st.textContent='.pst{font-size:13px;color:var(--ink-dim,#bdb7a0)}.pst.good{color:#7fd6a4}.pst.bad{color:#f0b27a}#pushst{margin:6px 4px 2px;min-height:18px}'; document.head.appendChild(st);
+  function patch(){
+    var app=document.getElementById('app'); if(!app) return;
+    var notes=app.querySelectorAll('.note');
+    for(var i=0;i<notes.length;i++){
+      var t=notes[i].innerHTML, j=t.indexOf('التذكير يعمل والموقع');
+      if(j>=0){
+        notes[i].innerHTML=t.slice(0,j)+'عند تفعيل التذكير تصلك إشعارات الأذان على الجوال حتى والتطبيق مقفول، ويظهر تحت الزر أنك مشترك. صوت التكبير يعمل داخل التطبيق فقط، وخارجه يكون صوت الإشعار الافتراضي في جوالك.';
+        if(!document.getElementById('pushst')){ var d=document.createElement('div'); d.id='pushst'; notes[i].parentNode.insertBefore(d,notes[i]); }
+        paint();
+        if(npCfg().on&&npState()==='on'){ var ok=0; try{ok=+localStorage.getItem(KOK)||0}catch(e){} if(!ok&&!window._pushBusy){ window._pushBusy=true; paint(); window.syncPush().then(function(){ window._pushBusy=false; paint(); }); } }
+        break;
+      }
+    }
+  }
+  var _vP=window.vPrayer;
+  window.vPrayer=function(){ var r=_vP.apply(this,arguments); try{patch()}catch(e){} return r; };
+  var _tn=window.toggleNotif;
+  window.toggleNotif=async function(){
+    var was=npCfg().on; var p=_tn.apply(this,arguments);
+    try{ await p; }catch(e){}
+    if(!was && npCfg().on && npState()==='on'){ window._pushBusy=true; setTimeout(function(){ if(window._pushBusy){ window._pushBusy=false; paint(); } },15000); }
+    paint();
+  };
+})();
