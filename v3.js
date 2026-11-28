@@ -1,5 +1,84 @@
 /* Mehrab Al-Ilm v3 redesign layer (loaded after the main app script) */
 
+
+/* ===== prayer strip on home + gentle alert enabling + tap-to-adhan banner ===== */
+(function(){var st=document.createElement('style');st.textContent=`
+.npstrip{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(145deg,rgba(26,92,69,.55),rgba(8,30,24,.85));box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.npstrip .npi{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(240,210,122,.55);display:flex;align-items:center;justify-content:center;color:var(--gold2);flex:none;background:rgba(0,0,0,.2)}
+.npstrip .npt{flex:1;min-width:0}.npstrip .npl{font-size:12px;color:var(--ink-faint,#9db8ac)}
+.npstrip .npn{font-size:19px;color:var(--gold2);line-height:1.5}
+.npstrip .npc{direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px;opacity:.9;text-align:right}
+.npstrip .npb{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink-faint,#9db8ac)}
+.npstrip .npbtn{border:1px solid var(--gold);color:#1b1305;background:linear-gradient(135deg,#f0d27a,#c9a227);border-radius:16px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.npstrip .nplnk{background:none;border:0;color:var(--gold2);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.adhanban{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;border:1px solid var(--gold);background:rgba(8,30,24,.96);box-shadow:0 8px 24px rgba(0,0,0,.5);color:var(--ink)}
+.adhanban b{flex:1;font-weight:400}.adhanban button{border:1px solid var(--gold);color:#1b1305;background:linear-gradient(135deg,#f0d27a,#c9a227);border-radius:16px;padding:6px 14px;font:inherit;cursor:pointer}
+.adhanban .x{background:none;color:var(--ink);border:0;font-size:20px;padding:0 6px}
+`;document.head.appendChild(st)})();
+function npCfg(){try{return LS.get('mal_notif',{on:false,before:0})}catch(e){return {on:false}}}
+function npState(){
+  var c=npCfg(), perm=('Notification' in window)?Notification.permission:'unsupported';
+  if(perm==='unsupported') return 'unsupported';
+  if(perm==='denied') return 'denied';
+  if(c.on&&perm==='granted') return 'on';
+  return 'off';
+}
+function prayerStrip(){
+  try{
+    var city=getCity(), n=nextPrayerInfo(city).nx, s=npState();
+    var tm=fmtT(n.d,city[3]);
+    var act = s==='on' ? '<span>🔔 التنبيه شغّال، يصلك حتى والتطبيق مقفول</span><button class="nplnk" onclick="npTest()">جرّب تنبيه الآن</button>'
+      : s==='denied' ? '<span>الإشعارات محظورة لهذا الموقع، فعّلها من إعدادات المتصفح</span>'
+      : s==='unsupported' ? '<span>لتصلك التنبيهات والتطبيق مقفول: ثبّت الموقع على الشاشة الرئيسية</span>'
+      : '<button class="npbtn" onclick="npEnable()">🔔 فعّل تنبيه الأذان</button><span>يصلك حتى والتطبيق مقفول</span>';
+    return `<div class="npstrip" id="npstrip"><div class="npi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC.prayer}</svg></div><div class="npt"><div class="npl">الصلاة القادمة · ${city[0]}</div><div class="npn ruqaa">${n.n} · ${tm}</div><div class="npb">${act}</div></div><div class="npc" id="npcd">--:--:--</div></div>`;
+  }catch(e){return ''}
+}
+setInterval(function(){
+  var el=document.getElementById('npcd'); if(!el) return;
+  try{var city=getCity(), n=nextPrayerInfo(city).nx; el.textContent=fmtCountdown(n.d-new Date());}catch(e){}
+},1000);
+async function npEnable(){
+  var c=npCfg();
+  try{
+    if(!pushSupported()){ showToast('ثبّت الموقع على الشاشة الرئيسية (على الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية) لتصلك التنبيهات'); return; }
+    if(Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} }
+    if(Notification.permission==='denied'){ showToast('الإشعارات محظورة لهذا الموقع، فعّلها من إعدادات المتصفح'); }
+    else if(Notification.permission==='granted'){
+      c.on=true; LS.set('mal_notif',c); try{scheduleNotifs();}catch(e){}
+      var ok=await syncPush({welcome:true});
+      if(!ok) showToast('تعذّر تفعيل الإشعارات في الخلفية الآن، جرّب لاحقاً');
+    }
+  }catch(e){}
+  var h=location.hash; if(!h||h==='#'||h==='#/'){ try{ vHome(); document.body.classList.add('is-home'); }catch(e){} }
+}
+async function npTest(){
+  var ok=false; try{ ok=await syncPush({welcome:true}); }catch(e){}
+  showToast(ok?'تم إرسال تنبيه تجريبي، لو ظهر الإشعار فالتنبيه شغّال':'تعذّر الإرسال الآن، جرّب لاحقاً');
+}
+/* keep the push subscription alive: re-sync when the app is opened/returned to (at most hourly) */
+(function(){
+  var K='mal_np_sync';
+  function resync(){ try{ if(npState()!=='on') return; var t=+localStorage.getItem(K)||0; if(Date.now()-t<3600000) return; localStorage.setItem(K,String(Date.now())); syncPush(); }catch(e){} }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') resync(); });
+  setTimeout(resync,4000);
+})();
+/* opened from a prayer notification: offer the takbeer clip (browsers block autoplay, so one tap) */
+function adhanBanner(){
+  if(document.getElementById('adhanban')) return;
+  var d=document.createElement('div'); d.className='adhanban'; d.id='adhanban';
+  d.innerHTML='<b>🕌 حان وقت الصلاة</b><button id="adhanplay">▶ استمع للتكبيرتين</button><button class="x" aria-label="إغلاق">×</button>';
+  document.body.appendChild(d);
+  var a; function play(){ try{ if(a){a.pause();} a=new Audio('takbeer.mp3'); a.volume=1; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  d.querySelector('#adhanplay').onclick=play; d.querySelector('.x').onclick=function(){ try{a&&a.pause()}catch(e){} d.remove(); };
+  try{ play(); }catch(e){}
+  setTimeout(function(){ var e=document.getElementById('adhanban'); if(e) e.remove(); },60000);
+}
+(function(){
+  try{ if(/[?&]adhan=1/.test(location.search)){ history.replaceState(null,'',location.pathname+location.hash); setTimeout(adhanBanner,800); } }catch(e){}
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',function(e){ if(e.data&&e.data.type==='notif-open') adhanBanner(); });
+})();
+
 /* Tuhfa: abwab regrouped to match the edition of Sheikh Muhammad Tamim Al-Zoabi (10 abwab) */
 (function(){try{
   var T=CONTENT.tuhfa_lessons; if(!T||T.length!==11) return;
@@ -193,6 +272,7 @@ const slotH=t=>`<div class="slot"><span class="plus">+</span><b>${t}</b><em>قر
 function vHome(){
   setNav('home');
   app.innerHTML = `
+  ${prayerStrip()}
   ${resumeCard()}
   ${GROUPS.map(g=>`<div class="grp-h">${g.t}<small>${g.sub}</small></div>
   <div class="tiles">${g.items.map(k=>tileH(k)).join('')}${slotH(g.slot)}</div>`).join('')}
