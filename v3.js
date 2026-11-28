@@ -200,7 +200,7 @@ function setNav(r){
     if(p[0]==='learn'||p[0]==='more'){
       document.body.classList.remove('reading'); stopPlayer(); unwatchReading(); clearInterval(pTimer); try{stopQibla();}catch(e){}
       if(p[0]==='learn') vLearn(); else vMore();
-    } else oldRoute();
+    } else { oldRoute(); document.body.classList.toggle('is-home', !!document.querySelector('nav.bottom a.active[data-r="home"]')); }
   };
   window.addEventListener('hashchange',window.route);
   window.route();
