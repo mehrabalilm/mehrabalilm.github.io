@@ -564,3 +564,5 @@ function setNav(r){
     r.addEventListener('updatefound',function(){ watch(r.installing); });
   }).catch(function(){});
 })();
+/* keep floating buttons out of the assistant screen */
+(function(){var s=document.createElement('style');s.textContent='body:has(#askov) #installBtn,body:has(#askov) .support-fab{display:none!important}';document.head.appendChild(s);})();
