@@ -231,3 +231,18 @@ function setNav(r){
   chk();
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') chk(); });
 })();
+/* floating buttons: never cover content */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='body{padding-bottom:150px!important}'
+   +'.support-fab{transition:padding .2s,gap .2s,transform .15s;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;padding:7px 14px 7px 10px!important}'
+   +'.support-fab svg{width:22px!important;height:22px!important}.support-fab b{font-size:13px!important}'
+   +'.support-fab.mini{padding:9px!important;gap:0!important}.support-fab.mini span{display:none}'
+   +'#installBtn{padding:6px 16px!important;font-size:14px!important;bottom:98px!important;transition:opacity .2s}'
+   +'body.scrolled #installBtn{opacity:0;pointer-events:none}';
+  document.head.appendChild(st);
+  var fab=document.getElementById('supportFab');
+  function f(){ var s=(window.scrollY||document.documentElement.scrollTop)>50; document.body.classList.toggle('scrolled',s); if(fab) fab.classList.toggle('mini',s||idle); }
+  var idle=false; setTimeout(function(){idle=true;f();document.body.classList.add('idle')},5000);
+  window.addEventListener('scroll',f,{passive:true}); window.addEventListener('hashchange',function(){setTimeout(f,50)}); f();
+})();
