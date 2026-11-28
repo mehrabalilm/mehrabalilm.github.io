@@ -118,8 +118,14 @@ header.top{padding:16px 18px 18px}
 header.top{padding-top:26px}
 body:not(.is-home) header.top{padding-top:24px}
 `;st.textContent+=`
-.upd{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,8,.72);backdrop-filter:blur(4px)}
+.upd{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,8,.72);backdrop-filter:blur(4px)}
 .upd-c{max-width:360px;width:100%;text-align:center;padding:24px 20px 20px;border-radius:26px;border:1px solid var(--gold-dim);background:linear-gradient(160deg,#143229,#0a1c16);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.upd-s{margin:6px 0 10px;font-size:15px;color:var(--ink-dim)}
+.upd-l{list-style:none;text-align:right;margin:0 0 16px;padding:0}
+.upd-l li{position:relative;padding:5px 26px 5px 0;font-size:16.5px;line-height:1.8;border-bottom:1px dashed rgba(212,175,55,.15)}
+.upd-l li:last-child{border-bottom:none}
+.upd-l li::before{content:"✦";position:absolute;right:2px;top:5px;color:var(--gold2);font-size:14px}
+.upd-c{max-height:88vh;overflow:auto}
 .upd-t{font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--gold2)}
 .upd-p{margin:10px 0 16px;font-size:17px;line-height:2;color:var(--ink)}
 .upd-c button{background:linear-gradient(145deg,#f0d27a,#c9a227);color:#0a2a21;border:none;border-radius:999px;padding:8px 36px;font-family:inherit;font-size:18px;cursor:pointer}
@@ -207,12 +213,21 @@ function setNav(r){
 })();
 /* one-time update notice per device, keyed to the update version */
 (function(){
-  var V='28nov-v27';
+  var V='28nov-v28';
   try{
     if(localStorage.getItem('mal_upd')===V) return;
+    var nq=0; try{ CONTENT.tuhfa_lessons.forEach(function(l){nq+=(l.quiz||[]).length}); CONTENT.jaz_chapters.forEach(function(l){nq+=(l.quiz||[]).length}); }catch(e){}
+    var qtxt='اختبارات بعد كل درس في التحفة والجزرية'+(nq?(' ('+AR_NUM(nq)+' سؤالاً)'):'');
     var d=document.createElement('div');d.className='upd';
-    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تم تحديث محراب العلم</div><div class="upd-p">تصميم جديد وأقسام أجمل. لو لسه شايف الشكل القديم، اقفل التطبيق وافتحه مرة تانية لتنزيل التحديث كاملاً.</div><button type="button">تمام</button></div>';
+    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تحديث جديد في محراب العلم</div><div class="upd-s">تم تحديث التطبيق تلقائياً، وإليك الجديد:</div><ul class="upd-l"><li>تصميم جديد أجمل وأهدأ للعين</li><li>شريط تنقل سفلي بخمسة أقسام</li><li>'+qtxt+'</li><li>زر الدعم الفني والمشكلات</li><li>مساحات جاهزة لأقسام قادمة قريباً</li></ul><button type="button">ابدأ الاستخدام</button></div>';
     d.querySelector('button').onclick=function(){localStorage.setItem('mal_upd',V);d.remove();};
     document.body.appendChild(d);
   }catch(e){}
+})();
+/* look for a new version on open and whenever the app comes back to the foreground */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  function chk(){ navigator.serviceWorker.getRegistration().then(function(r){ if(r) r.update().catch(function(){}); }).catch(function(){}); }
+  chk();
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') chk(); });
 })();
