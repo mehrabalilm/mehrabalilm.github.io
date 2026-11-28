@@ -1,17 +1,38 @@
-const CACHE = 'mehrab-v27';
+const CACHE = 'mehrab-v28';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3',
   ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return c.put(u,r);})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    const hadOld = keys.some(k => k !== CACHE);
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+    // An older version was running: reload open pages once so they switch to the new code right away.
+    if (hadOld) {
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      // do not await: the navigation's fetch is held until activation finishes, awaiting here would deadlock
+      list.forEach(c => { try { c.navigate(c.url).catch(() => {}); } catch (_) {} });
+    }
+  })());
 });
+const FRESH = /\/(v3\.js|sw\.js|index\.html)?$/;
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  const sameOrigin = new URL(e.request.url).origin === self.location.origin;
+  const url = new URL(e.request.url);
+  const sameOrigin = url.origin === self.location.origin;
+  if (sameOrigin && (e.request.mode === 'navigate' || FRESH.test(url.pathname))) {
+    // network first: always the newest app code, cache only when offline
+    e.respondWith(
+      fetch(e.request.url, { cache: 'no-store', credentials: 'same-origin' }).then(res => {
+        if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
+        return res;
+      }).catch(() => caches.match(e.request).then(h => h || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => {
       const net = fetch(e.request).then(res => {
