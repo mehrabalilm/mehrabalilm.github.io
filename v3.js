@@ -1,0 +1,218 @@
+/* Mehrab Al-Ilm v3 redesign layer (loaded after the main app script) */
+(function(){
+var st=document.createElement('style');st.id='v3css';st.textContent=`
+/* ================= v3 redesign layer ================= */
+:root{
+  --bg:#050f0c; --bg2:#0a1c16; --card:#0f261f; --card2:#143229;
+  --gold:#d4af37; --gold2:#f0d27a; --gold-dim:rgba(212,175,55,.34);
+  --border:rgba(212,175,55,.2); --ink:#f3ecd8; --ink-dim:#bdb7a0;
+  --emerald:#1c6b50; --emerald2:#2a8d6a;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M32 4l6.4 15.6L54 14l-5.6 15.6L64 32l-15.6 2.4L54 50l-15.6-5.6L32 60l-6.4-15.6L10 50l5.6-15.6L0 32l15.6-2.4L10 14l15.6 5.6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -5%,rgba(42,141,106,.22),transparent 65%),
+    var(--pat),var(--bg);
+  background-attachment:fixed;
+  padding-bottom:104px;
+}
+.container{padding:0 14px}
+
+/* header / hero */
+header.top{
+  padding:22px 18px 26px;border-bottom:none;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%,rgba(240,210,122,.16),transparent 70%),
+    linear-gradient(180deg,#0e3a2d 0%,#0a2a21 60%,rgba(5,15,12,0) 100%);
+  border-radius:0 0 34px 34px;
+}
+header.top::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.9;pointer-events:none}
+header.top::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+header.top>*{position:relative}
+.credit{font-size:12.5px;letter-spacing:.16em;color:var(--gold2);opacity:.85;margin-bottom:6px}
+.brand{font-size:50px;line-height:1.35;background:linear-gradient(180deg,#fff0b8,#e2b93b 55%,#b58a1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(212,175,55,.35))}
+.tagline{color:#d8e6dc;font-size:16px}
+.bismillah{color:var(--gold2);font-size:22px;margin-top:12px;opacity:.9}
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);letter-spacing:0;margin-top:8px;font-size:11px;opacity:.8}
+.ornament::before,.ornament::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+.wa-follow{background:rgba(255,255,255,.07);border-color:rgba(240,210,122,.35);backdrop-filter:blur(6px);margin-top:14px}
+body:not(.is-home) header.top{padding:12px 16px 14px;border-radius:0 0 24px 24px}
+body:not(.is-home) .tagline,body:not(.is-home) .bismillah,body:not(.is-home) .ornament,body:not(.is-home) .wa-follow{display:none}
+body:not(.is-home) .brand{font-size:30px;line-height:1.3}
+body:not(.is-home) .credit{margin-bottom:0;font-size:11px}
+
+/* section heads */
+.section-head{margin:22px 0 14px}
+.section-head h2{font-size:30px;background:linear-gradient(180deg,#fff0b8,#d9ae32);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{color:var(--ink-dim)}
+.grp-h{display:flex;align-items:center;gap:12px;margin:26px 4px 12px;color:var(--gold2);font-family:'Aref Ruqaa',serif;font-size:23px}
+.grp-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.grp-h small{font-family:'Amiri Quran',serif;font-size:13px;color:var(--ink-dim);order:3}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 14px 14px;border-radius:22px;cursor:pointer;color:var(--ink);
+  background:linear-gradient(155deg,rgba(28,107,80,.30),rgba(15,38,31,.92) 55%);
+  border:1px solid var(--border);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .15s,border-color .15s;overflow:hidden}
+.tile::after{content:"";position:absolute;left:-30px;top:-30px;width:110px;height:110px;background:radial-gradient(circle,rgba(240,210,122,.14),transparent 70%);pointer-events:none}
+.tile:active{transform:scale(.97)}
+.tile:hover{border-color:var(--gold-dim)}
+.ibadge{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#1d7a5a,#0d3a2c);border:1px solid rgba(240,210,122,.55);box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.ibadge svg{width:27px;height:27px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold2);font-size:22px;line-height:1.4;margin-top:4px}
+.tile p{color:var(--ink-dim);font-size:14px;line-height:1.7}
+.tile .stat{align-self:flex-start;margin-top:4px;font-size:12px;color:var(--gold2);background:rgba(212,175,55,.1);border:1px solid var(--border);border-radius:20px;padding:0 10px}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.tile.wide .tx{flex:1;min-width:0}
+.tile.wide h3{margin-top:0}
+.tile .chev{color:var(--gold);font-size:22px;opacity:.7}
+
+/* extension slots */
+.slot{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;border:1.5px dashed rgba(212,175,55,.4);
+  background:rgba(212,175,55,.04);color:var(--ink-dim);font-size:15px}
+.slot .plus{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;flex:none;padding-bottom:3px}
+.slot b{color:var(--gold2);font-weight:400}
+.slot em{margin-right:auto;font-style:normal;font-size:12px;color:var(--gold);border:1px solid var(--border);border-radius:20px;padding:0 10px;white-space:nowrap}
+
+/* resume + banners */
+.resume{border-radius:20px;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(28,107,80,.25));border-color:var(--gold-dim);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.dua-banner{border-radius:20px;margin:24px 0 8px;background:linear-gradient(135deg,rgba(28,107,80,.28),rgba(212,175,55,.1))}
+.explain{border-radius:20px}
+
+/* inner cards: softer, rounder */
+.matn,.ayah-flow,.dhikr,.next-prayer,.qbox,.quiz,.audio-box,.lesson-item,.surah-item,.prow,.search-result{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lesson-item .num{background:linear-gradient(145deg,#1d7a5a,#0d3a2c);border-color:rgba(240,210,122,.55)}
+.surah-item .n{border-radius:12px;background:rgba(28,107,80,.35)}
+.back-link,.nav-arrows span{border-radius:14px;background:rgba(15,38,31,.8)}
+.chip{padding:6px 16px}
+.chip.on{background:linear-gradient(135deg,rgba(212,175,55,.28),rgba(212,175,55,.12))}
+.jump-bar button,.play-bar button{background:linear-gradient(145deg,#f0d27a,#c9a227)}
+.search-box input,.jump-bar input,.pg-top select,.pg-top input,.sel-row select{border-radius:16px;background:rgba(15,38,31,.9)}
+.mp{border-radius:16px;border-color:var(--gold-dim)}
+.play-bar{bottom:94px;border-radius:20px}
+footer{border-top:none;position:relative;margin-top:30px}
+footer::before{content:"";display:block;height:1px;margin:0 20% 18px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+
+/* floating bottom nav */
+nav.bottom{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px;border:1px solid var(--gold-dim);
+  background:rgba(8,26,20,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(0,0,0,.55);padding:6px 4px;padding-bottom:6px;gap:2px}
+nav.bottom a{border-top:none;border-radius:20px;padding:7px 2px 6px;font-size:12px;position:relative;transition:background .2s,color .2s}
+nav.bottom a.active{background:linear-gradient(160deg,rgba(212,175,55,.24),rgba(212,175,55,.08));color:var(--gold2);border-top-color:transparent}
+nav.bottom a.active .ico svg{stroke:var(--gold2);filter:drop-shadow(0 0 6px rgba(240,210,122,.55))}
+nav.bottom a.mid .ico{width:44px;height:44px;margin:-22px auto 2px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#f0d27a,#b88a14);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 4px #08140f}
+nav.bottom a.mid .ico svg{stroke:#0a2a21;margin:0}
+nav.bottom a.mid.active{background:none}
+nav.bottom a.mid.active .ico svg{filter:none;stroke:#0a2a21}
+nav.bottom a.mid{color:var(--gold2);padding-top:0}
+.support-fab{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+#installBtn{bottom:104px!important;border-radius:999px!important;background:linear-gradient(145deg,#f0d27a,#c9a227)!important}
+header.top{padding:16px 18px 18px}
+.brand{font-size:44px;line-height:1.25}
+.bismillah{margin-top:8px;font-size:21px}
+.wa-follow{margin-top:10px;padding:5px 14px;font-size:13.5px}
+.ornament{display:none}
+header.top{padding-top:26px}
+body:not(.is-home) header.top{padding-top:24px}
+`;st.textContent+=`
+.upd{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,8,.72);backdrop-filter:blur(4px)}
+.upd-c{max-width:360px;width:100%;text-align:center;padding:24px 20px 20px;border-radius:26px;border:1px solid var(--gold-dim);background:linear-gradient(160deg,#143229,#0a1c16);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.upd-t{font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--gold2)}
+.upd-p{margin:10px 0 16px;font-size:17px;line-height:2;color:var(--ink)}
+.upd-c button{background:linear-gradient(145deg,#f0d27a,#c9a227);color:#0a2a21;border:none;border-radius:999px;padding:8px 36px;font-family:inherit;font-size:18px;cursor:pointer}
+`;document.head.appendChild(st);
+var nv=document.querySelector('nav.bottom');if(nv)nv.outerHTML=`<nav class="bottom">
+  <a href="#/" data-r="home"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v11h5v-6h4v6h5V10"/></svg></span>الرئيسية</a>
+  <a href="#/learn" data-r="learn"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10a8 8 0 0116 0v11"/><path d="M9 21v-8a3 3 0 016 0v8"/></svg></span>المتون</a>
+  <a href="#/mushaf" data-r="mushaf" class="mid"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>المصحف</a>
+  <a href="#/adhkar" data-r="adhkar"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke-width="3.2" stroke-dasharray="0.1 4.1"/></svg></span>الأذكار</a>
+  <a href="#/more" data-r="more"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/></svg></span>المزيد</a>
+</nav>`;
+})();
+/* ---------- v3: section registry (add a new section = add one object) ---------- */
+const IC={
+ tuhfa:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M10 8h5"/>',
+ jaz:'<path d="M4 21V10a8 8 0 0116 0v11"/><path d="M9 21v-8a3 3 0 016 0v8"/>',
+ mushaf:'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>',
+ adhkar:'<circle cx="12" cy="12" r="8" stroke-width="3.4" stroke-dasharray="0.1 4.1"/>',
+ prayer:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ qibla:'<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>',
+ wa:'<path d="M21 12a9 9 0 01-13.4 7.8L3 21l1.3-4.4A9 9 0 1121 12z"/>'
+};
+const ico=k=>`<div class="ibadge"><svg viewBox="0 0 24 24">${IC[k]}</svg></div>`;
+const SECTIONS={
+ tuhfa:{h:'#/tuhfa',t:'تحفة الأطفال',d:'٦١ بيتاً بالشرح والصوت والاختبار',full:'متن الجمزوري في أحكام النون الساكنة والتنوين والمدود، مقسّم إلى دروس بالشرح المبسط والاختبار والصوت',s:'١١ درساً'},
+ jaz:{h:'#/jaz',t:'المقدمة الجزرية',d:'متن ابن الجزري بالنص المحقق والصوت',full:'متن الإمام ابن الجزري فيما يجب على قارئ القرآن أن يعلمه، بالنص المحقق والشرح والصوت لكل باب',s:'١٩ باباً'},
+ mushaf:{h:'#/mushaf',t:'المصحف الشريف',d:'٦٠٤ صفحة، بحث، وتلاوة بأربعة قرّاء',full:'القرآن الكريم كاملاً بالنص العثماني، مع بحث فوري في الآيات وتلاوة بأربعة قرّاء',s:'١١٤ سورة'},
+ adhkar:{h:'#/adhkar',t:'الأذكار',d:'الصباح والمساء والنوم مع عدّاد',full:'أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر',s:'٤ أقسام'},
+ prayer:{h:'#/prayer',t:'مواقيت الصلاة',d:'مدينتك، والصلاة القادمة، وتنبيه',full:'اختر مدينتك لترى المواقيت والصلاة القادمة، وفعّل التذكير بالأذان',s:'حسب مدينتك'},
+ qibla:{h:'#/qibla',t:'اتجاه القبلة',d:'بوصلة تحدد القبلة من موقعك',full:'بوصلة تحدد اتجاه القبلة من موقعك الحالي',s:'بوصلة'}
+};
+const GROUPS=[
+ {t:'تعلّم التجويد',sub:'متون ودروس',items:['tuhfa','jaz'],slot:'مساحة لمتن أو درس جديد'},
+ {t:'القرآن والذكر',sub:'قراءة وتلاوة',items:['mushaf','adhkar'],slot:'مساحة لقسم قرآني جديد'},
+ {t:'أدوات المسلم',sub:'يوميات',items:['prayer','qibla'],slot:'مساحة لأداة جديدة'}
+];
+const tileH=(k,wide)=>{const x=SECTIONS[k];return wide?
+ `<div class="tile wide" onclick="location.hash='${x.h}'">${ico(k)}<div class="tx"><h3>${x.t}</h3><p>${x.full}</p><span class="stat">${x.s}</span></div><span class="chev">‹</span></div>`:
+ `<div class="tile" onclick="location.hash='${x.h}'">${ico(k)}<h3>${x.t}</h3><p>${x.d}</p><span class="stat">${x.s}</span></div>`;};
+const slotH=t=>`<div class="slot"><span class="plus">+</span><b>${t}</b><em>قريباً</em></div>`;
+
+function vHome(){
+  setNav('home');
+  app.innerHTML = `
+  ${resumeCard()}
+  ${GROUPS.map(g=>`<div class="grp-h">${g.t}<small>${g.sub}</small></div>
+  <div class="tiles">${g.items.map(k=>tileH(k)).join('')}${slotH(g.slot)}</div>`).join('')}
+  <div class="dua-banner">جزى الله القائم على هذا الموقع خير الجزاء</div>
+  <div class="explain">
+    <h4>كيف تستفيد من الموقع؟</h4>
+    <p>ابدأ بدروس تحفة الأطفال درساً درساً: اسمع المتن بصوت الشيخ سعد الغامدي، واقرأ الشرح المبسط، ثم اختبر نفسك. وانتقل بعدها إلى الجزرية. وفي المصحف تستطيع قراءة أي سورة والاستماع إليها والبحث في نص القرآن كله.</p>
+  </div>`;
+}
+function vLearn(){
+  setNav('learn');
+  app.innerHTML = `<div class="section-head"><h2 class="ruqaa">المتون</h2><p>اختر متناً لتبدأ: شرح مبسط وصوت واختبار لكل درس</p></div>
+  <div class="tiles">${tileH('tuhfa',1)}${tileH('jaz',1)}${slotH('مساحة لمتن جديد (الشاطبية، ألفية ابن مالك...)')}</div>`;
+}
+function vMore(){
+  setNav('more');
+  app.innerHTML = `<div class="section-head"><h2 class="ruqaa">المزيد</h2><p>أدوات يومية وروابط المحراب</p></div>
+  <div class="tiles">${tileH('prayer',1)}${tileH('qibla',1)}
+   <a class="tile wide" href="https://whatsapp.com/channel/0029VbEBmOYFsn0i3zqH580V" target="_blank" rel="noopener noreferrer">${ico('wa')}<div class="tx"><h3>قناة المحراب على واتساب</h3><p>تابع جديد الموقع وفوائد يومية</p></div><span class="chev">‹</span></a>
+   ${slotH('مساحة لأداة أو قسم جديد')}</div>`;
+}
+
+function setNav(r){
+  r=({tuhfa:'learn',jaz:'learn',prayer:'more',qibla:'more'})[r]||r;
+  document.querySelectorAll('nav.bottom a').forEach(a=>a.classList.toggle('active', a.dataset.r===r));
+}
+(function(){
+  var oldRoute=window.route;
+  window.removeEventListener('hashchange',oldRoute);
+  window.route=function(){
+    var h=location.hash||'#/';
+    document.body.classList.toggle('is-home', h==='#/'||h==='#');
+    var p=h.replace(/^#\//,'').split('/');
+    if(p[0]==='learn'||p[0]==='more'){
+      document.body.classList.remove('reading'); stopPlayer(); unwatchReading(); clearInterval(pTimer); try{stopQibla();}catch(e){}
+      if(p[0]==='learn') vLearn(); else vMore();
+    } else oldRoute();
+  };
+  window.addEventListener('hashchange',window.route);
+  window.route();
+})();
+/* one-time update notice per device, keyed to the update version */
+(function(){
+  var V='28nov-v27';
+  try{
+    if(localStorage.getItem('mal_upd')===V) return;
+    var d=document.createElement('div');d.className='upd';
+    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تم تحديث محراب العلم</div><div class="upd-p">تصميم جديد وأقسام أجمل. لو لسه شايف الشكل القديم، اقفل التطبيق وافتحه مرة تانية لتنزيل التحديث كاملاً.</div><button type="button">تمام</button></div>';
+    d.querySelector('button').onclick=function(){localStorage.setItem('mal_upd',V);d.remove();};
+    document.body.appendChild(d);
+  }catch(e){}
+})();
