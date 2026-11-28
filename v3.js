@@ -419,3 +419,26 @@ function setNav(r){
     paint();
   };
 })();
+
+/* ===== v35: install suggestion on every visit (only when the browser offers install) ===== */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.instban{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;border:1px solid var(--gold);background:rgba(8,30,24,.97);box-shadow:0 8px 24px rgba(0,0,0,.5);color:var(--ink);animation:instin .35s ease}.instban b{flex:1;font-weight:400}.instban button{border:1px solid var(--gold);color:#1b1305;background:linear-gradient(135deg,#f0d27a,#c9a227);border-radius:16px;padding:6px 16px;font:inherit;cursor:pointer}@keyframes instin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}';
+  document.head.appendChild(st);
+  var shown=false, timer=null;
+  function close(){ var e=document.getElementById('instban'); if(e) e.remove(); document.removeEventListener('pointerdown',outside,true); clearTimeout(timer); }
+  function outside(ev){ var e=document.getElementById('instban'); if(e&&!e.contains(ev.target)) close(); }
+  function show(){
+    if(shown) return; var btn=document.getElementById('installBtn'); if(!btn||btn.hidden) return;
+    try{ if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone) return; }catch(e){}
+    shown=true;
+    var d=document.createElement('div'); d.className='instban'; d.id='instban';
+    d.innerHTML='<b>ثبّت محراب العلم على شاشتك</b><button id="instgo">تثبيت</button>';
+    document.body.appendChild(d);
+    d.querySelector('#instgo').onclick=function(){ close(); try{ btn.click(); }catch(e){} };
+    document.addEventListener('pointerdown',outside,true);
+    timer=setTimeout(close,12000);
+  }
+  /* wait ~5s after the page loads, then show if Chrome has offered install */
+  setTimeout(function(){ show(); window.addEventListener('beforeinstallprompt',function(){ setTimeout(show,300); }); },5000);
+})();
