@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v30';
+const CACHE = 'mehrab-v31';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3',
   ];
 self.addEventListener('install', e => {
@@ -53,6 +53,7 @@ self.addEventListener('push', e => {
   e.waitUntil(self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>{ if(c.visibilityState==='visible') c.postMessage({type:'prayer-push',tag:d.tag||'prayer'}); })));
   e.waitUntil(self.registration.showNotification(d.title || 'محرابُ العلم', {
     body: d.body || 'حان موعد الصلاة',
+    data: { tag: d.tag || 'prayer' },
     icon: new URL('./icons/icon-192-v3.png', self.registration.scope).href,
     badge: new URL('./icons/badge-96.png', self.registration.scope).href,
     tag: (d.tag || 'prayer') + '-' + Date.now(),
@@ -67,8 +68,10 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const tg = (e.notification.data && e.notification.data.tag) || '';
+  const adhan = tg !== 'welcome' && !/-before/.test(tg);
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) { if ('focus' in c) return c.focus(); }
-    return self.clients.openWindow('./');
+    for (const c of list) { if ('focus' in c) { if (adhan) { try { c.postMessage({ type: 'notif-open' }); } catch (_) {} } return c.focus(); } }
+    return self.clients.openWindow(adhan ? './?adhan=1' : './');
   }));
 });
