@@ -354,6 +354,17 @@ nav.bottom a .ico{margin-bottom:2px}
 .support-fab b{display:block;font-weight:700;font-size:14px;color:var(--gold2)}
 .support-fab small{display:block;font-size:11px;color:#cfe3d9;direction:ltr;text-align:right;letter-spacing:.3px}
 .support-fab:active{transform:scale(.97)}
+/* white Mushaf page, easy on the eyes */
+body .mp{background:#fff;border:1px solid #d9d2bd;border-radius:10px;box-shadow:0 1px 8px rgba(0,0,0,.25);padding:5px 8px}
+body .mp .mt,body .mp .mt .aya{color:#1a1a1a}
+body .mp .mt .aya.playing{background:rgba(201,162,39,.28)}
+body .mp .ayah-num{color:#8a6a10;border-color:#b79a45}
+body .mp .mh{color:#6b4f00;border-color:#b79a45;background:#f6efd8}
+body .mp .mb{color:#6b4f00}
+body .pg-top{margin:4px 0 4px}
+body .pg-top select,body .pg-top input{padding:6px 8px}
+body .mp-meta{padding:0 6px 2px;font-size:14px}
+body .mp-foot{padding-top:2px;font-size:14px}
 </style>
 <meta name="theme-color" content="#07110f">
 <meta name="mobile-web-app-capable" content="yes">
@@ -810,8 +821,8 @@ function pageAyahs(p){
 let curPage=0, _saveT=null, _fitT=null;
 const LINES=15;
 function pageGeom(){
-  const w=Math.min(window.innerWidth-24,560);
-  const L=Math.max(28,Math.min(46,Math.floor((window.innerHeight-285)/LINES)));
+  const w=Math.min(window.innerWidth-8,600);
+  const L=Math.max(28,Math.min(46,Math.floor((window.innerHeight-232)/LINES)));
   return {w,L};
 }
 function fitPage(){
