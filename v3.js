@@ -864,3 +864,33 @@ function setNav(r){
   var fab=document.getElementById('supportFab');
   if(fab){ fab.removeAttribute('target'); fab.addEventListener('click',function(e){ e.preventDefault(); openSupport(); }); }
 })();
+
+/* ===== v42 fixes: support button never covers text, centre tab only gold when active, audio time hidden until loaded, no empty "soon" cards ===== */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.slot{display:none!important}'
+   +'nav.bottom a.mid:not(.active) .ico{background:linear-gradient(145deg,#1d4a3a,#12332a)!important;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 4px #08140f,inset 0 0 0 1.5px rgba(212,175,55,.55)!important}'
+   +'nav.bottom a.mid:not(.active) .ico svg{stroke:var(--gold2)!important}'
+   +'nav.bottom a.mid:not(.active){color:var(--ink-dim,#a9c4b8)!important}'
+   +'nav.bottom a.mid.active{color:var(--gold2)!important}'
+   +'body.nofab .support-fab,body.nofab #installBtn{display:none!important}'
+   +'audio.nometa::-webkit-media-controls-current-time-display,audio.nometa::-webkit-media-controls-time-remaining-display{display:none!important}';
+  document.head.appendChild(st);
+  /* support button only on the browse pages (home, lists, mushaf index) */
+  function fabRoute(){
+    var h=(location.hash||'').replace(/^#\/?/,'').split('?')[0];
+    var show=(h===''||h==='tuhfa'||h==='jaz'||h==='mushaf');
+    document.body.classList.toggle('nofab',!show);
+  }
+  window.addEventListener('hashchange',fabRoute); fabRoute();
+  /* audio: load the length early and hide 0:00 until it is known */
+  function prep(a){
+    if(a.dataset.mp) return; a.dataset.mp='1';
+    if(a.getAttribute('preload')==='none') a.setAttribute('preload','metadata');
+    if(!(a.readyState>=1)) a.classList.add('nometa');
+    a.addEventListener('loadedmetadata',function(){a.classList.remove('nometa')});
+    a.addEventListener('emptied',function(){ if(!(a.readyState>=1)) a.classList.add('nometa'); });
+  }
+  function scan(){ document.querySelectorAll('audio').forEach(prep); }
+  new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true}); scan();
+})();
