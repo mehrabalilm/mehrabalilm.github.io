@@ -579,3 +579,53 @@ function setNav(r){
     if(c>-1) pr.splice(c,1);
   }catch(e){}
 })();
+/* reciter fix: old audio could keep running and move on by itself after switching reciter or stopping */
+(function(){
+  var gen=0;
+  window.stopPlayer=function(){
+    gen++;
+    if(player){
+      var au=player.audio; au.onended=null; au.onerror=null;
+      try{ au.pause(); }catch(e){}
+      try{ au.removeAttribute('src'); au.load(); }catch(e){}
+      player=null;
+    }
+    document.querySelectorAll('.aya.playing').forEach(function(e){e.classList.remove('playing')});
+    var pb=$('#playbar'); if(pb) pb.style.display='none';
+    var pbt=$('#pgbar #pbtn'); if(pbt) pbt.textContent='▶';
+    var pin=$('#pgbar #pinfo'); if(pin) pin.textContent='تشغيل الصفحة من أولها';
+  };
+  window.playSurah=function(s,a){
+    window.stopPlayer();
+    var my=gen, total=QURAN[s-1].a.length;
+    var audio=new Audio(); audio.preload='auto';
+    player={audio:audio,s:s,a:a}; saveLastRead(s,a);
+    var pb=$('#playbar'); if(pb){pb.style.display='flex';}
+    var pinfo=$('#pinfo'), errs=0, pre=null;
+    function alive(){ return my===gen && player && player.audio===audio; }
+    function playAya(s2,a2){
+      if(!alive()) return;
+      player.s=s2; player.a=a2; saveLastRead(s2,a2);
+      audio.src=ayahURL(s2,a2);
+      var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){});
+      document.querySelectorAll('.aya.playing').forEach(function(e){e.classList.remove('playing')});
+      var el=document.querySelector('.aya[data-s="'+s2+'"][data-a="'+a2+'"]')||document.querySelector('.aya[data-a="'+a2+'"]');
+      if(!el&&document.querySelector('.mp')){ vPage(pageOf(s2,a2),null,true); el=document.querySelector('.aya[data-s="'+s2+'"][data-a="'+a2+'"]'); var b=$('#pbtn'); if(b) b.textContent='⏸'; }
+      if(el){ el.classList.add('playing'); if(!document.querySelector('.mp')) el.scrollIntoView({block:'center',behavior:'smooth'}); }
+      if(pinfo) pinfo.textContent=QURAN[s2-1].n+' · الآية '+AR_NUM(a2)+' من '+AR_NUM(total);
+      if(a2<total){ try{ pre=new Audio(); pre.preload='auto'; pre.src=ayahURL(s2,a2+1); }catch(e){} }
+    }
+    audio.onended=function(){
+      if(!alive()) return; errs=0;
+      if(player.a<total) playAya(s,player.a+1); else window.stopPlayer();
+    };
+    audio.onerror=function(){
+      if(!alive()) return;
+      errs++;
+      if(errs>3){ window.stopPlayer(); return; }
+      var cur=player.a;
+      setTimeout(function(){ if(!alive()) return; if(errs===1) playAya(s,cur); else if(cur<total) playAya(s,cur+1); else window.stopPlayer(); },800);
+    };
+    playAya(s,a);
+  };
+})();
