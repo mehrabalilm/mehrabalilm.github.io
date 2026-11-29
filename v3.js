@@ -566,3 +566,16 @@ function setNav(r){
 })();
 /* keep floating buttons out of the assistant screen */
 (function(){var s=document.createElement('style');s.textContent='body:has(#askov) #installBtn,body:has(#askov) .support-fab{display:none!important}';document.head.appendChild(s);})();
+/* adhkar: remove repeated entries (same text twice in one tab) */
+(function(){
+  try{
+    if(typeof ADHKAR==='undefined') return;
+    var mo=ADHKAR.morning||[];
+    var a=mo.findIndex(function(x){return x.n===10&&/^عشر مرات، أو مرة/.test(x.src||'')&&x.t&&x.t.indexOf('لاَ إِلَهَ إِلاَّ اللَّهُ')===0});
+    var b=mo.findIndex(function(x){return x.n===100&&/مائة مرة إذا أصبح/.test(x.src||'')});
+    if(a>-1&&b>-1){ mo[a].src='عشر مرات، ومن قالها مائة مرة في اليوم كانت له عدل عشر رقاب (البخاري ومسلم)'; mo.splice(b,1); }
+    var pr=ADHKAR.prayer||[];
+    var c=pr.findIndex(function(x){return x.n===1&&x.src==='رواه مسلم'&&x.t&&x.t.indexOf('لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ')>-1&&x.t.indexOf('لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ')===0});
+    if(c>-1) pr.splice(c,1);
+  }catch(e){}
+})();
