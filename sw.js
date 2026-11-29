@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v39';
+const CACHE = 'mehrab-v40';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3',
   ];
 self.addEventListener('install', e => {
@@ -7,8 +7,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    const hadOld = keys.some(k => k !== CACHE);
-    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    const hadOld = keys.some(k => k !== CACHE && k !== 'mal-audio');
+    await Promise.all(keys.filter(k => k !== CACHE && k !== 'mal-audio').map(k => caches.delete(k)));
     await self.clients.claim();
     // An older version was running: reload open pages once so they switch to the new code right away.
     if (hadOld) {
