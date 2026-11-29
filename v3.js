@@ -629,3 +629,238 @@ function setNav(r){
     playAya(s,a);
   };
 })();
+
+/* ===== PROTOTYPE: offline audio downloads + auto-advance + in-app support form ===== */
+(function(){
+  var CN='mal-audio', WORKER='https://mehrab-ask.hamodedarwish86.workers.dev';
+  var EVERY={'ar.minshawi':'Minshawy_Murattal_128kbps','ar.husary':'Husary_128kbps','ar.alafasy':'Alafasy_128kbps','ar.mahermuaiqly':'MaherAlMuaiqly128kbps'};
+  var FULLMB={'ar.minshawi':1600,'ar.husary':2400,'ar.alafasy':1700,'ar.mahermuaiqly':600};
+  function p3(n){return ('00'+n).slice(-3)}
+  function keyOf(rec,s,a){return 'https://cdn.islamic.network/quran/audio/128/'+rec+'/'+globalAyah(s,a)+'.mp3'}
+  function srcOf(rec,s,a){return 'https://everyayah.com/data/'+EVERY[rec]+'/'+p3(s)+p3(a)+'.mp3'}
+  var hasCache='caches' in window;
+  function cmatch(u){ return hasCache? caches.open(CN).then(function(c){return c.match(u)}).catch(function(){return null}) : Promise.resolve(null); }
+  var blobs=[];
+  function blobURL(u){ return cmatch(u).then(function(r){ if(!r) return null; return r.blob().then(function(b){ var x=URL.createObjectURL(b); blobs.push(x); if(blobs.length>6) URL.revokeObjectURL(blobs.shift()); return x; }); }); }
+
+  /* ---------- player with offline lookup + continues to the next surah/page ---------- */
+  window.playSurah=function(s,a){
+    window.stopPlayer();
+    var my=(window.__gen=(window.__gen||0)+1);
+    var audio=new Audio(); audio.preload='auto';
+    player={audio:audio,s:s,a:a}; saveLastRead(s,a);
+    var pb=$('#playbar'); if(pb) pb.style.display='flex';
+    var errs=0;
+    function alive(){ return player&&player.audio===audio&&window.__gen===my; }
+    function total(x){return QURAN[x-1].a.length}
+    function playAya(s2,a2){
+      if(!alive()) return;
+      player.s=s2; player.a=a2; saveLastRead(s2,a2);
+      var u=ayahURL(s2,a2);
+      blobURL(u).then(function(b){
+        if(!alive()||player.s!==s2||player.a!==a2) return;
+        audio.src=b||u; var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){});
+      });
+      document.querySelectorAll('.aya.playing').forEach(function(e){e.classList.remove('playing')});
+      var el=document.querySelector('.aya[data-s="'+s2+'"][data-a="'+a2+'"]');
+      if(!el&&document.querySelector('.mp')){ vPage(pageOf(s2,a2),null,true); el=document.querySelector('.aya[data-s="'+s2+'"][data-a="'+a2+'"]'); var bt=$('#pbtn'); if(bt) bt.textContent='⏸'; }
+      if(el){ el.classList.add('playing'); if(!document.querySelector('.mp')) el.scrollIntoView({block:'center',behavior:'smooth'}); }
+      var pinfo=$('#pinfo'); if(pinfo) pinfo.textContent=QURAN[s2-1].n+' · الآية '+AR_NUM(a2)+' من '+AR_NUM(total(s2));
+    }
+    audio.onended=function(){
+      if(!alive()) return; errs=0;
+      var cs=player.s, ca=player.a;
+      if(ca<total(cs)) playAya(cs,ca+1);
+      else if(document.querySelector('.mp')&&cs<114) playAya(cs+1,1);   /* page mode: go on to the next surah/page */
+      else window.stopPlayer();
+    };
+    audio.onerror=function(){
+      if(!alive()) return; errs++;
+      if(errs>3){ window.stopPlayer(); return; }
+      var cs=player.s, ca=player.a;
+      setTimeout(function(){ if(!alive()) return; if(errs===1) playAya(cs,ca); else if(ca<total(cs)) playAya(cs,ca+1); else window.stopPlayer(); },800);
+    };
+    playAya(s,a);
+  };
+
+  /* matn <audio> elements: use the stored copy when there is one */
+  function fixAudios(){
+    if(!hasCache) return;
+    document.querySelectorAll('audio[src]').forEach(function(a){
+      var u=a.getAttribute('src'); if(!/^https:\/\/archive\.org\//.test(u)||a.dataset.off) return;
+      a.dataset.off='1';
+      blobURL(u).then(function(b){ if(b&&a.isConnected){ a.dataset.off='2'; a.src=b; } });
+    });
+  }
+
+  /* ---------- downloader ---------- */
+  var job=null;
+  function mb(n){ return n>=1024? (n/1024).toFixed(1)+' جيجا':(n<1?'أقل من ١ ميجا':Math.round(n)+' ميجا'); }
+  function listAyahs(kind,v){
+    var out=[];
+    if(kind==='surah'){ for(var a=1;a<=QURAN[v-1].a.length;a++) out.push([v,a]); }
+    else { var st=JUZ_START[v-1], en=JUZ_START[v]||[115,1];
+      for(var s=st[0];s<=114&&s<=en[0];s++){ var from=(s===st[0])?st[1]:1, to=QURAN[s-1].a.length;
+        for(var a2=from;a2<=to;a2++){ if(s===en[0]&&a2>=en[1]) break; out.push([s,a2]); } } }
+    return out;
+  }
+  var CH=null;
+  function charsOf(list){ var n=0; list.forEach(function(x){ n+=String(QURAN[x[0]-1].a[x[1]-1]).length; }); return n; }
+  function totalChars(){ if(CH===null){ CH=0; for(var s=1;s<=114;s++) CH+=charsOf(listAyahs('surah',s)); } return CH; }
+  function estMB(rec,list){ return FULLMB[rec]*charsOf(list)/totalChars(); }
+  function matnList(book){
+    var out=[];
+    if(book==='tuhfa'){ out.push(TUHFA_FULL); (CONTENT.tuhfa_lessons||[]).forEach(function(L){ if(L.audio) out.push(/^http/.test(L.audio)?L.audio:arcURL('20230827_20230827_1808',L.audio)); }); }
+    else { out.push(arcURL(JAZ_ITEM,'000  1  متن الجزرية بصوت الشيخ سعد الغامدي.mp3')); (CONTENT.jaz_chapters||[]).forEach(function(C){ if(C.audio) out.push(arcURL(JAZ_ITEM,C.audio)); if(C.audio2) out.push(arcURL(JAZ_ITEM,C.audio2)); }); }
+    return out.filter(function(x,i){return out.indexOf(x)===i});
+  }
+  function countCached(keys){
+    if(!hasCache) return Promise.resolve(0);
+    return caches.open(CN).then(function(c){ return c.keys(); }).then(function(rs){ var set={}; rs.forEach(function(r){set[r.url]=1}); return keys.filter(function(k){return set[k]}).length; }).catch(function(){return 0});
+  }
+  function runJob(items,ui){ /* items: [{key,src}] */
+    if(job) return;
+    job={stop:false,done:0,fail:0,total:items.length};
+    try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+    var i=0, cache;
+    caches.open(CN).then(function(c){ cache=c; return c.keys(); }).then(function(rs){
+      var have={}; rs.forEach(function(r){have[r.url]=1});
+      var todo=items.filter(function(x){ if(have[x.key]){ job.done++; return false; } return true; });
+      var running=0;
+      return new Promise(function(res){
+        function next(){
+          if(job.stop||job.fail>5){ if(!running) res(); return; }
+          if(i>=todo.length){ if(!running) res(); return; }
+          var it=todo[i++]; running++;
+          fetch(it.src).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+            if(b.size<1500) throw 0;
+            return cache.put(it.key,new Response(b,{headers:{'content-type':'audio/mpeg'}}));
+          }).then(function(){ job.done++; },function(e){ job.fail++; job.err=(e&&e.name==='QuotaExceededError')?'quota':''; })
+          .then(function(){ running--; ui(); next(); });
+          if(running<3) next();
+        }
+        ui(); next();
+      });
+    }).then(function(){ var j=job; job=null; ui(j); },function(){ var j=job; if(j) j.fail=j.total; job=null; ui(j); });
+  }
+  function delKeys(keys,ui){ if(!hasCache) return; caches.open(CN).then(function(c){ return Promise.all(keys.map(function(k){return c.delete(k)})); }).then(function(){ ui(); }); }
+
+  /* ---------- panel ---------- */
+  var st=document.createElement('style');
+  st.textContent='.dlov{position:fixed;inset:0;z-index:9000;background:var(--bg,#0d2b22);color:#f3ead2;overflow:auto;direction:rtl;font-family:inherit;padding:0 0 40px}'
+   +'.dlh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(212,175,55,.3);position:sticky;top:0;background:var(--bg,#0d2b22);z-index:2}.dlh b{font-size:18px;color:var(--gold2,#e8c766)}.dlh button{background:none;border:0;color:#f3ead2;font-size:28px;line-height:1}'
+   +'.dlc{margin:14px 14px 0;padding:14px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(255,255,255,.04)}.dlc h4{margin:0 0 8px;color:var(--gold2,#e8c766);font-size:15px}'
+   +'.dlc select{width:100%;padding:9px;border-radius:10px;background:#0a2019;color:#f3ead2;border:1px solid rgba(212,175,55,.4);margin:4px 0;font-family:inherit;font-size:15px}'
+   +'.dlrow{display:flex;gap:8px;margin-top:8px}.dlrow button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.15);color:#f3ead2;font-family:inherit;font-size:14px}.dlrow button.pri{background:linear-gradient(#e8c766,#c9a227);color:#10261d;font-weight:700}.dlrow button:disabled{opacity:.4}'
+   +'.dlbar{height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}.dlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f9e6b,#e8c766);transition:width .2s}'
+   +'.dlst{font-size:13px;color:#cfe3d9;margin-top:6px;line-height:1.6}.dlnote{margin:14px;font-size:12px;color:#cfe3d9;line-height:1.7}'
+   +'.dlchips{display:flex;flex-wrap:wrap;gap:6px}.dlchips button{padding:7px 12px;border-radius:18px;border:1px solid rgba(212,175,55,.4);background:none;color:#f3ead2;font-family:inherit;font-size:14px}.dlchips button.on{background:rgba(212,175,55,.3);border-color:#e8c766}'
+   +'.dlbtn{display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:8px 14px;border-radius:20px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold2,#e8c766);font-family:inherit;font-size:13px}'
+   +'.supov{position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;direction:rtl}.supb{width:100%;max-width:520px;background:#0d2b22;border-top:2px solid #c9a227;border-radius:18px 18px 0 0;padding:16px;color:#f3ead2}'
+   +'.supb textarea{width:100%;min-height:110px;box-sizing:border-box;background:#0a2019;color:#f3ead2;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px;font-family:inherit;font-size:15px}.supb h3{margin:0 0 8px;color:#e8c766}.supok{padding:18px 6px;text-align:center;line-height:2;font-size:16px}';
+  document.head.appendChild(st);
+
+  var S={rec:null,kind:'surah',v:1,book:null};
+  function closeDl(){ var o=document.getElementById('dlov'); if(o) o.remove(); document.body.style.overflow=''; }
+  window.openDownloads=function(focusMatn){
+    if(document.getElementById('dlov')) return;
+    if(!hasCache){ showToast('المتصفح لا يدعم التحميل للاستخدام بدون نت'); return; }
+    S.rec=S.rec||reciter;
+    var f=(typeof curPage!=='undefined'&&document.querySelector('.mp'))?pageAyahs(curPage)[0]:[1,1];
+    S.v=S.kind==='surah'?f[0]:juzOf(f[0],f[1]);
+    var o=document.createElement('div'); o.className='dlov'; o.id='dlov';
+    o.innerHTML='<div class="dlh"><b>التحميل للاستخدام بدون نت</b><button aria-label="إغلاق" id="dlx">×</button></div>'
+     +'<div class="dlc"><h4>القرآن بصوت القارئ</h4><div class="dlchips" id="dlrec"></div>'
+     +'<div class="dlchips" style="margin-top:10px" id="dlkind"><button data-k="surah">سورة</button><button data-k="juz">جزء</button></div>'
+     +'<select id="dlsel"></select><div class="dlst" id="dlinfo"></div><div class="dlbar"><i id="dlfill"></i></div>'
+     +'<div class="dlrow"><button class="pri" id="dlgo">تحميل</button><button id="dlstop" style="display:none">إيقاف</button><button id="dldel">حذف</button></div></div>'
+     +'<div class="dlc" id="dlmatn"><h4>المتون بصوت الشيخ سعد الغامدي</h4></div>'
+     +'<div class="dlnote" id="dlnote"></div>';
+    document.body.appendChild(o); document.body.style.overflow='hidden';
+    o.querySelector('#dlx').onclick=closeDl;
+    var recBox=o.querySelector('#dlrec');
+    RECITERS.forEach(function(r){ var b=document.createElement('button'); b.textContent=r.name; b.dataset.r=r.id; b.onclick=function(){S.rec=r.id; refresh();}; recBox.appendChild(b); });
+    o.querySelectorAll('#dlkind button').forEach(function(b){ b.onclick=function(){ S.kind=b.dataset.k; S.v=1; fillSel(); refresh(); }; });
+    var sel=o.querySelector('#dlsel'); sel.onchange=function(){S.v=+sel.value; refresh();};
+    function fillSel(){ sel.innerHTML=''; var n=S.kind==='surah'?114:30; for(var i=1;i<=n;i++){ var op=document.createElement('option'); op.value=i; op.textContent=S.kind==='surah'?(i+' - '+QURAN[i-1].n):('الجزء '+AR_NUM(i)); sel.appendChild(op);} sel.value=S.v; }
+    fillSel();
+    function curItems(){ return listAyahs(S.kind,S.v).map(function(x){return {key:keyOf(S.rec,x[0],x[1]),src:srcOf(S.rec,x[0],x[1])}}); }
+    function refresh(){
+      o.querySelectorAll('#dlrec button').forEach(function(b){b.classList.toggle('on',b.dataset.r===S.rec)});
+      o.querySelectorAll('#dlkind button').forEach(function(b){b.classList.toggle('on',b.dataset.k===S.kind)});
+      sel.value=S.v;
+      var items=curItems(), list=listAyahs(S.kind,S.v), keys=items.map(function(x){return x.key});
+      var jb=job, busy=!!jb;
+      countCached(keys).then(function(n){
+        if(!o.isConnected) return; var fill=o.querySelector('#dlfill'); if(!fill) return;
+        var info=o.querySelector('#dlinfo');
+        var pct=busy? (jb.done/jb.total*100) : (n/keys.length*100); fill.style.width=pct+'%';
+        info.textContent=busy? ('جارٍ التحميل: '+AR_NUM(jb.done)+' من '+AR_NUM(jb.total)+' آية') :
+          (n===keys.length? '✓ محمّل بالكامل على جهازك' : (n? ('محمّل '+AR_NUM(n)+' من '+AR_NUM(keys.length)+' آية، ') : '')+'الحجم المتوقع حوالي '+mb(estMB(S.rec,list))+' ('+AR_NUM(keys.length)+' آية)');
+        o.querySelector('#dlgo').disabled=busy||n===keys.length; o.querySelector('#dlgo').textContent=n&&n<keys.length?'أكمل التحميل':'تحميل';
+        o.querySelector('#dlstop').style.display=busy?'':'none'; o.querySelector('#dldel').disabled=busy||!n;
+      });
+    }
+    o.querySelector('#dlgo').onclick=function(){ runJob(curItems(),function(j){ refresh(); matnRender(); if(j&&j.fail>5) o.querySelector('#dlinfo').textContent=j.err==='quota'?'المساحة على جهازك لا تكفي':'تعذّر التحميل، تأكد من النت وحاول مرة أخرى'; }); };
+    o.querySelector('#dlstop').onclick=function(){ if(job) job.stop=true; };
+    o.querySelector('#dldel').onclick=function(){ delKeys(curItems().map(function(x){return x.key}),refresh); };
+    function matnRender(){
+      var box=o.querySelector('#dlmatn'); if(!box||!o.isConnected) return;
+      var books=[['tuhfa','تحفة الأطفال','حوالي ٨ ميجا'],['jaz','المقدمة الجزرية','حوالي ١١٠ ميجا']];
+      box.innerHTML='<h4>المتون بصوت الشيخ سعد الغامدي</h4>';
+      books.forEach(function(bk){
+        var keys=matnList(bk[0]), row=document.createElement('div'); row.style.marginTop='10px';
+        row.innerHTML='<div class="dlst" style="font-size:15px;color:#f3ead2">'+bk[1]+' ('+bk[2]+')</div><div class="dlbar"><i></i></div><div class="dlst"></div><div class="dlrow"><button class="pri">تحميل</button><button>حذف</button></div>';
+        box.appendChild(row);
+        var fill=row.querySelector('i'), txt=row.querySelectorAll('.dlst')[1], bs=row.querySelectorAll('button');
+        var jb=job, busy=!!jb;
+        countCached(keys).then(function(n){
+          fill.style.width=(busy&&S.book===bk[0]?jb.done/jb.total*100:n/keys.length*100)+'%';
+          txt.textContent=busy&&S.book===bk[0]?('جارٍ التحميل '+AR_NUM(jb.done)+' من '+AR_NUM(jb.total)):(n===keys.length?'✓ محمّل على جهازك':(n?AR_NUM(n)+' من '+AR_NUM(keys.length)+' ملف':''));
+          bs[0].disabled=busy||n===keys.length; bs[1].disabled=busy||!n;
+        });
+        bs[0].onclick=function(){ S.book=bk[0]; runJob(keys.map(function(k){return {key:k,src:k}}),function(){ matnRender(); refresh(); }); };
+        bs[1].onclick=function(){ delKeys(keys,matnRender); };
+      });
+    }
+    matnRender(); refresh();
+    var note=o.querySelector('#dlnote');
+    var fillNote=function(){ if(navigator.storage&&navigator.storage.estimate) navigator.storage.estimate().then(function(e){ if(note) note.innerHTML='المساحة المستخدمة في التطبيق: '+mb((e.usage||0)/1048576)+'<br>'+base; }); else note.innerHTML=base; };
+    var base='الملفات تُحفظ على جهازك فقط وتعمل بدون نت، ويمكنك حذفها في أي وقت. صوت القرّاء من everyayah.com ومشروع Islamic Network، وصوت المتون من archive.org.';
+    fillNote(); if(focusMatn) setTimeout(function(){ var m=o.querySelector('#dlmatn'); if(m) m.scrollIntoView(); },50);
+  };
+
+  /* entry buttons */
+  function addButtons(){
+    var rb=document.querySelector('.reciter-bar');
+    if(rb&&!rb.querySelector('.dlbtn')){ var b=document.createElement('button'); b.className='dlbtn'; b.textContent='⬇ تحميل بدون نت'; b.onclick=function(){window.openDownloads()}; rb.appendChild(b); }
+    document.querySelectorAll('.audio-box').forEach(function(ab){ if(ab.querySelector('.dlbtn')) return; var b=document.createElement('button'); b.className='dlbtn'; b.textContent='⬇ تحميل المتن بدون نت'; b.onclick=function(){window.openDownloads(true)}; ab.appendChild(b); });
+  }
+  var obs=new MutationObserver(function(){ addButtons(); fixAudios(); });
+  obs.observe(document.getElementById('app'),{childList:true,subtree:true}); addButtons(); fixAudios();
+
+  /* ---------- support form ---------- */
+  function openSupport(){
+    if(document.getElementById('supov')) return;
+    var o=document.createElement('div'); o.className='supov'; o.id='supov';
+    o.innerHTML='<div class="supb"><h3>الدعم الفني</h3><div class="dlchips" id="supt" style="margin-bottom:8px"><button data-t="problem" class="on">مشكلة</button><button data-t="idea">اقتراح</button><button data-t="other">أخرى</button></div>'
+     +'<textarea id="supm" maxlength="1000" placeholder="اكتب مشكلتك أو طلبك هنا"></textarea>'
+     +'<div class="dlst" id="supe"></div><div class="dlrow"><button class="pri" id="sups">إرسال</button><button id="supc">إلغاء</button></div></div>';
+    document.body.appendChild(o);
+    var t='problem';
+    o.querySelectorAll('#supt button').forEach(function(b){ b.onclick=function(){ t=b.dataset.t; o.querySelectorAll('#supt button').forEach(function(x){x.classList.toggle('on',x===b)}); }; });
+    o.onclick=function(e){ if(e.target===o) o.remove(); };
+    o.querySelector('#supc').onclick=function(){ o.remove(); };
+    o.querySelector('#sups').onclick=function(){
+      var m=o.querySelector('#supm').value.trim(), er=o.querySelector('#supe');
+      if(m.length<3){ er.textContent='اكتب رسالتك أولاً'; return; }
+      var btn=o.querySelector('#sups'); btn.disabled=true; er.textContent='جارٍ الإرسال...';
+      fetch(WORKER+'/support',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:m,t:t,p:location.hash.slice(0,50)})})
+       .then(function(r){ if(r.status===429) throw 'limit'; if(!r.ok) throw 0; return r.json(); })
+       .then(function(){ o.querySelector('.supb').innerHTML='<div class="supok">جزاكم الله خيراً، سيتم عرض طلبكم 🤍</div><div class="dlrow"><button id="supx">إغلاق</button></div>'; o.querySelector('#supx').onclick=function(){o.remove()}; },
+        function(e){ btn.disabled=false; er.textContent=e==='limit'?'وصلت للحد اليومي من الرسائل، حاول غداً بإذن الله':'تعذّر الإرسال، تأكد من النت وحاول مرة أخرى'; });
+    };
+  }
+  var fab=document.getElementById('supportFab');
+  if(fab){ fab.removeAttribute('target'); fab.addEventListener('click',function(e){ e.preventDefault(); openSupport(); }); }
+})();
