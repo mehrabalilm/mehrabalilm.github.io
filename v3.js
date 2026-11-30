@@ -254,7 +254,7 @@ const ico=k=>`<div class="ibadge"><svg viewBox="0 0 24 24">${IC[k]}</svg></div>`
 const SECTIONS={
  tuhfa:{h:'#/tuhfa',t:'تحفة الأطفال',d:'٦١ بيتاً بالشرح والصوت والاختبار',full:'متن الجمزوري في أحكام النون الساكنة والتنوين والمدود، مقسّم إلى دروس بالشرح المبسط والاختبار والصوت',s:'١٠ أبواب'},
  jaz:{h:'#/jaz',t:'المقدمة الجزرية',d:'متن ابن الجزري بالنص المحقق والصوت',full:'متن الإمام ابن الجزري فيما يجب على قارئ القرآن أن يعلمه، بالنص المحقق والشرح والصوت لكل باب',s:'١٩ باباً'},
- mushaf:{h:'#/mushaf',t:'المصحف الشريف',d:'٦٠٤ صفحة، بحث، وتلاوة بأربعة قرّاء',full:'القرآن الكريم كاملاً بالنص العثماني، مع بحث فوري في الآيات وتلاوة بأربعة قرّاء',s:'١١٤ سورة'},
+ mushaf:{h:'#/mushaf',t:'المصحف الشريف',d:'٦٠٤ صفحة، بحث، وتلاوة بستة قرّاء',full:'القرآن الكريم كاملاً بالنص العثماني، مع بحث فوري في الآيات وتلاوة بستة قرّاء',s:'١١٤ سورة'},
  adhkar:{h:'#/adhkar',t:'الأذكار',d:'الصباح والمساء والنوم مع عدّاد',full:'أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر',s:'٤ أقسام'},
  prayer:{h:'#/prayer',t:'مواقيت الصلاة',d:'مدينتك، والصلاة القادمة، وتنبيه',full:'اختر مدينتك لترى المواقيت والصلاة القادمة، وفعّل التذكير بالأذان',s:'حسب مدينتك'},
  qibla:{h:'#/qibla',t:'اتجاه القبلة',d:'بوصلة تحدد القبلة من موقعك',full:'بوصلة تحدد اتجاه القبلة من موقعك الحالي',s:'بوصلة'}
@@ -893,4 +893,51 @@ function setNav(r){
   }
   function scan(){ document.querySelectorAll('audio').forEach(prep); }
   new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true}); scan();
+})();
+
+/* ---- 30 Nov QA fixes: audio indicator, bottom clearance, footer contrast ---- */
+(function(){
+  var st=document.createElement('style');
+  st.textContent=
+   'body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}'+
+   'body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 18%,rgba(7,17,15,0));pointer-events:none;z-index:40}'+
+   'footer{color:#c4bfa8!important;font-size:14.5px}footer .src{color:#cfc9b0!important}footer .credit{color:#e0d9bd!important;opacity:1!important}'+
+   '.play-bar .pcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}'+
+   '.play-bar .pmeta{display:flex;align-items:center;gap:8px;direction:ltr}'+
+   '.play-bar .pprog{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}'+
+   '.play-bar .pprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a227,#e9cf7a);transition:width .25s linear}'+
+   '.play-bar .ptime{font-size:12px;color:var(--ink-dim);min-width:84px;text-align:center;direction:rtl;font-family:system-ui,sans-serif}'+
+   '.play-bar{z-index:45!important}.play-bar.is-playing{border-color:var(--gold)}';
+  document.head.appendChild(st);
+  function fmt(t){ if(!isFinite(t)||t<0) t=0; t=Math.floor(t); return AR_NUM(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')); }
+  function sync(){
+    var bars=document.querySelectorAll('.play-bar'); if(!bars.length) return;
+    var pl=null; try{ pl=player; }catch(e){}
+    bars.forEach(function(bar){
+      var info=bar.querySelector('.pinfo'), btn=bar.querySelector('button#pbtn');
+      if(info && !bar.querySelector('.pcol')){
+        var col=document.createElement('div'); col.className='pcol';
+        info.parentNode.insertBefore(col,info); col.appendChild(info);
+        var m=document.createElement('div'); m.className='pmeta';
+        m.innerHTML='<div class="pprog"><i></i></div><span class="ptime">'+fmt(0)+' / '+fmt(0)+'</span>';
+        col.appendChild(m);
+      }
+      var bar_i=bar.querySelector('.pprog i'), tm=bar.querySelector('.ptime');
+      if(pl && pl.audio && pl.audio.src){
+        var a=pl.audio, d=a.duration, c=a.currentTime||0;
+        bar.classList.add('is-playing');
+        if(btn){ btn.textContent='⏹'; btn.setAttribute('aria-label','إيقاف'); }
+        if(info){ try{ info.textContent=QURAN[pl.s-1].n+' · الآية '+AR_NUM(pl.a)+' من '+AR_NUM(QURAN[pl.s-1].a.length)+(a.paused&&!a.ended?' (جارٍ التحميل…)':''); }catch(e){} }
+        if(bar_i) bar_i.style.width=(isFinite(d)&&d>0?Math.min(100,c/d*100):0)+'%';
+        if(tm) tm.textContent=fmt(c)+' / '+fmt(isFinite(d)?d:0);
+      } else {
+        bar.classList.remove('is-playing');
+        if(btn){ btn.textContent='▶'; btn.setAttribute('aria-label','تشغيل'); }
+        if(info) info.textContent=(bar.id==='pgbar')?'تشغيل الصفحة من أولها':'تشغيل السورة من البداية';
+        if(bar_i) bar_i.style.width='0%';
+        if(tm) tm.textContent=fmt(0)+' / '+fmt(0);
+      }
+    });
+  }
+  setInterval(sync,250); sync();
 })();
