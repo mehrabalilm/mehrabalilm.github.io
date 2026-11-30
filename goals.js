@@ -142,6 +142,7 @@
       return r.ok;
     }catch(e){ return false; }
   }
+  window.malWirdSync=function(){return wirdSync(false);};
   window.glPushOn=async function(){
     if(!pushOK()){ window._glMsg='هذا المتصفح لا يدعم إشعارات التطبيق المغلق. على الآيفون أضف التطبيق للشاشة الرئيسية أولاً.'; glRender(); return; }
     var p=Notification.permission==='granted'?'granted':await Notification.requestPermission();
@@ -154,7 +155,7 @@
   };
   window.glPushOff=async function(){
     LS.set('mal_wird_push',{on:false}); window._glMsg='';
-    try{ var reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(sub) await fetch(PUSH_API+'/wird/off',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}); }catch(e){}
+    try{ var reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(sub){ await fetch(PUSH_API+'/wird/off',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}); var n=LS.get('mal_notif',null); if(!(n&&n.on)) await sub.unsubscribe(); } }catch(e){}
     glRender();
   };
   function pushCard(){
