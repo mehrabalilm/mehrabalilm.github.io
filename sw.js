@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v44';
+const CACHE = 'mehrab-v45';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3',
   ];
 self.addEventListener('install', e => {
@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   const sameOrigin = url.origin === self.location.origin;
+  if (!sameOrigin && url.hostname.endsWith('mp3quran.net')) return; // recitation audio streams straight from the network
   if (sameOrigin && (e.request.mode === 'navigate' || FRESH.test(url.pathname))) {
     // network first: always the newest app code, cache only when offline
     e.respondWith(
