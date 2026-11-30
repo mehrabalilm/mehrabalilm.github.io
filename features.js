@@ -179,7 +179,7 @@
       var fam='"Amiri Quran","Amiri","Noto Naskh Arabic",serif', fs=isA?64:50, lh, lines;
       cv.width=W; cv.height=1350; ctx=cv.getContext('2d'); ctx.direction='rtl'; ctx.textAlign='center';
       for(;fs>=30;fs-=4){ ctx.font=fs+'px '+fam; lines=wrap(ctx,c.body,W-2*PAD); lh=fs*(isA?1.9:1.8); if(lines.length*lh<=820) break; }
-      var bodyH=lines.length*lh, H0=Math.max(1350,bodyH+560);
+      var bodyH=lines.length*lh, H0=Math.max(1080,bodyH+560);
       cv.height=H0; ctx=cv.getContext('2d'); ctx.direction='rtl'; ctx.textAlign='center';
       var g=ctx.createLinearGradient(0,0,W,H0); g.addColorStop(0,'#0b1a16'); g.addColorStop(1,'#10312a'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H0);
       ctx.strokeStyle='#c9a227'; ctx.lineWidth=4; ctx.strokeRect(36,36,W-72,H0-72); ctx.lineWidth=1.5; ctx.strokeRect(52,52,W-104,H0-104);
