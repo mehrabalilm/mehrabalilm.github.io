@@ -532,7 +532,7 @@ function vHome(){
     <div class="card" onclick="location.hash='#/mushaf'">
       <div class="big-ico">ﷲ</div>
       <h3>المصحف الشريف</h3>
-      <p>القرآن الكريم كاملاً بالنص العثماني الموثق، مع بحث فوري في الآيات وتلاوة بأربعة قرّاء</p>
+      <p>القرآن الكريم كاملاً بالنص العثماني الموثق، مع بحث فوري في الآيات وتلاوة بستة قرّاء</p>
       <span class="stat">١١٤ سورة · ٦٢٣٦ آية</span>
     </div>
     <div class="card" onclick="location.hash='#/adhkar'">
@@ -949,9 +949,10 @@ function togglePlay(s){
 }
 
 /* ================= v2: last read, adhkar, prayer times ================= */
+const _MEM = {};
 const LS = {
-  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
-  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  get(k,d){ try{ const v=localStorage.getItem(k); if(v) return JSON.parse(v); }catch(e){} return (k in _MEM)?_MEM[k]:d; },
+  set(k,v){ _MEM[k]=v; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
 function saveLastRead(s,a){ LS.set('mal_last',{s,a,t:Date.now()}); }
 function resumeCard(){
@@ -1721,7 +1722,8 @@ async function toggleNotif(){
   } else unsubPush();
 }
 function setBefore(v){ const cfg=LS.get('mal_notif',{on:false,before:0}); cfg.before=+v; LS.set('mal_notif',cfg); scheduleNotifs(); syncPush(); }
-function setCity(i){ LS.set('mal_city',{i:+i}); scheduleNotifs(); syncPush(); vPrayer(); }
+let _cityT=null;
+function setCity(i){ LS.set('mal_city',{i:+i}); clearTimeout(_cityT); _cityT=setTimeout(()=>{ try{scheduleNotifs();syncPush();}catch(e){} vPrayer(); },450); }
 function useMyLocation(){
   if(!navigator.geolocation){ showToast('المتصفح لا يدعم تحديد الموقع'); return; }
   navigator.geolocation.getCurrentPosition(pos=>{
@@ -1787,7 +1789,7 @@ function stopQibla(){
   window.removeEventListener('deviceorientation',_qH,true);
   _qH=null; clearTimeout(_qT); _qT=null;
 }
-function qCity(i){ LS.set('mal_city',{i:+i}); try{scheduleNotifs();syncPush();}catch(e){} vQibla(); }
+function qCity(i){ LS.set('mal_city',{i:+i}); clearTimeout(_cityT); _cityT=setTimeout(()=>{ try{scheduleNotifs();syncPush();}catch(e){} vQibla(); },450); }
 function qLoc(){
   const st=document.getElementById('qstatus');
   if(!navigator.geolocation){ if(st) st.textContent='المتصفح لا يدعم تحديد الموقع، اختر مدينتك من القائمة'; return; }
