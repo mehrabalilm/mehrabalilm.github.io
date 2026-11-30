@@ -1656,7 +1656,9 @@ async function unsubPush(){
   try{
     if(!pushSupported()) return;
     const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription();
-    if(sub){ try{ await fetch(PUSH_API+'/unsubscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}); }catch(e){} await sub.unsubscribe(); }
+    if(sub){ try{ await fetch(PUSH_API+'/unsubscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}); }catch(e){}
+      let wirdOn=false; try{ const w=LS.get('mal_wird_push',null); wirdOn=!!(w&&w.on); }catch(e){}
+      if(wirdOn && window.malWirdSync){ await window.malWirdSync(); } else { await sub.unsubscribe(); } }
   }catch(e){}
 }
 let pTimer=null, notifTimers=[];
