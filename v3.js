@@ -255,7 +255,7 @@ const SECTIONS={
  tuhfa:{h:'#/tuhfa',t:'تحفة الأطفال',d:'٦١ بيتاً بالشرح والصوت والاختبار',full:'متن الجمزوري في أحكام النون الساكنة والتنوين والمدود، مقسّم إلى دروس بالشرح المبسط والاختبار والصوت',s:'١٠ أبواب'},
  jaz:{h:'#/jaz',t:'المقدمة الجزرية',d:'متن ابن الجزري بالنص المحقق والصوت',full:'متن الإمام ابن الجزري فيما يجب على قارئ القرآن أن يعلمه، بالنص المحقق والشرح والصوت لكل باب',s:'١٩ باباً'},
  mushaf:{h:'#/mushaf',t:'المصحف الشريف',d:'٦٠٤ صفحة، بحث، وتلاوة بستة قرّاء',full:'القرآن الكريم كاملاً بالنص العثماني، مع بحث فوري في الآيات وتلاوة بستة قرّاء',s:'١١٤ سورة'},
- adhkar:{h:'#/adhkar',t:'الأذكار',d:'الصباح والمساء والنوم مع عدّاد',full:'أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر',s:'٤ أقسام'},
+ adhkar:{h:'#/adhkar',t:'الأذكار',d:'الصباح والمساء والنوم مع عدّاد',full:'أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر',s:'٩ أقسام'},
  prayer:{h:'#/prayer',t:'مواقيت الصلاة',d:'مدينتك، والصلاة القادمة، وتنبيه',full:'اختر مدينتك لترى المواقيت والصلاة القادمة، وفعّل التذكير بالأذان',s:'حسب مدينتك'},
  qibla:{h:'#/qibla',t:'اتجاه القبلة',d:'بوصلة تحدد القبلة من موقعك',full:'بوصلة تحدد اتجاه القبلة من موقعك الحالي',s:'بوصلة'}
 };
@@ -899,7 +899,7 @@ function setNav(r){
 (function(){
   var st=document.createElement('style');
   st.textContent=
-   'body{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))!important}'+
+   'body{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}'+
    'body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 18%,rgba(7,17,15,0));pointer-events:none;z-index:40}'+
    'footer{color:#c4bfa8!important;font-size:14.5px}footer .src{color:#cfc9b0!important}footer .credit{color:#e0d9bd!important;opacity:1!important}'+
    '.play-bar .pcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}'+
