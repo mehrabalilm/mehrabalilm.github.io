@@ -539,7 +539,7 @@ function vHome(){
       <div class="big-ico">📿</div>
       <h3>الأذكار</h3>
       <p>أذكار الصباح والمساء وبعد الصلاة والنوم مكتوبة، مع عدّاد لكل ذكر</p>
-      <span class="stat">٤ أقسام</span>
+      <span class="stat">٩ أقسام</span>
     </div>
     <div class="card" onclick="location.hash='#/prayer'">
       <div class="big-ico">🕋</div>
@@ -1764,7 +1764,7 @@ function vPrayer(){
     const {nx}=nextPrayerInfo(city); const t=new Date();
     const todays=computePrayers(city,t);
     $('#ptimes').innerHTML = todays.map(x=>`<div class="prow ${nx&&nx.k===x.k&&nx.d.getTime()-t.getTime()<86400000&&todays.some(y=>y.k===x.k&&y.d.getTime()===nx.d.getTime())?'next':''}"><span>${x.n}</span><span class="tm">${fmtT(x.d,tz)}</span></div>`).join('');
-    $('#npn').textContent = nx.n; $('#npc').textContent = fmtCountdown(nx.d-t);
+    $('#npn').textContent = nx.n + (typeof tomTag==='function'?tomTag(nx,city):''); $('#npc').textContent = fmtCountdown(nx.d-t);
   };
   paint(); pTimer=setInterval(paint,1000);
   window.scrollTo(0,0);
@@ -1875,7 +1875,7 @@ function vQibla(){
 function route(){
   document.body.classList.remove('reading'); stopPlayer(); unwatchReading(); clearInterval(pTimer); try{stopQibla();}catch(e){}
   const h = location.hash || '#/';
-  const parts = h.replace(/^#\//,'').split('/');
+  const parts = h.replace(/^#\//,'').split('/'); if(/^(jazariya|jazariyah|jazaria|jazariyyah|jazari)$/i.test(parts[0])) parts[0]='jaz';
   if(h==='#/' || h==='#') vHome();
   else if(parts[0]==='tuhfa' && parts[1]) vTuhfaLesson(+parts[1]);
   else if(parts[0]==='tuhfa') vTuhfa();
@@ -1923,7 +1923,7 @@ window.addEventListener('appinstalled', function(){
 <script src="v3.js"></script>
 <script src="features.js"></script>
 <script src="goals.js"></script>
-<script src="reciters.js?v=3"></script>
-<script src="style2.js?v=1"></script>
+<script src="reciters.js?v=4"></script>
+<script src="style2.js?v=2"></script>
 </body>
 </html>
