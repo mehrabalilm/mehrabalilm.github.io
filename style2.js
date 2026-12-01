@@ -2,6 +2,7 @@
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s);};
+  window.tomTag=tomTag; function tomTag(nx,city){ try{ var f=function(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:city[3]}).format(d); }; return f(nx.d)!==f(new Date())?' (غداً)':''; }catch(e){ return ''; } }
   function AN(n){ try{return AR_NUM(n);}catch(e){return String(n);} }
 
   /* ---------- original artwork ---------- */
@@ -231,7 +232,7 @@
       if(np&&!np.classList.contains('np2')){
         np.className='np2 art-dusk';
         np.innerHTML='<div class="np-top"><span class="np-l">الصلاة القادمة</span><span class="np-city">'+city[0]+'</span></div><div class="np-row"><div><div class="np-n" id="npn">…</div><div class="np-t" id="npt"></div></div><div class="np-cd"><small>باقي</small><div class="np-c" id="npc">--:--:--</div></div></div>';
-        var nx=nextPrayerInfo(city).nx; $('#npn').textContent=nx.n; $('#npc').textContent=fmtCountdown(nx.d-new Date());
+        var nx=nextPrayerInfo(city).nx; $('#npn').textContent=nx.n+tomTag(nx,city); $('#npc').textContent=fmtCountdown(nx.d-new Date());
         np.insertAdjacentHTML('beforeend','<div class="np-act"><button data-adh="1" onclick="malAdhan()">▶ تشغيل الأذان</button><button onclick="malIqama()">شاشة الإقامة</button></div>'); adhLbl();
         fillNP();
         var pt=$('#ptimes'), c1=document.createElement('div'); c1.className='card2';
@@ -266,7 +267,7 @@
     var act='';
     try{ var s=npState(); act = s==='on' ? '<button onclick="npTest()">🔔 جرّب التنبيه</button>' : (s==='off') ? '<button onclick="npEnable()">🔔 فعّل تنبيه الأذان</button>' : '<a href="#/prayer" style="color:var(--gold2)">⚙ إعدادات التنبيه</a>'; }catch(e){ act='<a href="#/prayer">⚙ إعدادات التنبيه</a>'; }
     return '<div class="hh" id="npstrip"><div class="ht"><b>'+greet+'</b><a href="#/qibla">'+city[0]+' <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a></div>'+
-      '<div class="hl">الصلاة القادمة</div><div class="hn">'+nx.n+'</div><div class="hm">'+fmtT(nx.d,city[3])+'</div>'+
+      '<div class="hl">الصلاة القادمة</div><div class="hn">'+nx.n+tomTag(nx,city)+'</div><div class="hm">'+fmtT(nx.d,city[3])+'</div>'+
       '<div class="hc"><small>باقي</small><span id="npcd">'+fmtCountdown(nx.d-new Date())+'</span></div>'+
       '<div class="hb"><a href="#/prayer">كل المواقيت</a><button data-adh="1" onclick="malAdhan()">▶ تشغيل الأذان</button></div><div class="hs">'+act+'</div></div>'+iqEntry()+verseCard();
   }
