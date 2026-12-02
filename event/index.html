@@ -106,12 +106,29 @@ a.back{color:#8a8168;font-size:13px;text-decoration:none;display:block;text-alig
 const API = 'https://mehrab-event.hamodedarwish86.workers.dev';
 const $ = id => document.getElementById(id);
 const arNum = n => Number(n||0).toLocaleString('ar-EG');
-let me = null;            // {name, token}
 let board = null;
 let tab = 'top';
 let pendS = 0, pendD = 0, flushing = false;
 
-try { me = JSON.parse(localStorage.getItem('mal_ev') || 'null'); } catch(e) {}
+function saveSession(m) {
+  const j = JSON.stringify(m);
+  localStorage.setItem('mal_ev', j);
+  localStorage.setItem('mal_ev_bk', j); // backup copy in case the main key is lost
+}
+function loadSession() {
+  for (const k of ['mal_ev', 'mal_ev_bk']) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || 'null');
+      if (v && typeof v === 'object' && v.token && v.name) { saveSession(v); return v; }
+    } catch(e) {}
+  }
+  return null;
+}
+function clearSession() {
+  localStorage.removeItem('mal_ev');
+  localStorage.removeItem('mal_ev_bk');
+}
+let me = loadSession();
 
 function show(id, on) { $(id).classList.toggle('hidden', !on); }
 
@@ -194,7 +211,7 @@ $('joinBtn').onclick = async () => {
     const r = await api('/join', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name}) });
     if (r.error === 'name_taken') $('joinErr').textContent = 'هذا الاسم مسجل بالفعل — جرّب اسمًا آخر';
     else if (r.error) $('joinErr').textContent = 'اسم غير صالح (بدون روابط أو رموز)';
-    else { me = { name: r.name, token: r.token }; localStorage.setItem('mal_ev', JSON.stringify(me)); refreshMe(); refreshBoard(); }
+    else { me = { name: r.name, token: r.token }; saveSession(me); refreshMe(); refreshBoard(); }
   } catch(e) { $('joinErr').textContent = 'تعذر الاتصال — حاول مرة أخرى'; }
   $('joinBtn').disabled = false;
 };
@@ -238,7 +255,7 @@ async function sendAdd(kind, n) {
   } else if (r.error === 'not_live') {
     pendS = 0; pendD = 0; refreshBoard();
   } else if (r.error === 'bad_token') {
-    localStorage.removeItem('mal_ev'); me = null; renderAll();
+    clearSession(); me = null; renderAll();
   }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
@@ -256,7 +273,7 @@ async function refreshMe() {
       myTotals = { salawat: r.salawat, dhikr: r.dhikr };
       $('myLine').innerHTML = 'مركزك الآن: <b>#' + arNum(r.rank) + '</b>، مجموعك: <b>' + arNum(r.total) + '</b>';
       updateNums();
-    } else if (r.error === 'bad_token') { localStorage.removeItem('mal_ev'); me = null; renderAll(); }
+    } else if (r.error === 'bad_token') { clearSession(); me = null; renderAll(); }
   } catch(e) {}
 }
 
