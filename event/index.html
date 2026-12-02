@@ -151,8 +151,9 @@ function fmtLeft(ms) {
 
 async function refreshBoard() {
   try {
-    board = await api('/board');
-    renderAll();
+    const nb = await api('/board');
+    board = nb;
+    renderAll(); renderMine();
   } catch(e) { $('boardBox').innerHTML = '<div class="empty">تعذر التحميل — تحقق من الاتصال</div>'; }
 }
 
@@ -226,15 +227,41 @@ function tap(kind) {
 }
 let flushTimer = null;
 function scheduleFlush() {
-  if (!flushTimer) flushTimer = setTimeout(flush, 5000);
+  if (!flushTimer) flushTimer = setTimeout(flush, 1500);
 }
 function updateNums() {
   $('numSalawat').textContent = arNum((myTotals.salawat||0) + pendS);
   $('numDhikr').textContent = arNum((myTotals.dhikr||0) + pendD);
+  renderMine();
   const p = pendS + pendD;
   $('pendingLine').textContent = p ? 'يُسجَّل… (' + arNum(p) + ' في الانتظار)' : '';
 }
 let myTotals = {salawat: 0, dhikr: 0};
+let srvRank = 0;
+// instant local total + rank: server totals + unsent taps, re-ranked against the last board
+function renderMine() {
+  if (!me || !srvRank) return;
+  const s = (myTotals.salawat||0) + pendS, d = (myTotals.dhikr||0) + pendD, t = s + d;
+  let rank = srvRank;
+  if (board && board.top && board.top.length) {
+    const others = board.top.filter(r => r.name !== me.name);
+    const ahead = others.filter(r => r.total > t).length;
+    const last = board.top[board.top.length - 1];
+    const known = board.top.some(r => r.name === me.name) || (last && last.total < t);
+    if (known) rank = ahead + 1; else rank = Math.min(srvRank, Math.max(ahead + 1, srvRank));
+  }
+  $('myLine').innerHTML = 'مركزك الآن: <b>#' + arNum(rank) + '</b>، مجموعك: <b>' + arNum(t) + '</b>';
+  // reflect in the board row immediately
+  if (board && board.top) {
+    const row = board.top.find(r => r.name === me.name);
+    if (row) { row.salawat = s; row.dhikr = d; row.total = t; board.top.sort((a,b) => b.total - a.total);
+      board.top_salawat && (board.top_salawat.find(r=>r.name===me.name)||{}).salawat !== undefined && (board.top_salawat.find(r=>r.name===me.name).salawat = s);
+      board.top_dhikr && (board.top_dhikr.find(r=>r.name===me.name)||{}).dhikr !== undefined && (board.top_dhikr.find(r=>r.name===me.name).dhikr = d);
+      board.top_salawat && board.top_salawat.sort((a,b)=>b.salawat-a.salawat);
+      board.top_dhikr && board.top_dhikr.sort((a,b)=>b.dhikr-a.dhikr);
+      renderBoard(); }
+  }
+}
 async function flush() {
   clearTimeout(flushTimer); flushTimer = null;
   if (flushing || (!pendS && !pendD) || !me) return;
@@ -243,7 +270,7 @@ async function flush() {
   try {
     if (s) await sendAdd('salawat', s);
     if (d) await sendAdd('dhikr', d);
-  } finally { flushing = false; updateNums(); }
+  } finally { flushing = false; updateNums(); refreshMe(); if (pendS || pendD) scheduleFlush(); }
 }
 async function sendAdd(kind, n) {
   const r = await api('/add', { method: 'POST', headers: {'Content-Type':'application/json'},
@@ -266,12 +293,12 @@ window.addEventListener('pagehide', () => {
 });
 
 async function refreshMe() {
-  if (!me) return;
+  if (!me || flushing) return;
   try {
     const r = await api('/me?t=' + encodeURIComponent(me.token));
     if (r.ok) {
       myTotals = { salawat: r.salawat, dhikr: r.dhikr };
-      $('myLine').innerHTML = 'مركزك الآن: <b>#' + arNum(r.rank) + '</b>، مجموعك: <b>' + arNum(r.total) + '</b>';
+      srvRank = r.rank;
       updateNums();
     } else if (r.error === 'bad_token') { clearSession(); me = null; renderAll(); }
   } catch(e) {}
@@ -286,8 +313,8 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 
 refreshBoard();
 refreshMe();
-setInterval(refreshBoard, 10000);
-setInterval(refreshMe, 30000);
+setInterval(() => { if (!document.hidden) refreshBoard(); }, 6000);
+setInterval(() => { if (!document.hidden) refreshMe(); }, 20000);
 setInterval(() => renderAll(), 1000); // countdown tick
 </script>
 </body>
