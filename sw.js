@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v51';
+const CACHE = 'mehrab-v52';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './style2.js?v=2', './event/', './event/index.html',
   ];
 self.addEventListener('install', e => {
