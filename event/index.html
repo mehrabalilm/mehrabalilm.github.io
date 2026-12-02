@@ -89,6 +89,27 @@ a.back{color:#8a8168;font-size:13px;text-decoration:none;display:block;text-alig
     <div id="winnerStats" style="color:#b9ae8f;font-size:14px"></div>
   </div>
 
+
+  <!-- winner-only prize card -->
+  <div class="card hidden" id="prizeCard" style="text-align:center;border-color:rgba(201,162,39,.5);box-shadow:0 0 40px rgba(201,162,39,.15)">
+    <div style="font-size:54px">🏆</div>
+    <div style="font-family:'Aref Ruqaa',serif;color:var(--gold2);font-size:28px;line-height:1.7">مبروك! أنت فائز مسابقة الذكر</div>
+    <div id="prizeName" style="font-family:'Aref Ruqaa',serif;color:#fff3cf;font-size:36px;line-height:1.6"></div>
+    <div id="prizeStats" style="color:#b9ae8f;font-size:15px;line-height:1.9"></div>
+    <div style="color:#b9ae8f;font-size:13px;margin-top:12px;text-align:right">الاسم على الشهادة (من تسجيلك، تقدر تعدّله):</div>
+    <input type="text" id="certName" maxlength="30" style="margin-top:6px">
+    <button class="btn" id="certSave">🖼️ احفظ الشهادة</button>
+    <button class="btn" id="certShare" style="background:none;border:1px solid var(--gold-dim);color:var(--gold2)">مشاركة الشهادة</button>
+    <div style="border-top:1px solid rgba(201,162,39,.2);margin-top:14px;padding-top:12px">
+      <div style="color:var(--gold2);font-size:15px;margin-bottom:6px">🎁 مكافأة الفائز: خلفية التطبيق من صورك</div>
+      <input type="file" id="bgFile" accept="image/*" style="display:none">
+      <button class="btn" id="bgPick" style="margin-top:6px">🖼️ اختر صورة من المعرض</button>
+      <button class="btn" id="bgReset" style="background:none;border:1px solid var(--gold-dim);color:var(--gold2);margin-top:8px">↩️ رجّع الخلفية الافتراضية</button>
+      <div id="bgMsg" style="font-size:12px;color:#8a8168;margin-top:6px">الصورة تتحفظ على جهازك بس، وتتصغّر تلقائيًا، وبنحط طبقة غامقة فوقها علشان الكتابة تفضل واضحة.</div>
+    </div>
+    <img id="certPrev" style="width:100%;border-radius:10px;margin-top:12px;display:none" alt="الشهادة">
+    <div style="font-size:12px;color:#8a8168;margin-top:8px">هذه البطاقة تظهر عند الفائز فقط على جهازه، وتنتهي بعد يوم من انتهاء المسابقة. احفظ الشهادة قبل ذلك.</div>
+  </div>
   <!-- leaderboard -->
   <div class="card">
     <div class="tabs">
@@ -103,7 +124,17 @@ a.back{color:#8a8168;font-size:13px;text-decoration:none;display:block;text-alig
 </div>
 
 <script>
+(function(){try{
+  var d=localStorage.getItem('mal_bg'); if(!d) return;
+  var st=document.createElement('style'); st.id='malBgStyle';
+  st.textContent='html{background:#07110f!important}body{background:transparent!important}#malBg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(7,17,15,.74),rgba(7,17,15,.82)),url("'+d+'") center/cover no-repeat}';
+  document.head.appendChild(st);
+  document.addEventListener('DOMContentLoaded',function(){var div=document.createElement('div'); div.id='malBg'; document.body.insertBefore(div,document.body.firstChild);var b=document.createElement('button');b.textContent='↩️ الخلفية الافتراضية';b.style.cssText='position:fixed;left:10px;bottom:92px;z-index:60;background:rgba(7,17,15,.85);color:#e8c766;border:1px solid rgba(201,162,39,.4);border-radius:14px;padding:5px 10px;font-size:12px;font-family:inherit';b.onclick=function(){localStorage.removeItem('mal_bg');location.reload();};document.body.appendChild(b);});
+}catch(e){}})();
+</script>
+<script>
 const API = 'https://mehrab-event.hamodedarwish86.workers.dev';
+const PUBLIC_MS = 86400000; // winner name + certificate show for 24h after the end
 const $ = id => document.getElementById(id);
 const arNum = n => Number(n||0).toLocaleString('ar-EG');
 let board = null;
@@ -171,11 +202,11 @@ function renderAll() {
     show('winnerCard', false);
   } else {
     show('timerBox', false);
-    if (board.winner) {
+    if (board.winner && Date.now() < board.end + PUBLIC_MS) {
       show('winnerCard', true);
       $('winnerName').textContent = board.winner.name;
-      $('winnerStats').textContent = 'المجموع: ' + arNum(board.winner.total) + ' — صلاة على النبي: ' + arNum(board.winner.salawat) + ' — ذكر: ' + arNum(board.winner.dhikr);
-    }
+      $('winnerStats').textContent = 'المجموع: ' + arNum(board.winner.total) + ' — صلاة على النبي: ' + arNum(board.winner.salawat) + ' — ذكر: ' + arNum(board.winner.dhikr) + ' — يظهر الاسم للجميع يومًا واحدًا بعد انتهاء المسابقة';
+    } else { show('winnerCard', false); show('timerBox', true); $('timerBox').innerHTML = 'انتهت المسابقة — جزاكم الله خيرًا على المشاركة'; }
   }
   show('joinCard', !me && board.phase !== 'ended');
   show('playBox', !!me && board.phase === 'live');
@@ -311,6 +342,67 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   renderBoard();
 });
 
+
+// ---- winner-only prize card + certificate ----
+async function drawCert(name,total){
+  await Promise.all([document.fonts.load('90px "Aref Ruqaa"'),document.fonts.load('36px "Amiri Quran"'),document.fonts.load('34px Amiri')]).catch(()=>{});
+  const W=1600,H=1131,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
+  let g=x.createRadialGradient(W/2,H*0.4,50,W/2,H*0.4,W*0.7);g.addColorStop(0,'#12302a');g.addColorStop(0.6,'#0a1a16');g.addColorStop(1,'#07110f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#c9a227';x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.strokeStyle='rgba(232,199,102,.55)';x.lineWidth=1;x.strokeRect(56,56,W-112,H-112);
+  x.strokeStyle='#e8c766';x.lineWidth=2;
+  [[44,44,1,1],[W-44,44,-1,1],[44,H-44,1,-1],[W-44,H-44,-1,-1]].forEach(([ox,oy,sx,sy])=>{x.save();x.translate(ox,oy);x.scale(sx,sy);x.beginPath();x.moveTo(6,142);x.lineTo(6,45);x.quadraticCurveTo(6,6,45,6);x.lineTo(142,6);x.stroke();x.beginPath();x.arc(45,45,14,0,7);x.stroke();x.restore();});
+  const T=(t,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(t,W/2,y);};
+  T('🕌 محراب العلم',150,'40px "Aref Ruqaa"','#e8c766');
+  T('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',205,'32px "Amiri Quran"','#c9a227');
+  T('شهادة تقدير',330,'bold 92px "Aref Ruqaa"','#e8c766');
+  T('تُمنح هذه الشهادة إلى',410,'34px Amiri','#b9ae8f');
+  let fs=92;x.font=fs+'px "Aref Ruqaa"';while(x.measureText(name).width>1100&&fs>40){fs-=4;x.font=fs+'px "Aref Ruqaa"';}
+  T(name,540,fs+'px "Aref Ruqaa"','#fff3cf');
+  x.strokeStyle='rgba(201,162,39,.6)';x.lineWidth=2;x.beginPath();x.moveTo(W/2-380,575);x.lineTo(W/2+380,575);x.stroke();
+  T('لفوزه بالمركز الأول في مسابقة الذكر والصلاة على النبي ﷺ',660,'34px Amiri','#efe8d4');
+  T('بمجموع '+Number(total).toLocaleString('ar-EG')+' ذِكرًا وصلاةً على النبي، خلال ثلاثة أيام',722,'34px Amiri','#efe8d4');
+  T('﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾',810,'36px "Amiri Quran"','#c9a227');
+  x.beginPath();x.arc(W/2,955,56,0,7);x.strokeStyle='#c9a227';x.lineWidth=3;x.stroke();x.fillStyle='#0d211c';x.fill();T('🏆',975,'52px sans-serif','#e8c766');
+  x.textAlign='left';x.font='28px Amiri';x.fillStyle='#b9ae8f';x.fillText('mehrabalilm.github.io',130,985);
+  x.textAlign='right';x.fillText('٢ – ٥ ديسمبر ٢٠٢٦',W-130,985);
+  return c;
+}
+
+// reward handlers
+$('bgPick').onclick=()=>$('bgFile').click();
+$('bgFile').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  try{
+    const url=URL.createObjectURL(f); const img=new Image(); await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url;});
+    const M=1280, k=Math.min(1,M/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    const data=c.toDataURL('image/jpeg',0.72);
+    localStorage.setItem('mal_bg',data);
+    $('bgMsg').textContent='تم! الخلفية اتطبّقت ('+Math.round(data.length/1024)+' ك.ب على جهازك).'; applyBgNow(data);
+  }catch(err){ $('bgMsg').textContent='تعذّر حفظ الصورة، جرّب صورة أصغر.'; }
+};
+$('bgReset').onclick=()=>{ localStorage.removeItem('mal_bg'); const d=document.getElementById('malBg'); if(d) d.remove(); const st=document.getElementById('malBgStyle'); if(st) st.remove(); $('bgMsg').textContent='رجعت الخلفية الافتراضية.'; };
+function applyBgNow(data){
+  let st=document.getElementById('malBgStyle'); if(!st){ st=document.createElement('style'); st.id='malBgStyle'; document.head.appendChild(st); }
+  st.textContent='html{background:#07110f!important}body{background:transparent!important}#malBg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(7,17,15,.74),rgba(7,17,15,.82)),url("'+data+'") center/cover no-repeat}';
+  if(!document.getElementById('malBg')){ const d=document.createElement('div'); d.id='malBg'; document.body.insertBefore(d,document.body.firstChild); }
+}
+let prizeShown=false;
+async function checkPrize(){
+  if(board&&board.phase==='ended'&&me&&board.winner&&board.winner.name===me.name){ try{localStorage.setItem('mal_ev_won',JSON.stringify({name:me.name,total:board.winner.total,until:board.end+PUBLIC_MS}));}catch(e){} }
+  let won=null; try{won=JSON.parse(localStorage.getItem('mal_ev_won')||'null');}catch(e){}
+  if(!won||!me||won.name!==me.name||Date.now()>won.until){show('prizeCard',false);return;}
+  board=board||{}; const W=won; const bw={name:W.name,total:W.total};
+  show('prizeCard',true);
+  if(prizeShown) return; prizeShown=true;
+  $('prizeName').textContent=me.name; $('certName').value=me.name;
+  $('prizeStats').innerHTML='المركز الأول بمجموع '+arNum(board.winner.total)+'<br>جعله الله في ميزان حسناتك، وتقبّل منك ﷺ';
+  const upd=async()=>{const c=await drawCert($('certName').value.trim()||me.name,bw.total);const img=$('certPrev');img.src=c.toDataURL('image/png');img.style.display='block';return c;};
+  await upd(); $('certName').oninput=()=>{clearTimeout(window._ct);window._ct=setTimeout(upd,300);};
+  $('certSave').onclick=async()=>{const c=await upd();c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='شهادة-مسابقة-الذكر.png';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);});};
+  $('certShare').onclick=async()=>{const c=await upd();c.toBlob(async b=>{const f=new File([b],'certificate.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'شهادة مسابقة الذكر'});}catch(e){}}else{alert('المشاركة غير مدعومة هنا، استخدم زر الحفظ');}});};
+}
+setInterval(checkPrize,1000);
 refreshBoard();
 refreshMe();
 setInterval(() => { if (!document.hidden) refreshBoard(); }, 6000);
