@@ -996,15 +996,15 @@ function setNav(r){
 (function(){
   var V='02dec-event';
   try{
-    if(localStorage.getItem('mal_ev')===V)return;
-    if(!localStorage.getItem('mal_upd')){localStorage.setItem('mal_ev',V);return;}
+    if(localStorage.getItem('mal_ev_note')===V)return;
+    if(!localStorage.getItem('mal_upd')){localStorage.setItem('mal_ev_note',V);return;}
     function show(){
-      if(localStorage.getItem('mal_ev')===V||document.querySelector('.upd'))return;
+      if(localStorage.getItem('mal_ev_note')===V||document.querySelector('.upd'))return;
       var d=document.createElement('div');d.className='upd';
       d.innerHTML='<div class="upd-c"><div class="upd-t">🏆 مسابقة الذكر — وفي ذلك فليتنافس المتنافسون</div><div class="upd-s">ثلاثة أيام من الذكر والصلاة على النبي ﷺ: سجّل اسمك، وعدّ بزرّي العدّاد، وتابع ترتيبك مباشرة. والفائز يُعلَن هنا في الرئيسية.</div><button type="button">شارك الآن</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">لاحقاً</button></div>';
       var bs=d.querySelectorAll('button');
-      bs[0].onclick=function(){localStorage.setItem('mal_ev',V);d.remove();location.href='./event/';};
-      bs[1].onclick=function(){localStorage.setItem('mal_ev',V);d.remove();};
+      bs[0].onclick=function(){localStorage.setItem('mal_ev_note',V);d.remove();location.href='./event/';};
+      bs[1].onclick=function(){localStorage.setItem('mal_ev_note',V);d.remove();};
       document.body.appendChild(d);
     }
     setTimeout(show,1200);
