@@ -941,3 +941,72 @@ function setNav(r){
   }
   setInterval(sync,250); sync();
 })();
+
+/* ===== مسابقة الذكر: بطاقة الرئيسية + إعلان الفائز ===== */
+(function(){
+  var EV_API='https://mehrab-event.hamodedarwish86.workers.dev';
+  var board=null, fetchedAt=0;
+  var st=document.createElement('style');
+  st.textContent='.evcard{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:14px 16px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(145deg,rgba(212,175,55,.16),rgba(8,30,24,.9));box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;color:var(--ink);text-decoration:none}'
+  +'.evcard .evcup{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(240,210,122,.55);display:flex;align-items:center;justify-content:center;flex:none;background:rgba(0,0,0,.2);font-size:22px}'
+  +'.evcard .evt{flex:1;min-width:0}'
+  +'.evcard .evn{font-size:17px;color:var(--gold2);line-height:1.6}'
+  +'.evcard .evs{font-size:12.5px;color:var(--ink-faint,#9db8ac)}'
+  +'.evcard .evw{font-family:"Aref Ruqaa",serif;font-size:22px;color:var(--gold2);line-height:1.7}'
+  +'.evcard .evd{font-size:13px;color:var(--ink);margin-top:4px;line-height:1.8}'
+  +'.evcard .chev{color:var(--gold2);font-size:20px}';
+  document.head.appendChild(st);
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function left(ms){
+    if(ms<=0)return'لحظات';
+    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
+    var p=[];if(d)p.push(d===1?'يوم واحد':d===2?'يومين':d.toLocaleString('ar-EG')+' أيام');if(h)p.push(h.toLocaleString('ar-EG')+' ساعة');if(!d&&!h&&m)p.push(m.toLocaleString('ar-EG')+' دقيقة');
+    return p.join(' و')||'لحظات';
+  }
+  function fetchBoard(force){
+    var now=Date.now();
+    if(!force&&now-fetchedAt<30000)return;
+    fetchedAt=now;
+    fetch(EV_API+'/board').then(function(r){return r.json();}).then(function(b){board=b;render();}).catch(function(){});
+  }
+  function render(){
+    var old=document.getElementById('evcard');if(old)old.remove();
+    if(!board)return;
+    var s=document.getElementById('npstrip');if(!s)return;
+    if(board.phase==='ended'&&!board.winner)return;
+    var d=document.createElement('a');d.className='evcard';d.id='evcard';d.href='./event/';
+    if(board.phase==='ended'){
+      d.innerHTML='<div class="evcup">🏆</div><div class="evt"><div class="evn">الفائز في مسابقة الذكر</div><div class="evw">'+esc(board.winner.name)+'</div><div class="evd">اللهم اجعله من أهل الذكر والقرآن، وبارك له في عمره ووقته ووالديه</div></div><span class="chev">‹</span>';
+    }else if(board.phase==='live'){
+      d.innerHTML='<div class="evcup">🏆</div><div class="evt"><div class="evn">مسابقة الذكر — وفي ذلك فليتنافس المتنافسون</div><div class="evs">سجّل اسمك ونافس على الأكثر ذكراً — تبقّى '+left(board.end-Date.now())+'</div></div><span class="chev">‹</span>';
+    }else{
+      d.innerHTML='<div class="evcup">🏆</div><div class="evt"><div class="evn">مسابقة الذكر — وفي ذلك فليتنافس المتنافسون</div><div class="evs">تبدأ خلال '+left(board.start-Date.now())+' — سجّل اسمك من الآن</div></div><span class="chev">‹</span>';
+    }
+    s.parentNode.insertBefore(d,s.nextSibling);
+  }
+  var _vH2=window.vHome;
+  if(typeof _vH2==='function')window.vHome=function(){var r=_vH2.apply(this,arguments);try{render();fetchBoard();}catch(e){}return r;};
+  try{fetchBoard();}catch(e){}
+  setInterval(function(){if(document.getElementById('npstrip')){render();fetchBoard();}},60000);
+  function goEvent(){ if(location.hash==='#/event') location.replace('./event/'); }
+  window.addEventListener('hashchange',goEvent);
+  goEvent();
+})();
+/* one-time notice for the dhikr competition */
+(function(){
+  var V='02dec-event';
+  try{
+    if(localStorage.getItem('mal_ev')===V)return;
+    if(!localStorage.getItem('mal_upd')){localStorage.setItem('mal_ev',V);return;}
+    function show(){
+      if(localStorage.getItem('mal_ev')===V||document.querySelector('.upd'))return;
+      var d=document.createElement('div');d.className='upd';
+      d.innerHTML='<div class="upd-c"><div class="upd-t">🏆 مسابقة الذكر — وفي ذلك فليتنافس المتنافسون</div><div class="upd-s">ثلاثة أيام من الذكر والصلاة على النبي ﷺ: سجّل اسمك، وعدّ بزرّي العدّاد، وتابع ترتيبك مباشرة. والفائز يُعلَن هنا في الرئيسية.</div><button type="button">شارك الآن</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">لاحقاً</button></div>';
+      var bs=d.querySelectorAll('button');
+      bs[0].onclick=function(){localStorage.setItem('mal_ev',V);d.remove();location.href='./event/';};
+      bs[1].onclick=function(){localStorage.setItem('mal_ev',V);d.remove();};
+      document.body.appendChild(d);
+    }
+    setTimeout(show,1200);
+  }catch(e){}
+})();
