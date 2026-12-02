@@ -973,7 +973,7 @@ function setNav(r){
     var old=document.getElementById('evcard');if(old)old.remove();
     if(!board)return;
     var s=document.getElementById('npstrip');if(!s)return;
-    if(board.phase==='ended'&&!board.winner)return;
+    if(board.phase==='ended'&&(!board.winner||Date.now()>board.end+86400000))return;
     var d=document.createElement('a');d.className='evcard';d.id='evcard';d.href='./event/';
     if(board.phase==='ended'){
       d.innerHTML='<div class="evcup">🏆</div><div class="evt"><div class="evn">الفائز في مسابقة الذكر</div><div class="evw">'+esc(board.winner.name)+'</div><div class="evd">اللهم اجعله من أهل الذكر والقرآن، وبارك له في عمره ووقته ووالديه</div></div><span class="chev">‹</span>';
@@ -1008,5 +1008,36 @@ function setNav(r){
       document.body.appendChild(d);
     }
     setTimeout(show,1200);
+  }catch(e){}
+})();
+
+// winner reward: custom app background (local only)
+(function(){try{
+  var d=localStorage.getItem('mal_bg'); if(!d) return;
+  var st=document.createElement('style'); st.id='malBgStyle';
+  st.textContent='html{background:#07110f!important}body{background:transparent!important}#malBg{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(7,17,15,.74),rgba(7,17,15,.82)),url("'+d+'") center/cover no-repeat}';
+  document.head.appendChild(st);
+  var div=document.createElement('div'); div.id='malBg'; document.body.insertBefore(div,document.body.firstChild);
+  var b=document.createElement('button');b.textContent='↩️ الخلفية الافتراضية';b.style.cssText='position:fixed;left:10px;bottom:92px;z-index:60;background:rgba(7,17,15,.85);color:#e8c766;border:1px solid rgba(201,162,39,.4);border-radius:14px;padding:5px 10px;font-size:12px;font-family:inherit';b.onclick=function(){localStorage.removeItem('mal_bg');location.reload();};document.body.appendChild(b);
+}catch(e){}})();
+
+/* one-time notice: winner prize */
+(function(){
+  var V='02dec-prize';
+  try{
+    if(localStorage.getItem('mal_ev_note2')===V)return;
+    if(!localStorage.getItem('mal_upd')){localStorage.setItem('mal_ev_note2',V);return;}
+    var tries=0;
+    function show(){
+      if(localStorage.getItem('mal_ev_note2')===V)return;
+      if(document.querySelector('.upd')){if(++tries<40)setTimeout(show,3000);return;}
+      var d=document.createElement('div');d.className='upd';
+      d.innerHTML='<div class="upd-c"><div class="upd-t">🏆 جائزة مسابقة الذكر</div><div class="upd-s">بعد انتهاء المسابقة (السبت ٥ ديسمبر ٨:٠٦ ص بتوقيت القاهرة) يتسلّم الفائز شهادة تقدير باسمه من محراب العلم، ويُعلَن اسمه في الرئيسية يومًا واحدًا، ويفتح له اختيار صورة من معرضه كخلفية للتطبيق تُحفظ على جهازه فقط.</div><button type="button">شارك في المسابقة</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">حسنًا</button></div>';
+      var bs=d.querySelectorAll('button');
+      bs[0].onclick=function(){localStorage.setItem('mal_ev_note2',V);d.remove();location.href='./event/';};
+      bs[1].onclick=function(){localStorage.setItem('mal_ev_note2',V);d.remove();};
+      document.body.appendChild(d);
+    }
+    setTimeout(show,2500);
   }catch(e){}
 })();
