@@ -275,9 +275,10 @@ function tap(kind) {
   flush();
 }
 let flushTimer = null;
-function scheduleFlush() {
-  if (!flushTimer) flushTimer = setTimeout(flush, 1500);
+function scheduleFlush(delay) {
+  if (!flushTimer) flushTimer = setTimeout(flush, delay || 1500);
 }
+let retryAfter = 0, retries = 0;
 function updateNums() {
   $('numSalawat').textContent = arNum((myTotals.salawat||0) + pendS);
   $('numDhikr').textContent = arNum((myTotals.dhikr||0) + pendD);
@@ -320,14 +321,19 @@ async function flush() {
   try {
     if (s) await sendAdd('salawat', 1);
     if (d) await sendAdd('dhikr', 1);
-  } finally { flushing = false; updateNums(); refreshMe(); if (pendS || pendD) scheduleFlush(); }
+  } finally { flushing = false; updateNums(); if (pendS || pendD) { const d = retryAfter; retryAfter = 0; scheduleFlush(d || undefined); } else refreshMe(); }
 }
 async function sendAdd(kind, n) {
   const r = await api('/add', { method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ token: me.token, kind, n }) });
-  if (r.ok) {
-    if (kind === 'salawat') { pendS -= n; myTotals.salawat = r.salawat; }
-    else { pendD -= n; myTotals.dhikr = r.dhikr; }
+  if (r.ok && r.throttled && retries < 6) {
+    // the server wants a little more time between presses: keep the press queued and send it again, the number on screen does not move
+    retries++; retryAfter = (r.retry_ms || 800) + 80;
+  } else if (r.ok) {
+    retries = 0;
+    // the number on screen never goes backwards because of a server answer
+    if (kind === 'salawat') { pendS -= n; myTotals.salawat = Math.max(myTotals.salawat || 0, r.salawat); }
+    else { pendD -= n; myTotals.dhikr = Math.max(myTotals.dhikr || 0, r.dhikr); }
     if (r.clipped) $('pendingLine').textContent = 'تجاوزت الحد الأقصى للتسجيل في الدقيقة';
     touchSession();
   } else if (r.error === 'not_live') {
@@ -344,10 +350,10 @@ window.addEventListener('pagehide', () => {
 });
 
 async function refreshMe() {
-  if (!me || flushing) return;
+  if (!me || flushing || pendS || pendD) return;
   try {
     const r = await api('/me?t=' + encodeURIComponent(me.token));
-    if (r.ok) {
+    if (r.ok && !flushing && !pendS && !pendD) {
       myTotals = { salawat: r.salawat, dhikr: r.dhikr };
       srvRank = r.rank;
       updateNums();
