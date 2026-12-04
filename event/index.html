@@ -27,8 +27,11 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .btn:disabled{opacity:.5;cursor:default}
 .err{color:#e88;font-size:14px;text-align:center;margin-top:8px;min-height:18px}
 .counters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.tap{border:1px solid var(--gold-dim);background:var(--card);border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center;user-select:none;transition:transform .05s}
+.tap{position:relative;border:1px solid var(--gold-dim);background:var(--card);border-radius:16px;padding:18px 10px;cursor:pointer;text-align:center;user-select:none;transition:transform .05s}
 .tap:active{transform:scale(.96);border-color:var(--gold)}
+.tap .cdn{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:46px;color:#e8c766;background:rgba(7,17,15,.6);border-radius:16px}
+.tap.cd{opacity:.65;cursor:not-allowed;border-color:var(--gold-dim)}
+.tap.cd .cdn{display:flex}
 .tap .lbl{font-family:'Amiri Quran','Aref Ruqaa',serif;font-size:17px;color:var(--ink);min-height:52px;line-height:1.7}
 .tap .num{font-family:'Aref Ruqaa',serif;font-size:34px;color:var(--gold2);margin-top:8px}
 .pending{text-align:center;color:#8a8168;font-size:12px;min-height:16px}
@@ -71,10 +74,12 @@ a.back{color:#8a8168;font-size:13px;text-decoration:none;display:block;text-alig
       <div class="tap" id="tapSalawat">
         <div class="lbl">اللهم صلِّ وسلم وبارك على نبينا محمد</div>
         <div class="num" id="numSalawat">٠</div>
+        <div class="cdn" aria-live="off"></div>
       </div>
       <div class="tap" id="tapDhikr">
         <div class="lbl">سبحان الله وبحمده، سبحان الله العظيم</div>
         <div class="num" id="numDhikr">٠</div>
+        <div class="cdn" aria-live="off"></div>
       </div>
     </div>
     <div class="pending" id="pendingLine"></div>
@@ -261,12 +266,33 @@ $('joinBtn').onclick = async () => {
 // counters
 $('tapSalawat').onclick = () => tap('salawat');
 $('tapDhikr').onclick = () => tap('dhikr');
+// anti-cheat: one press every 3 seconds. A press inside the wait is ignored (the buttons show a countdown); the server enforces the same gap.
+const TAP_GAP_MS = 3000;
+let cdUntil = 0, cdTimer = null;
+function cdRender() {
+  const rem = cdUntil - performance.now();
+  const els = document.querySelectorAll('.tap');
+  if (rem <= 0) {
+    clearInterval(cdTimer); cdTimer = null;
+    els.forEach(e => { e.classList.remove('cd'); const c = e.querySelector('.cdn'); if (c) c.textContent = ''; });
+    return;
+  }
+  const t = arNum(Math.ceil(rem / 1000));
+  els.forEach(e => { e.classList.add('cd'); const c = e.querySelector('.cdn'); if (c && c.textContent !== t) c.textContent = t; });
+}
+function cdStart() {
+  cdUntil = performance.now() + TAP_GAP_MS;
+  cdRender();
+  if (!cdTimer) cdTimer = setInterval(cdRender, 100);
+}
 function tap(kind) {
   if (!me) return;
   if (Date.now() - (me.lastActive || 0) > STALE_MS) { staleSession = true; renderAll(); return; }
+  if (performance.now() < cdUntil) return;   // inside the 3 s gap: not counted, countdown is on screen
+  cdStart();
   if (kind === 'salawat') pendS++; else pendD++;
   updateNums();
-  scheduleFlush();
+  flush();
 }
 let flushTimer = null;
 function scheduleFlush() {
@@ -309,10 +335,11 @@ async function flush() {
   clearTimeout(flushTimer); flushTimer = null;
   if (flushing || (!pendS && !pendD) || !me) return;
   flushing = true;
+  pendS = Math.min(pendS, 1); pendD = Math.min(pendD, 1);
   const s = pendS, d = pendD;
   try {
-    if (s) await sendAdd('salawat', s);
-    if (d) await sendAdd('dhikr', d);
+    if (s) await sendAdd('salawat', 1);
+    if (d) await sendAdd('dhikr', 1);
   } finally { flushing = false; updateNums(); refreshMe(); if (pendS || pendD) scheduleFlush(); }
 }
 async function sendAdd(kind, n) {
@@ -332,8 +359,8 @@ async function sendAdd(kind, n) {
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 window.addEventListener('pagehide', () => {
   if (!me) return;
-  if (pendS) navigator.sendBeacon(API + '/add', JSON.stringify({ token: me.token, kind: 'salawat', n: pendS }));
-  if (pendD) navigator.sendBeacon(API + '/add', JSON.stringify({ token: me.token, kind: 'dhikr', n: pendD }));
+  if (pendS) navigator.sendBeacon(API + '/add', JSON.stringify({ token: me.token, kind: 'salawat', n: 1 }));
+  if (pendD) navigator.sendBeacon(API + '/add', JSON.stringify({ token: me.token, kind: 'dhikr', n: 1 }));
 });
 
 async function refreshMe() {
