@@ -141,16 +141,18 @@ let board = null;
 let tab = 'top';
 let pendS = 0, pendD = 0, flushing = false;
 
-function saveSession(m) {
-  const j = JSON.stringify(m);
+function saveSession(m, touch) {
+  const rec = { name: m.name, token: m.token, lastActive: (touch === false ? (m.lastActive || 0) : Date.now()) };
+  const j = JSON.stringify(rec);
   localStorage.setItem('mal_ev', j);
   localStorage.setItem('mal_ev_bk', j); // backup copy in case the main key is lost
 }
+function touchSession() { if (me) { me.lastActive = Date.now(); saveSession(me); } }
 function loadSession() {
   for (const k of ['mal_ev', 'mal_ev_bk']) {
     try {
       const v = JSON.parse(localStorage.getItem(k) || 'null');
-      if (v && typeof v === 'object' && v.token && v.name) { saveSession(v); return v; }
+      if (v && typeof v === 'object' && v.token && v.name) { saveSession(v, false); return v; }
     } catch(e) {}
   }
   return null;
@@ -159,7 +161,9 @@ function clearSession() {
   localStorage.removeItem('mal_ev');
   localStorage.removeItem('mal_ev_bk');
 }
+const STALE_MS = 45 * 60 * 1000;   // a saved session left untouched this long must be re-confirmed
 let me = loadSession();
+let staleSession = !!(me && (!me.lastActive || Date.now() - me.lastActive > STALE_MS));
 
 function show(id, on) { $(id).classList.toggle('hidden', !on); }
 
@@ -208,8 +212,10 @@ function renderAll() {
       $('winnerStats').textContent = 'المجموع: ' + arNum(board.winner.total) + ' — صلاة على النبي: ' + arNum(board.winner.salawat) + ' — ذكر: ' + arNum(board.winner.dhikr) + ' — يظهر الاسم للجميع يومًا واحدًا بعد انتهاء المسابقة';
     } else { show('winnerCard', false); show('timerBox', true); $('timerBox').innerHTML = 'انتهت المسابقة — جزاكم الله خيرًا على المشاركة'; }
   }
-  show('joinCard', !me && board.phase !== 'ended');
-  show('playBox', !!me && board.phase === 'live');
+  if (me && !staleSession && Date.now() - (me.lastActive || 0) > STALE_MS) staleSession = true;
+  show('joinCard', (!me || staleSession) && board.phase !== 'ended');
+  show('playBox', !!me && !staleSession && board.phase === 'live');
+  if (staleSession && me && $('nameInput') && !$('nameInput').value) $('nameInput').value = me.name;
   renderBoard();
 }
 
@@ -240,10 +246,14 @@ $('joinBtn').onclick = async () => {
   if (name.length < 2) { $('joinErr').textContent = 'الاسم قصير جدًا'; return; }
   $('joinBtn').disabled = true;
   try {
+    if (staleSession && me && name === me.name) {
+      const rr = await api('/resume', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ name, token: me.token }) });
+      if (rr && rr.ok) { staleSession = false; touchSession(); renderAll(); refreshMe(); refreshBoard(); $('joinBtn').disabled = false; return; }
+    }
     const r = await api('/join', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({name}) });
     if (r.error === 'name_taken') $('joinErr').textContent = 'هذا الاسم مسجل بالفعل — جرّب اسمًا آخر';
     else if (r.error) $('joinErr').textContent = 'اسم غير صالح (بدون روابط أو رموز)';
-    else { me = { name: r.name, token: r.token }; saveSession(me); refreshMe(); refreshBoard(); }
+    else { me = { name: r.name, token: r.token, lastActive: Date.now() }; staleSession = false; saveSession(me); refreshMe(); refreshBoard(); }
   } catch(e) { $('joinErr').textContent = 'تعذر الاتصال — حاول مرة أخرى'; }
   $('joinBtn').disabled = false;
 };
@@ -252,6 +262,8 @@ $('joinBtn').onclick = async () => {
 $('tapSalawat').onclick = () => tap('salawat');
 $('tapDhikr').onclick = () => tap('dhikr');
 function tap(kind) {
+  if (!me) return;
+  if (Date.now() - (me.lastActive || 0) > STALE_MS) { staleSession = true; renderAll(); return; }
   if (kind === 'salawat') pendS++; else pendD++;
   updateNums();
   scheduleFlush();
@@ -310,6 +322,7 @@ async function sendAdd(kind, n) {
     if (kind === 'salawat') { pendS -= n; myTotals.salawat = r.salawat; }
     else { pendD -= n; myTotals.dhikr = r.dhikr; }
     if (r.clipped) $('pendingLine').textContent = 'تجاوزت الحد الأقصى للتسجيل في الدقيقة';
+    touchSession();
   } else if (r.error === 'not_live') {
     pendS = 0; pendD = 0; refreshBoard();
   } else if (r.error === 'bad_token') {
