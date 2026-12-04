@@ -1044,7 +1044,7 @@ function setNav(r){
 
 /* one-time notice: 3-second gap between presses in the competition */
 (function(){
-  var V='04dec-gap';
+  var V='04dec-gap2';
   try{
     if(localStorage.getItem('mal_ev_note3')===V)return;
     if(!localStorage.getItem('mal_upd')){localStorage.setItem('mal_ev_note3',V);return;}
@@ -1053,7 +1053,7 @@ function setNav(r){
       if(localStorage.getItem('mal_ev_note3')===V)return;
       if(document.querySelector('.upd')){if(++tries<40)setTimeout(show,3000);return;}
       var d=document.createElement('div');d.className='upd';
-      d.innerHTML='<div class="upd-c"><div class="upd-t">⏱️ تحديث المسابقة</div><div class="upd-s">لمنع الغش: بقى فيه ٣ ثواني بين كل ضغطة وضغطة في مسابقة الذكر. الزر بيعدّ تنازليًا (٣، ٢، ١) وبعدين يرجع يشتغل. النقاط الحالية زي ما هي.</div><button type="button">افتح المسابقة</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">حسنًا</button></div>';
+      d.innerHTML='<div class="upd-c"><div class="upd-t">⏱️ تحديث المسابقة</div><div class="upd-s">لمنع الغش: بقى فيه ثانية ونص بين كل ضغطة وضغطة في المسابقة، والضغطة اللي بتيجي بسرعة أكتر بتتجاهل. النقاط الحالية زي ما هي.</div><button type="button">افتح المسابقة</button><button type="button" class="upd-x" style="margin-top:8px;background:none;border:1px solid var(--border);color:var(--ink)">حسنًا</button></div>';
       var bs=d.querySelectorAll('button');
       bs[0].onclick=function(){localStorage.setItem('mal_ev_note3',V);d.remove();location.href='./event/';};
       bs[1].onclick=function(){localStorage.setItem('mal_ev_note3',V);d.remove();};
