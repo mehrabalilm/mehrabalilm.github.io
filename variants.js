@@ -254,8 +254,10 @@
       var x1=114+Math.cos(rad)*R, y1=114+Math.sin(rad)*R;
       return '<i class="v3-dot'+(i===nowI?' on':'')+'" style="left:'+x1.toFixed(1)+'px;top:'+y1.toFixed(1)+'px"></i>';
     }).join('');
+    var _nx=(typeof nextItem==='function')?nextItem(pl.city):null;
     var chips=items.map(function(x,i){
-      return '<div class="v3-chip'+(i===nowI?' now':'')+'"><b>'+esc(x.n)+'</b><span>'+esc(hhmm(x.d,tz))+'</span></div>';
+      var shown=(_nx&&_nx.tomorrow&&_nx.x.n===x.n)?_nx.x.d:x.d;
+      return '<div class="v3-chip'+(i===nowI?' now':'')+'"><b>'+esc(x.n)+'</b><span>'+esc(hhmm(shown,tz))+'</span></div>';
     }).join('');
     var strip=[['#/mushaf','المصحف',I.book],['#/adhkar','الأذكار',I.beads],['#/prayer','المواقيت',I.clock],
       ['#/hifz','الورد',I.leaf],['./event/','المسابقة',I.cup]];
