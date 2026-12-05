@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   var V='3';
-  var API='';
+  var API='https://mehrab-event.hamodedarwish86.workers.dev';
   function $(s,r){ return (r||document).querySelector(s); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function AR(n){ try{ return AR_NUM(n); }catch(e){ return String(n); } }
