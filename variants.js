@@ -123,13 +123,6 @@
   }
   function paintEvent(){
     var el=$('#evline'); if(el){ var t=eventLine(); el.innerHTML=t||''; el.style.display=t?'':'none'; }
-    var c=$('#evwide'); if(c){
-      var t2=eventLine();
-      if(!t2){ c.style.display='none'; return; }
-      c.style.display='';
-      var et = (board && board.phase==='ended' && board.winner) ? ('الفائز: '+esc(board.winner.name)) : t2;
-      c.querySelector('.evt').innerHTML=et;
-    }
   }
 
   /* ---------- أيقونات ---------- */
@@ -280,8 +273,6 @@
         return '<a class="v3-s" href="'+s[0]+'">'+svg(s[2])+'<b>'+s[1]+'</b></a>'; }).join('')+'</div>'+
       (v?'<div class="v3-wide"><div class="k">آية اليوم</div><div class="q">﴿ '+esc(v.text)+' ﴾</div>'+
         '<div class="r">'+esc(v.surah)+' · '+AR(v.a)+'<a href="#/surah/'+v.s+'/aya/'+v.a+'">اقرأ في المصحف ›</a></div></div>':'')+
-      '<div class="v3-wide" id="evwide" style="display:none"><div class="k">مسابقة الذكر</div><div class="q evt" style="font-family:inherit;font-size:14px;line-height:1.8"></div>'+
-        '<div class="r"><a href="./event/">افتح المسابقة ›</a></div></div>'+
       '<div class="v3-h2"><b>وردك</b><a href="'+w.href+'">فتح ›</a></div>'+
       '<div class="v3-duo">'+duo.map(function(t){
         return '<a class="v3-d" href="'+t[0]+'">'+svg(t[3])+'<b>'+t[1]+'</b><small>'+t[2]+'</small></a>'; }).join('')+'</div>'+
