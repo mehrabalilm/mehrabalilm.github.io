@@ -437,7 +437,8 @@ const CONTENT={"tuhfa_lessons":[{"id":1,"title":"المقدمة","range":[1,5],"
 /* ================= app ================= */
 const $ = s => document.querySelector(s);
 const app = $('#app');
-const AR_NUM = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+/* الأرقام لاتينية في كل التطبيق (طلب محمد) — المصحف بياخد أرقامه من خط الصفحة نفسه */
+const AR_NUM = n => String(n==null?'':n).replace(/[\u0660-\u0669]/g, d => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)));
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* Quran helpers */
@@ -2063,6 +2064,7 @@ window.addEventListener('appinstalled', function(){
 <script src="goals.js"></script>
 <script src="reciters.js?v=4"></script>
 <script src="style2.js?v=2"></script>
+<script src="numeral.js"></script>
 <script src="variants.js"></script>
 <script>setTimeout(function(){var b=document.getElementById("pBoot");if(b&&b.parentNode&&b.parentNode.children.length===1)b.remove();},6000);</script>
 </body>

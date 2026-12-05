@@ -1,6 +1,6 @@
-const CACHE = 'mehrab-v60';
+const CACHE = 'mehrab-v62';
 const MUSHAF = 'mehrab-mushaf';
-const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './fonts/UthmanicHafs1Ver18.woff2', './themes/common.css', './themes/v3.css', './variants.js', './style2.js?v=2', './event/', './event/index.html',
+const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './fonts/UthmanicHafs1Ver18.woff2', './themes/common.css', './themes/v3.css', './variants.js', './numeral.js', './style2.js?v=2', './event/', './event/index.html',
   ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return c.put(u,r);})))).then(() => self.skipWaiting()));

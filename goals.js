@@ -9,7 +9,7 @@
   function addD(s,n){return key(new Date(pd(s).getTime()+n*DAY));}
   function diff(a,b){return Math.round((pd(b)-pd(a))/DAY);}
   function ar(n){return AR_NUM(n);}
-  function fmtT(t){var p=(t||'').split(':'); if(p.length<2) return ''; var h=+p[0],ap=h>=12?'م':'ص'; h=h%12||12; return ar(h)+':'+p[1].replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];})+' '+ap;}
+  function fmtT(t){var p=(t||'').split(':'); if(p.length<2) return ''; var h=+p[0],ap=h>=12?'م':'ص'; h=h%12||12; return ar(h)+':'+p[1]+' '+ap;}
   function surahOf(p){return QURAN[PAGE_START[p-1][0]-1].n;}
   function pagesW(n){return n===1?'صفحة':(n===2?'صفحتان':(n<=10?'صفحات':'صفحة'));}
   function pg(n){return n===2?'صفحتان':ar(n)+' '+pagesW(n);}

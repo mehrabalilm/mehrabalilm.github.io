@@ -69,7 +69,7 @@
       '<div class="fx-row"><span class="fx-dim">وقت القراءة</span><input id="fxWt" class="fx-in" type="time" value="'+((w&&w.time)||'20:00')+'"><button class="fx-btn" onclick="fxWirdSave()">حفظ الورد</button></div>'+
       '<div class="fx-dim" id="fxWn">'+wirdNote()+'</div></div>';
   }
-  function fmtTime(t){var p=(t||'').split(':'); if(p.length<2) return t||''; var h=+p[0],m=p[1],ap=h>=12?'م':'ص'; h=h%12||12; return AR_NUM(h)+':'+m.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];})+' '+ap;}
+  function fmtTime(t){var p=(t||'').split(':'); if(p.length<2) return t||''; var h=+p[0],m=p[1],ap=h>=12?'م':'ص'; h=h%12||12; return AR_NUM(h)+':'+m+' '+ap;}
   function wirdNote(){ return 'التذكير يظهر داخل التطبيق عند فتحه بعد وقت الورد، وهنا في الرئيسية. تذكير على الموبايل والتطبيق مغلق يحتاج تحديثاً في خادم الإشعارات، ولم نفعّله بعد.'; }
   window.fxWuChg=function(){var u=$q('#fxWu').value; $q('#fxWa').style.display=u==='custom'?'none':''; $q('#fxWl').style.display=u==='custom'?'':'none';};
   window.fxWirdSave=function(){
