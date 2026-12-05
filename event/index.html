@@ -105,7 +105,7 @@ a.back{color:#8a8168;font-size:13px;text-decoration:none;display:block;text-alig
       <input type="file" id="bgFile" accept="image/*" style="display:none">
       <button class="btn" id="bgPick" style="margin-top:6px">🖼️ اختر صورة من المعرض</button>
       <button class="btn" id="bgReset" style="background:none;border:1px solid var(--gold-dim);color:var(--gold2);margin-top:8px">↩️ رجّع الخلفية الافتراضية</button>
-      <div id="bgMsg" style="font-size:12px;color:#8a8168;margin-top:6px">الصورة تتحفظ على جهازك بس، وتتصغّر تلقائيًا، وبنحط طبقة غامقة فوقها علشان الكتابة تفضل واضحة.</div>
+      <div id="bgMsg" style="font-size:12px;color:#8a8168;margin-top:6px">الصورة تتحفظ على جهازك، وبتوصل لإدارة المسابقة بس علشان يشوفوا اختيارك — ومش بتظهر لأي حد تاني في التطبيق. بتتصغّر تلقائيًا، وبنحط طبقة غامقة فوقها علشان الكتابة تفضل واضحة.</div>
     </div>
     <img id="certPrev" style="width:100%;border-radius:10px;margin-top:12px;display:none" alt="الشهادة">
     <div style="font-size:12px;color:#8a8168;margin-top:8px">هذه البطاقة تظهر عند الفائز فقط على جهازه، وتنتهي بعد يوم من انتهاء المسابقة. احفظ الشهادة قبل ذلك.</div>
@@ -394,6 +394,17 @@ async function drawCert(name,total){
   return c;
 }
 
+async function syncBg(data){
+  if(!me||!me.token||!data) return;
+  try{
+    const r=await api('/bg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:me.token,data})});
+    if(r&&r.ok){
+      localStorage.setItem('mal_bg_sync',data.length+':'+data.slice(-40));
+      $('bgMsg').textContent='تم! الخلفية اتطبّقت على جهازك، ووصلت لإدارة المسابقة — ومش ظاهرة لأي حد تاني.';
+    }else if(r&&r.error==='too_large'){ $('bgMsg').textContent='الخلفية اتطبّقت على جهازك، بس الصورة كبيرة على الإرسال — جرّب صورة أصغر.'; }
+  }catch(e){}
+}
+
 // reward handlers
 $('bgPick').onclick=()=>$('bgFile').click();
 $('bgFile').onchange=async e=>{
@@ -405,6 +416,7 @@ $('bgFile').onchange=async e=>{
     const data=c.toDataURL('image/jpeg',0.72);
     localStorage.setItem('mal_bg',data);
     $('bgMsg').textContent='تم! الخلفية اتطبّقت ('+Math.round(data.length/1024)+' ك.ب على جهازك).'; applyBgNow(data);
+    await syncBg(data);
   }catch(err){ $('bgMsg').textContent='تعذّر حفظ الصورة، جرّب صورة أصغر.'; }
 };
 $('bgReset').onclick=()=>{ localStorage.removeItem('mal_bg'); const d=document.getElementById('malBg'); if(d) d.remove(); const st=document.getElementById('malBgStyle'); if(st) st.remove(); $('bgMsg').textContent='رجعت الخلفية الافتراضية.'; };
@@ -420,6 +432,7 @@ async function checkPrize(){
   if(!won||!me||won.name!==me.name||Date.now()>won.until){show('prizeCard',false);return;}
   board=board||{}; const W=won; const bw={name:W.name,total:W.total};
   show('prizeCard',true);
+  try{ const lb=localStorage.getItem('mal_bg'); if(lb){ const sig=lb.length+':'+lb.slice(-40); if(localStorage.getItem('mal_bg_sync')!==sig) syncBg(lb); } }catch(e){}
   if(prizeShown) return; prizeShown=true;
   $('prizeName').textContent=me.name; $('certName').value=me.name;
   $('prizeStats').innerHTML='المركز الأول بمجموع '+arNum(board.winner.total)+'<br>جعله الله في ميزان حسناتك، وتقبّل منك ﷺ';
