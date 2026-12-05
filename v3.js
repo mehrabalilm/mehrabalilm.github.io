@@ -571,7 +571,7 @@ function setNav(r){
     document.body.appendChild(b);
   }
   /* التحديث اشتغل: الشريط يختفي لوحده من غير أي ضغط */
-  function applied(){ hide(); remember(); }
+  function applied(){ hide(); if(ver&&ver!=='1') remember(); }
   try{ navigator.serviceWorker.addEventListener('controllerchange', applied); }catch(e){}
   function watch(w){ if(!w) return; w.addEventListener('statechange',function(){
     if(w.state==='installed'&&navigator.serviceWorker.controller) readVer(w).then(function(v){ ver=v; setTimeout(banner,1200); });
