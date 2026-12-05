@@ -120,8 +120,8 @@
     function setBg(o) { save(o); paint(); d.remove(); sheet(); }
     d.addEventListener('click', function (e) {
       var t = e.target;
-      if (t.id === 'bgX' || t === d) return d.remove();
-      if (t.id === 'bgDone') return d.remove();
+      if (t.id === 'bgX' || t === d) { clearOpenFlag(); return d.remove(); }
+      if (t.id === 'bgDone') { clearOpenFlag(); return d.remove(); }
       if (t.id === 'bgReset') { save(DEFAULT); paint(); d.remove(); return; }
       if (t.classList.contains('bgSw')) { setBg({ type: t.dataset.t, v: t.dataset.v, ov: (+document.getElementById('bgOv').value || 60) / 100 }); return; }
     });
@@ -156,7 +156,7 @@
     d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(3,10,8,.92);display:flex;align-items:center;justify-content:center;padding:24px';
     document.body.appendChild(d);
     var openedAt = Date.now();
-    function close() { d.setAttribute('data-bgclosed', '1'); d.remove(); }
+    function close() { try { clearOpenFlag(); } catch (e) { } d.setAttribute('data-bgclosed', '1'); d.remove(); }
     d.addEventListener('click', function (e) { if (e.target === d && Date.now() - openedAt > 500) close(); });
 
     var inpStyle = 'width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0a1a15;color:#efe8d4;font-family:inherit;font-size:15px';
