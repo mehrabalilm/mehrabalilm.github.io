@@ -15,15 +15,26 @@
   var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function todayLine(){ var d=new Date(); return DN[d.getDay()]+' '+AR(d.getDate())+' '+MON[d.getMonth()]; }
   function hhmm(d,tz){
-    try{ return new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:tz}).format(d); }catch(e){ return ''; }
+    try{ return (typeof fmtT==='function')?fmtT(d,tz):new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',timeZone:tz}).format(d); }catch(e){ return ''; }
   }
 
   /* ---------- بيانات ---------- */
+  /* مصدر واحد للصلاة القادمة: نفس قائمة computePrayers اللي الجدول بيرسم منها */
+  function nextItem(city, now){
+    now=now||new Date();
+    var all=[];
+    [0,1].forEach(function(o){ computePrayers(city,new Date(now.getTime()+o*86400000)).forEach(function(x){ if(!x.noadhan) all.push(x); }); });
+    all.sort(function(a,b){ return a.d-b.d; });
+    for(var i=0;i<all.length;i++){ if(all[i].d>now) return {x:all[i], tomorrow:all[i].d.getDate()!==now.getDate()}; }
+    return all.length?{x:all[all.length-1],tomorrow:false}:null;
+  }
+  window.malNextItem=nextItem;
   function prayerNow(){
     try{
-      var city=getCity(), nx=nextPrayerInfo(city).nx;
-      var tag=''; try{ tag=tomTag(nx,city); }catch(e){}
-      return {name:nx.n+tag, time:hhmm(nx.d,city[3]), city:city[0], d:nx.d, city3:city[3]};
+      var city=getCity(), it=nextItem(city);
+      if(!it) return null;
+      var nx=it.x;
+      return {name:nx.n+(it.tomorrow?' (غداً)':''), time:hhmm(nx.d,city[3]), city:city[0], d:nx.d, city3:city[3]};
     }catch(e){ return null; }
   }
   function prayerList(){

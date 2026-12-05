@@ -1718,7 +1718,8 @@ function computePrayers(city, date){
     {k:'asr',n:'العصر',d:mk2(asr)},{k:'maghrib',n:'المغرب',d:mk2(maghrib)},{k:'isha',n:'العشاء',d:mk2(isha)},
   ];
 }
-const fmtT = (d,tz)=> new Intl.DateTimeFormat('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(d);
+/* دالة واحدة لكل عرض وقت: تقصّ الثواني فمفيش دقيقتين مختلفتين لنفس الصلاة */
+const fmtT = (d,tz)=>{ var t=new Date(d); if(isNaN(t)) return ''; t=new Date(Math.floor(t.getTime()/60000)*60000); return new Intl.DateTimeFormat('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(t); };
 /* أرقام لاتينية للوقت الكبير فقط: ٥ العربية بتتلخبط مع ٠ */
 const toLatin = s => String(s==null?'':s).replace(/[\u0660-\u0669]/g, d=>String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)));
 function getCity(){
