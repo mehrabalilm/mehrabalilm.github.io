@@ -49,7 +49,9 @@
     var b = ls(KEY, DEFAULT);
     var L = ensureLayer();
     hideLegacy(!!b && b.type !== 'none');
-    if (!b || b.type === 'none' || isMushafPage()) { L.style.display = 'none'; return; }
+    var on = !!b && b.type !== 'none' && !isMushafPage();
+    try { document.body.classList.toggle('has-bg', on); } catch (e) { }
+    if (!on) { L.style.display = 'none'; return; }
     L.style.display = 'block';
     var ov = Math.min(0.92, Math.max(0.45, +b.ov || 0.6));
     var scrim = 'linear-gradient(rgba(6,14,11,' + ov + '),rgba(6,14,11,' + ov + '))';

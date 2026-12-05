@@ -16,6 +16,7 @@ body{ font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif 
 header.top{ display:none !important }
 
 nav.bottom{
+  z-index:60 !important;
   background:linear-gradient(180deg,rgba(11,26,21,.985),rgba(5,13,10,.995)) !important;
   -webkit-backdrop-filter:blur(16px) saturate(1.15) !important;
   backdrop-filter:blur(16px) saturate(1.15) !important;
@@ -171,3 +172,6 @@ button,.btn,.fx-btn,.gl-btn{
 
 .np-cd,.np-cd *,#npc{ color:var(--gold2) !important }
 .np-t,#npt{ color:var(--gold) !important }
+
+/* خلفية شخصية: لا تلاشٍ أسفل الشاشة فوق الصورة */
+body.has-bg::after{ display:none !important }
