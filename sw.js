@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v70';
+const CACHE = 'mehrab-v71';
 const MUSHAF = 'mehrab-mushaf';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './fonts/UthmanicHafs1Ver18.woff2', './themes/common.css', './themes/v3.css', './variants.js', './numeral.js', './style2.js?v=2', './event/', './event/index.html',
   ];
@@ -36,13 +36,18 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (sameOrigin && (e.request.mode === 'navigate' || FRESH.test(url.pathname))) {
-    // network first: always the newest app code, cache only when offline
-    e.respondWith(
-      fetch(e.request.url, { cache: 'no-store', credentials: 'same-origin' }).then(res => {
-        if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
-        return res;
-      }).catch(() => caches.match(e.request).then(h => h || caches.match('./index.html')))
-    );
+    // cache first (instant open on slow networks), refresh in the background
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(e.request, { ignoreSearch: true });
+      const netP = fetch(e.request.url, { cache: 'no-store', credentials: 'same-origin' })
+        .then(res => { if (res.ok) cache.put(e.request, res.clone()); return res; })
+        .catch(() => null);
+      if (hit) { e.waitUntil(netP); return hit; }
+      const res = await netP;
+      if (res) return res;
+      return (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
+    })());
     return;
   }
   e.respondWith(

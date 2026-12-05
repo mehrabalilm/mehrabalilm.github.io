@@ -733,6 +733,11 @@ function vMushaf(){
     <p>النص العثماني الموثق — مشروع تنزيل</p>
   </div>
   ${resumeCard()}
+  <div id="mpOff" style="margin:10px 12px;padding:12px 14px;border:1px solid rgba(232,199,102,.35);border-radius:16px;background:rgba(255,255,255,.03);font-family:inherit">
+    <div style="color:#e8c766;font-weight:700;font-size:15px;margin-bottom:4px">المصحف بدون نت</div>
+    <div id="mpOffS" style="color:#b3ad97;font-size:12.5px;line-height:1.8">جارٍ الفحص…</div>
+    <button id="mpOffB" onclick="mpDownload()" style="margin-top:8px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(232,199,102,.45);background:transparent;color:#e8c766;font-family:inherit;font-size:14px">تحميل</button>
+  </div>
   <div class="jump-bar"><input id="jumpPg" type="number" inputmode="numeric" min="1" max="604" placeholder="اذهب إلى صفحة (١ - ٦٠٤)" onkeydown="if(event.key==='Enter')location.hash='#/page/'+(+this.value||1)"><button onclick="location.hash='#/page/'+(+document.getElementById('jumpPg').value||1)">اذهب</button></div>
   <div class="search-box">
     <input id="qsearch" type="search" placeholder="ابحث في القرآن الكريم… مثل: الصبر أو الذين آمنوا" oninput="doSearch(this.value)">
@@ -742,6 +747,7 @@ function vMushaf(){
   <div class="surah-list" id="surahList">${list}</div>`;
   const inp = $('#qsearch');
   if(window._lastQ){ inp.value = window._lastQ; doSearch(window._lastQ); }
+  try{ mpOffStatus(); }catch(e){}
 }
 
 let searchTimer = null;
@@ -907,7 +913,7 @@ async function renderQCF(p){
   if(!inner) return;
   let j;
   try{ j=await mpPageData(p); }catch(e){
-    try{ inner.innerHTML='<div class="qcfwait">تعذّر تحميل الصفحة — تأكّد من الاتصال ثم أعد المحاولة</div>'; }catch(_){}
+    try{ inner.innerHTML='<div class="qcfwait">'+(navigator.onLine?'تعذّر تحميل الصفحة — أعد المحاولة':'الصفحة دي مش محفوظة على جهازك. وصّل النت مرة واحدة وهتتخزن — أو من فهرس المصحف اضغط «تحميل المصحف» ويبقى كله من غير نت')+'</div>'; }catch(_){}
     return;
   }
   if(curPage!==p) return;
@@ -922,8 +928,52 @@ async function renderQCF(p){
   try{ await document.fonts.load('16px "'+fam+'"'); }catch(e){}
   fitQCF();
   requestAnimationFrame(fitQCF);
-  prefetchPage(p+1); prefetchPage(p-1);
+  prefetchPage(p+1);
+  try{ var _c=navigator.connection||{}; if(!/(^|-)2g$|^3g$/.test(_c.effectiveType||'')) prefetchPage(p-1); }catch(e){ prefetchPage(p-1); }
 }
+/* ---------- تحميل المصحف كامل على الجهاز (Cache API) للعمل بدون نت ---------- */
+var MP_DL={run:false,stop:false,done:0};
+function mpCacheName(){ return 'mehrab-mushaf'; }
+async function mpHave(){
+  try{ const c=await caches.open(mpCacheName()); const keys=await c.keys(); const set=new Set();
+    keys.forEach(function(r){ var m=r.url.match(/page-(\d{3})\.json/); if(m) set.add(+m[1]); });
+    return set;
+  }catch(e){ return new Set(); }
+}
+async function mpOffStatus(){
+  var s=document.getElementById('mpOffS'), b=document.getElementById('mpOffB');
+  if(!s||!b) return;
+  if(MP_DL.run){ s.textContent='بيتحمّل… '+AR_NUM(MP_DL.done)+' صفحة من '+AR_NUM(604)+' — سيب الشاشة مفتوحة'; b.textContent='إيقاف التحميل'; return; }
+  var have=await mpHave(); var n=have.size;
+  if(n>=604){ s.textContent='المصحف كله محفوظ على جهازك — يفتح من غير نت.'; b.textContent='مسح المحفوظ'; }
+  else if(n>0){ s.textContent='محفوظ '+AR_NUM(n)+' صفحة من '+AR_NUM(604)+' (اللي زرتها). الباقي محتاج نت.'; b.textContent='تحميل الباقي (٤٦ م.ب)'; }
+  else { s.textContent='مش محفوظ على جهازك. حمّله مرة واحدة ويشتغل من غير نت.'; b.textContent='تحميل المصحف (٤٦ م.ب)'; }
+}
+async function mpDownload(){
+  if(MP_DL.run){ MP_DL.stop=true; MP_DL.run=false; mpOffStatus(); return; }
+  var have=await mpHave();
+  if(have.size>=604){
+    if(confirm('تمسح المصحف المحفوظ؟ بعدها هيرجع يحتاج نت.')){ try{ await caches.delete(mpCacheName()); }catch(e){} }
+    mpOffStatus(); return;
+  }
+  try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+  MP_DL={run:true,stop:false,done:have.size};
+  mpOffStatus();
+  var c=await caches.open(mpCacheName());
+  for(var p=1;p<=604;p++){
+    if(MP_DL.stop) break;
+    if(have.has(p)){ MP_DL.done=p; continue; }
+    var urls=['mushaf/pages/page-'+mpPad(p)+'.json','mushaf/fonts/p'+mpPad(p)+'.woff2'];
+    for(var i=0;i<urls.length;i++){
+      try{ var r=await fetch(urls[i],{cache:'force-cache'}); if(r.ok) await c.put(new URL(urls[i],location.href).href, r.clone()); }catch(e){}
+    }
+    MP_DL.done=p;
+    if(p%4===0||p===604) mpOffStatus();
+  }
+  MP_DL.run=false; MP_DL.stop=false;
+  mpOffStatus();
+}
+
 /* تحميل مسبق للصفحة اللي بعدها واللي قبلها: الصفحة بتفتح فورًا لما يتنقل */
 const _pf={};
 function prefetchPage(p){
