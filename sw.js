@@ -1,5 +1,6 @@
-const CACHE = 'mehrab-v56';
-const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './style2.js?v=2', './event/', './event/index.html',
+const CACHE = 'mehrab-v59';
+const MUSHAF = 'mehrab-mushaf';
+const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './fonts/UthmanicHafs1Ver18.woff2', './themes/common.css', './themes/v3.css', './variants.js', './style2.js?v=2', './event/', './event/index.html',
   ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return c.put(u,r);})))).then(() => self.skipWaiting()));
@@ -7,8 +8,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    const hadOld = keys.some(k => k !== CACHE && k !== 'mal-audio');
-    await Promise.all(keys.filter(k => k !== CACHE && k !== 'mal-audio').map(k => caches.delete(k)));
+    const hadOld = keys.some(k => k !== CACHE && k !== 'mal-audio' && k !== MUSHAF);
+    await Promise.all(keys.filter(k => k !== CACHE && k !== 'mal-audio' && k !== MUSHAF).map(k => caches.delete(k)));
     await self.clients.claim();
     // An older version was running: reload open pages once so they switch to the new code right away.
     if (hadOld) {
@@ -18,12 +19,22 @@ self.addEventListener('activate', e => {
     }
   })());
 });
-const FRESH = /\/(v3\.js|sw\.js|index\.html)?$/;
+const FRESH = /\/(v3\.js|goals\.js|features\.js|variants\.js|sw\.js|index\.html|themes\/[a-z0-9]+\.css)?$/;
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && url.hostname.endsWith('mp3quran.net')) return; // recitation audio streams straight from the network
+  if (sameOrigin && url.pathname.indexOf('/mushaf/') !== -1) {
+    // صفحات المصحف وخطوطها: كاش دائم لكل صفحة على حدة، يفضل بعد أول قراءة
+    e.respondWith(
+      caches.open(MUSHAF).then(c => c.match(e.request).then(hit => {
+        if (hit) return hit;
+        return fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; });
+      }))
+    );
+    return;
+  }
   if (sameOrigin && (e.request.mode === 'navigate' || FRESH.test(url.pathname))) {
     // network first: always the newest app code, cache only when offline
     e.respondWith(

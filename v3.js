@@ -316,13 +316,12 @@ function setNav(r){
 })();
 /* one-time update notice per device, keyed to the update version */
 (function(){
-  var V='28nov-v28';
+  var V='5dec-zumurrud';
   try{
     if(localStorage.getItem('mal_upd')===V) return;
-    var nq=0; try{ CONTENT.tuhfa_lessons.forEach(function(l){nq+=(l.quiz||[]).length}); CONTENT.jaz_chapters.forEach(function(l){nq+=(l.quiz||[]).length}); }catch(e){}
-    var qtxt='اختبارات بعد كل درس في التحفة والجزرية'+(nq?(' ('+AR_NUM(nq)+' سؤالاً)'):'');
+
     var d=document.createElement('div');d.className='upd';
-    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تحديث جديد في محراب العلم</div><div class="upd-s">تم تحديث التطبيق تلقائياً، وإليك الجديد:</div><ul class="upd-l"><li>تصميم جديد أجمل وأهدأ للعين</li><li>شريط تنقل سفلي بخمسة أقسام</li><li>'+qtxt+'</li><li>زر الدعم الفني والمشكلات</li><li>مساحات جاهزة لأقسام قادمة قريباً</li></ul><button type="button">ابدأ الاستخدام</button></div>';
+    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تحديث جديد في محراب العلم</div><div class="upd-s">تم تحديث التطبيق تلقائياً، وإليك الجديد:</div><ul class="upd-l"><li>تصميم جديد للتطبيق كله، أخضر داكن وذهبي وعناوين بخط الرقعة</li><li>الرئيسية فيها الصلاة الجاية بساعة بتعد تنازلي وشريط الصلوات الخمس</li><li>المصحف بقى ٦٠٤ صفحة مطبوعة بخط مجمع الملك فهد، بعلامات الوقف وأرقام الآيات زي المطبوع</li><li>صفحة المصحف بتتحفظ على جهازك وتفتح بدون إنترنت بعد أول مرة</li><li>مواقيت الصلاة والقبلة بيقولوا اسم مكانك بدل الأرقام</li><li>التحية بتتغير حسب وقت اليوم، وكل الأرقام بقت عربية</li></ul><button type="button">ابدأ الاستخدام</button></div>';
     d.querySelector('button').onclick=function(){localStorage.setItem('mal_upd',V);d.remove();};
     document.body.appendChild(d);
   }catch(e){}

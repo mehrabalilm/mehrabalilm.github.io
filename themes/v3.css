@@ -1,0 +1,168 @@
+/* ============================================================
+   الاتجاه ٣ — «زمرد» : هوية المحراب الأصلية معاد صياغتها
+   أخضر زمردي متدرّج + ذهب، خط الرقعة للعناوين، أرقام كبيرة،
+   شرائح أفقية، حواف 20px، زر مركزي بارز.
+   ============================================================ */
+:root{
+  --bg:#08130f !important; --bg2:#0c1d17 !important; --card:#0f231c !important; --card2:#123028 !important;
+  --gold:#e3c073 !important; --gold2:#f6e3b0 !important; --gold-dim:rgba(227,192,115,.14) !important;
+  --ink:#f4f1e6 !important; --ink-dim:#a9bdb4 !important; --ink-faint:#6f8b80 !important;
+  --border:rgba(255,255,255,.09) !important;
+  --paper:#0f231c !important; --paper-ink:#f4f1e6 !important;
+  --p-nav:72px !important;
+}
+html,body{ background:var(--bg) !important }
+body{ font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif !important; color:var(--ink) }
+header.top{ display:none !important }
+
+nav.bottom{
+  background:linear-gradient(180deg,#0b1a15,#07120e) !important;
+  border:0 !important; border-top:1px solid rgba(227,192,115,.16) !important;
+  border-radius:0 !important; box-shadow:0 -10px 30px rgba(0,0,0,.5) !important;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px)) !important;
+}
+nav.bottom a{ color:var(--ink-faint) !important; background:none !important; border:0 !important; font-size:11px !important }
+nav.bottom a.active{ color:var(--gold2) !important; background:none !important }
+nav.bottom a.mid{ position:relative; top:0 }
+nav.bottom a.mid .ico{ margin-top:-19px; margin-bottom:1px }
+nav.bottom a.mid .ico{
+  width:52px !important; height:52px !important; border-radius:50% !important;
+  background:linear-gradient(150deg,#f6e3b0,#c9a227 70%,#a9861d) !important;
+  box-shadow:0 10px 22px rgba(201,162,39,.34), inset 0 1px 0 rgba(255,255,255,.5) !important;
+  border:0 !important; display:flex; align-items:center; justify-content:center;
+}
+nav.bottom a.mid .ico svg{ stroke:#0b1a15 !important; width:23px !important; height:23px !important }
+
+.card,.tile,.fx-card,.gl-card,.vod,.resume,.slot,.azc,.iqentry{
+  background:var(--card) !important; border:1px solid var(--border) !important;
+  border-radius:20px !important; box-shadow:0 12px 26px rgba(0,0,0,.28) !important;
+}
+.section-head h2{ font-family:"Aref Ruqaa","Amiri",serif !important; color:var(--ink) !important;
+  -webkit-text-fill-color:var(--ink) !important; background:none !important; font-weight:400 !important }
+.section-head p,.tile p,.p-dim{ color:var(--ink-dim) !important }
+.grp-h{ color:var(--gold) !important; background:none !important; border:0 !important;
+  letter-spacing:.1em; font-size:11px !important; opacity:.85 }
+.ibadge{ background:var(--gold-dim) !important; border-radius:14px !important }
+.ibadge svg{ stroke:var(--gold) !important }
+button,.btn,.fx-btn,.gl-btn{
+  border-radius:14px !important; border:0 !important;
+  background:linear-gradient(150deg,#f6e3b0,#c9a227) !important; color:#0b1a15 !important; font-weight:700 !important;
+}
+
+/* ===== الرئيسية ===== */
+.v3{ padding-bottom:8px }
+.v3-hero{
+  position:relative; overflow:hidden; padding:22px 20px 24px;
+  background:
+    radial-gradient(120% 80% at 85% -10%,rgba(227,192,115,.30),transparent 60%),
+    linear-gradient(160deg,#134236 0%,#0d2b23 46%,#08130f 100%);
+  border-bottom-left-radius:28px; border-bottom-right-radius:28px;
+  box-shadow:0 18px 40px rgba(0,0,0,.42);
+}
+.v3-hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:16px 16px; opacity:.6;
+}
+.v3-brand{ display:flex; align-items:center; gap:8px; color:var(--gold2); font-size:12px; letter-spacing:.12em }
+.v3-brand b{ font-family:"Aref Ruqaa",serif; font-size:16px; font-weight:400; letter-spacing:0 }
+.v3-hi{ margin-top:14px; font-family:"Aref Ruqaa",serif; font-size:27px; line-height:1.5; color:#fffdf6 }
+.v3-num{ display:flex; align-items:flex-end; gap:8px; margin-top:14px }
+.v3-num b{ font-size:56px; line-height:.9; font-weight:700; letter-spacing:-.04em;
+  background:linear-gradient(180deg,#fbf1d4,#d8b055); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; font-variant-numeric:tabular-nums }
+.v3-num span{ font-size:13px; color:var(--ink-dim); padding-bottom:8px }
+.v3-cta{ display:flex; gap:9px; margin-top:18px }
+.v3-cta a,.v3-cta button{
+  flex:1; text-align:center; padding:12px; border-radius:14px; font-size:13.5px; font-weight:700;
+  text-decoration:none; border:0;
+}
+.v3-cta .pri{ background:linear-gradient(150deg,#f6e3b0,#c9a227); color:#0b1a15 }
+.v3-cta .sec{ background:rgba(255,255,255,.08); color:#f4f1e6; border:1px solid rgba(255,255,255,.14) }
+.v3-next{ display:flex; align-items:center; gap:10px; margin:14px 20px 0; padding:13px 15px;
+  border-radius:18px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.10) }
+.v3-next .n{ font-size:14px; font-weight:700; color:var(--gold2) }
+.v3-next .t{ font-size:13px; color:var(--ink-dim); font-variant-numeric:tabular-nums }
+.v3-next .c{ margin-inline-start:auto; direction:ltr; font-size:12.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums }
+
+.v3-strip{ display:flex; gap:10px; overflow-x:auto; padding:20px 20px 6px; scrollbar-width:none }
+.v3-strip::-webkit-scrollbar{ display:none }
+.v3-s{ flex:0 0 auto; width:96px; padding:14px 10px 12px; border-radius:18px; text-align:center;
+  background:var(--card); border:1px solid var(--border); text-decoration:none; color:var(--ink) }
+.v3-s svg{ width:22px; height:22px; fill:none; stroke:var(--gold); stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round; margin-bottom:8px }
+.v3-s b{ display:block; font-size:12.5px; font-weight:600 }
+.v3-wide{ margin:12px 20px 0; padding:20px 18px; border-radius:22px;
+  background:linear-gradient(150deg,#123028,#0d1f19); border:1px solid rgba(227,192,115,.18) }
+.v3-wide .k{ font-size:10.5px; letter-spacing:.16em; color:var(--gold); margin-bottom:10px }
+.v3-wide .q{ font-family:"Amiri Quran","Amiri",serif; font-size:19px; line-height:2.15; color:#f7f3e6 }
+.v3-wide .r{ margin-top:12px; display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--ink-faint) }
+.v3-wide .r a{ margin-inline-start:auto; color:var(--gold2); text-decoration:none; font-size:12px }
+.v3-h2{ display:flex; align-items:baseline; margin:24px 20px 10px }
+.v3-h2 b{ font-family:"Aref Ruqaa",serif; font-size:19px; font-weight:400; color:#fffdf6 }
+.v3-h2 a{ margin-inline-start:auto; font-size:11.5px; color:var(--gold); text-decoration:none }
+.v3-duo{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 20px }
+.v3-d{ padding:16px 14px; border-radius:20px; background:var(--card); border:1px solid var(--border);
+  text-decoration:none; color:var(--ink) }
+.v3-d svg{ width:20px; height:20px; fill:none; stroke:var(--gold); stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round; margin-bottom:10px }
+.v3-d b{ display:block; font-size:13.5px; margin-bottom:4px }
+.v3-d small{ font-size:11px; color:var(--ink-faint); line-height:1.55 }
+.v3-tiles{ display:flex; flex-direction:column; gap:9px; margin:0 20px }
+.v3-tiles .tile{ display:flex; align-items:center; gap:12px; padding:14px 15px }
+
+.v3-brand svg{ width:15px !important; height:15px !important; stroke:var(--gold2) !important }
+.azc{ background-image:none !important; height:auto !important; min-height:112px;
+  justify-content:flex-start !important; border-radius:18px !important; border:1px solid var(--border) !important;
+  padding:14px !important; background:var(--card) !important }
+.azc::after{ display:none !important }
+.azc .bd{ position:static !important; background:linear-gradient(150deg,#f6e3b0,#c9a227) !important;
+  width:34px !important; height:34px !important; border-radius:10px !important; margin-bottom:auto; box-shadow:none !important }
+.azc .bd svg{ stroke:#0b1a15 !important; width:18px !important; height:18px !important }
+.azc b{ color:var(--ink) !important; text-shadow:none !important; font-size:15px !important; margin-top:12px }
+.azc small{ color:var(--ink-faint) !important; font-size:12px !important }
+
+.v3-pray{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:16px }
+.v3-pc{ flex:1 0 100%; margin-top:6px }
+.v3-pt{ white-space:nowrap }
+.v3-pn{ font-family:"Aref Ruqaa",serif; font-size:19px; color:var(--gold2) }
+.v3-pt{ font-size:44px; font-weight:700; letter-spacing:-.03em; line-height:1;
+  background:linear-gradient(180deg,#fbf1d4,#d8b055); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; font-variant-numeric:tabular-nums }
+.v3-pc{ font-size:12px; color:var(--ink-dim); direction:rtl }
+.v3-pc span{ direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums }
+
+.card2{ background:var(--card) !important; border:1px solid var(--border) !important;
+  border-radius:20px !important; box-shadow:0 12px 26px rgba(0,0,0,.28) !important }
+
+/* ===== قرص الصلاة + شرائح المواقيت داخل هوية زمرد ===== */
+.v3-sub{ font-size:12px; color:var(--ink-faint); margin-top:6px; letter-spacing:.02em }
+.v3-dialwrap{ display:flex; justify-content:center; padding:22px 0 6px }
+.v3-dial{
+  position:relative; width:228px; height:228px; border-radius:50%;
+  border:1.5px solid rgba(227,192,115,.45);
+  background:radial-gradient(circle at 50% 32%,#15382e,#0b1d17 72%);
+  box-shadow:0 16px 36px rgba(0,0,0,.5), inset 0 0 0 9px rgba(227,192,115,.05), inset 0 0 40px rgba(0,0,0,.35);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.v3-dial .lbl{ font-size:10.5px; letter-spacing:.16em; color:var(--ink-faint); margin-bottom:5px }
+.v3-dial .nm{ font-family:"Aref Ruqaa",serif; font-size:19px; color:var(--gold2); line-height:1.5 }
+.v3-dial .tm{ font-size:38px; font-weight:700; letter-spacing:-.03em; line-height:1.2;
+  background:linear-gradient(180deg,#fbf1d4,#d8b055); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; font-variant-numeric:tabular-nums; white-space:nowrap }
+.v3-dial .cd{ margin-top:5px; font-size:14.5px; letter-spacing:.04em; color:var(--gold2); font-variant-numeric:tabular-nums; direction:rtl }
+.v3-dot{ position:absolute; width:9px; height:9px; border-radius:50%;
+  background:rgba(255,255,255,.26); transform:translate(-50%,-50%) }
+.v3-dot.on{ background:linear-gradient(150deg,#f6e3b0,#c9a227); box-shadow:0 0 0 5px rgba(227,192,115,.16) }
+.v3-chips{ display:flex; gap:5px; padding:12px 16px 2px; }
+.v3-chip{ flex:1 1 0; min-width:0; text-align:center; padding:9px 2px;
+  border-radius:14px; background:var(--card); border:1px solid var(--border) }
+.v3-chip b{ display:block; font-size:10px; color:var(--ink-faint); font-weight:600; margin-bottom:4px }
+.v3-chip span{ font-size:12px; color:var(--ink); font-variant-numeric:tabular-nums; direction:ltr; display:block }
+.v3-chip.now{ background:linear-gradient(160deg,rgba(246,227,176,.16),rgba(201,162,39,.08));
+  border-color:rgba(227,192,115,.55) }
+.v3-chip.now b{ color:var(--gold2) }
+.v3-chip.now span{ color:var(--gold2); font-weight:700 }
+
+.np-cd,.np-cd *,#npc{ color:var(--gold2) !important }
+.np-t,#npt{ color:var(--gold) !important }

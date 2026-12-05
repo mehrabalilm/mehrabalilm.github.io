@@ -288,6 +288,8 @@
   /* one-time "what's new" notice on first open after this update */
   (function(){
     var V='29nov-feat';
+    try{ localStorage.setItem('mal_new',V); }catch(e){}
+    return;
     try{
       if(localStorage.getItem('mal_new')===V) return;
       var tries=0;
