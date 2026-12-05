@@ -547,20 +547,45 @@ function setNav(r){
 })();
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var shown=false;
+  var KEY='mal_updbar';
+  var shown=false, ver='1';
+  function hide(){ var b=document.getElementById('updhint'); if(b) b.remove(); }
+  function remember(){ try{ localStorage.setItem(KEY,ver); }catch(e){} }
+  function seen(){ try{ return localStorage.getItem(KEY)===ver; }catch(e){ return false; } }
+  function readVer(w){
+    if(!w||!w.scriptURL) return Promise.resolve('1');
+    return fetch(w.scriptURL,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=t.match(/CACHE\s*=\s*'([^']+)'/); return m?m[1]:'1';
+    }).catch(function(){ return '1'; });
+  }
   function banner(){
-    if(shown||document.getElementById('updhint')) return; shown=true;
+    if(shown||document.getElementById('updhint')||seen()) return; shown=true;
     var b=document.createElement('div'); b.id='updhint';
     b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:95;background:#143229;border:1px solid #c9a227;color:#f4ecd0;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.4)';
-    b.innerHTML='<span style="flex:1">يوجد تحديث جديد، حدّث الصفحة لرؤيته</span><button type="button" style="border:0;border-radius:12px;padding:8px 16px;background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1b1305;font:inherit;cursor:pointer">تحديث</button>';
-    b.querySelector('button').onclick=function(){ location.reload(); };
+    b.innerHTML='<span style="flex:1">يوجد تحديث جديد، حدّث الصفحة لرؤيته</span>'
+      +'<button type="button" style="border:0;border-radius:12px;padding:8px 16px;background:linear-gradient(135deg,#f0d27a,#c9a227);color:#1b1305;font:inherit;cursor:pointer">تحديث</button>'
+      +'<button type="button" id="updX" aria-label="إغلاق" style="border:0;background:none;color:#b3ad97;font:inherit;font-size:20px;line-height:1;padding:4px 2px;cursor:pointer">✕</button>';
+    var go=b.querySelector('button');
+    go.onclick=function(){ remember(); hide(); try{ location.reload(); }catch(e){} };
+    b.querySelector('#updX').onclick=function(){ remember(); hide(); };
     document.body.appendChild(b);
   }
-  function watch(w){ if(!w) return; w.addEventListener('statechange',function(){ if(w.state==='installed'&&navigator.serviceWorker.controller) setTimeout(banner,4000); }); }
+  /* التحديث اشتغل: الشريط يختفي لوحده من غير أي ضغط */
+  function applied(){ hide(); remember(); }
+  try{ navigator.serviceWorker.addEventListener('controllerchange', applied); }catch(e){}
+  function watch(w){ if(!w) return; w.addEventListener('statechange',function(){
+    if(w.state==='installed'&&navigator.serviceWorker.controller) readVer(w).then(function(v){ ver=v; setTimeout(banner,1200); });
+  }); }
   navigator.serviceWorker.getRegistration().then(function(r){
     if(!r) return;
-    if(r.waiting) setTimeout(banner,4000);
+    if(r.waiting){ readVer(r.waiting).then(function(v){ ver=v; setTimeout(banner,1500); }); }
+    else if(r.installing){ watch(r.installing); }
     r.addEventListener('updatefound',function(){ watch(r.installing); });
+    /* لو العامل الجديد قام بالدور بينما الشريط ظاهر */
+    var poll=setInterval(function(){
+      if(!document.getElementById('updhint')){ clearInterval(poll); return; }
+      if(!r.waiting && navigator.serviceWorker.controller){ clearInterval(poll); applied(); }
+    },4000);
   }).catch(function(){});
 })();
 /* keep floating buttons out of the assistant screen */
