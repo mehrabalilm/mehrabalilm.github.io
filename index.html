@@ -1899,7 +1899,11 @@ function vPrayer(){
   const paint=()=>{
     const {nx}=nextPrayerInfo(city); const t=new Date();
     const todays=computePrayers(city,t);
-    $('#ptimes').innerHTML = todays.map(x=>`<div class="prow ${nx&&nx.k===x.k&&nx.d.getTime()-t.getTime()<86400000&&todays.some(y=>y.k===x.k&&y.d.getTime()===nx.d.getTime())?'next':''}"><span>${x.n}</span><span class="tm">${fmtT(x.d,tz)}</span></div>`).join('');
+    /* لو الصلاة القادمة بكرة، الصف بتاعها يعرض وقت بكرة مش وقت النهارده — نفس رقم القرص */
+    const nxTom = nx && nx.d.getDate()!==t.getDate();
+    $('#ptimes').innerHTML = todays.map(x=>{ const same=nx&&nx.k===x.k; const isNext=same&&nx.d.getTime()-t.getTime()<86400000&&todays.some(y=>y.k===x.k&&y.d.getTime()===nx.d.getTime());
+      const shown=(same&&nxTom)?nx.d:x.d;
+      return `<div class="prow ${isNext||(same&&nxTom)?'next':''}"><span>${x.n}</span><span class="tm">${fmtT(shown,tz)}</span></div>`; }).join('');
     $('#npn').textContent = nx.n + (typeof tomTag==='function'?tomTag(nx,city):''); $('#npc').textContent = fmtCountdown(nx.d-t);
   };
   paint(); pTimer=setInterval(paint,1000);
