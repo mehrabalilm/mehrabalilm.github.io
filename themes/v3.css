@@ -16,13 +16,18 @@ body{ font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif 
 header.top{ display:none !important }
 
 nav.bottom{
-  background:linear-gradient(180deg,#0b1a15,#07120e) !important;
-  border:0 !important; border-top:1px solid rgba(227,192,115,.16) !important;
-  border-radius:0 !important; box-shadow:0 -10px 30px rgba(0,0,0,.5) !important;
+  background:linear-gradient(180deg,rgba(11,26,21,.985),rgba(5,13,10,.995)) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.15) !important;
+  backdrop-filter:blur(16px) saturate(1.15) !important;
+  border:0 !important; border-top:1px solid rgba(227,192,115,.28) !important;
+  border-radius:0 !important; box-shadow:0 -12px 34px rgba(0,0,0,.62) !important;
   padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px)) !important;
 }
-nav.bottom a{ color:var(--ink-faint) !important; background:none !important; border:0 !important; font-size:11px !important }
-nav.bottom a.active{ color:var(--gold2) !important; background:none !important }
+nav.bottom a{ color:#c2d3ca !important; background:none !important; border:0 !important; font-size:11.5px !important; font-weight:600 !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.85) !important }
+nav.bottom a .ico svg{ stroke:currentColor !important; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) }
+nav.bottom a.active{ color:#f4dda4 !important; background:none !important }
+nav.bottom a.active .ico svg{ stroke:#f4dda4 !important }
 nav.bottom a.mid{ position:relative; top:0 }
 nav.bottom a.mid .ico{ margin-top:-19px; margin-bottom:1px }
 nav.bottom a.mid .ico{
