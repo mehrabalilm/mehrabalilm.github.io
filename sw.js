@@ -1,4 +1,4 @@
-const CACHE = 'mehrab-v59';
+const CACHE = 'mehrab-v60';
 const MUSHAF = 'mehrab-mushaf';
 const ASSETS = ['./', './index.html', './v3.js', './manifest.webmanifest', './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png', './takbeer.mp3', './fonts/UthmanicHafs1Ver18.woff2', './themes/common.css', './themes/v3.css', './variants.js', './style2.js?v=2', './event/', './event/index.html',
   ];

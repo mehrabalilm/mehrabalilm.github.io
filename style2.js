@@ -222,7 +222,7 @@
   /* ---------- prayer times ---------- */
   var _vP=window.vPrayer, _ptim=null;
   function fillNP(){
-    try{ var city=getCity(), nx=nextPrayerInfo(city).nx, t=$('#npt'); if(t&&nx) t.textContent=fmtT(nx.d,city[3]); }catch(e){}
+    try{ var city=getCity(), nx=nextPrayerInfo(city).nx, t=$('#npt'); if(t&&nx) t.textContent=(typeof toLatin==='function'?toLatin(fmtT(nx.d,city[3])):fmtT(nx.d,city[3])); }catch(e){}
   }
   if(typeof _vP==='function') window.vPrayer=function(){
     var r=_vP.apply(this,arguments);

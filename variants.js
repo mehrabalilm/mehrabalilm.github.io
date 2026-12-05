@@ -208,7 +208,7 @@
       '<div class="v2-dial">'+dots+
         '<div class="lbl">الصلاة القادمة</div>'+
         '<div class="nm">'+(p?esc(p.name):'—')+'</div>'+
-        '<div class="tm">'+(p?esc(p.time):'')+'</div>'+
+        '<div class="tm">'+(p?esc(toLatin(p.time)):'')+'</div>'+
         '<div class="cd" id="pcd">'+(p?cd(p.d-new Date()):'')+'</div>'+
       '</div>'+
       '<div class="v2-chips">'+chips+'</div>'+
@@ -259,7 +259,7 @@
       '<div class="v3-dialwrap"><div class="v3-dial">'+dots+
         '<div class="lbl">الصلاة القادمة</div>'+
         '<div class="nm">'+(p?esc(p.name):'—')+'</div>'+
-        '<div class="tm">'+(p?esc(p.time):'')+'</div>'+
+        '<div class="tm">'+(p?esc(toLatin(p.time)):'')+'</div>'+
         '<div class="cd" id="pcd">'+(p?cd(p.d-new Date()):'')+'</div>'+
       '</div></div>'+
       '<div class="v3-chips">'+chips+'</div>'+
