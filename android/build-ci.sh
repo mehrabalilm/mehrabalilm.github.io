@@ -1,11 +1,31 @@
 #!/bin/bash
-# CI build (GitHub Actions): uses the Android SDK that ships with the runner.
+# CI build (GitHub Actions): bootstraps the Android SDK packages it needs,
+# then builds and signs the APK with aapt2 + javac + d8 + apksigner.
 set -euo pipefail
+
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-BT="$SDK/build-tools/34.0.0"
-AJAR="$SDK/platforms/android-34/android.jar"
 APP="$(cd "$(dirname "$0")" && pwd)"
 OUT="$APP/out"
+
+echo "== Android SDK packages =="
+SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+if [ ! -d "$SDK/build-tools/34.0.0" ] || [ ! -f "$SDK/platforms/android-34/android.jar" ]; then
+  if [ -x "$SM" ]; then
+    yes 2>/dev/null | "$SM" --licenses > /dev/null 2>&1 || true
+    yes 2>/dev/null | "$SM" --install "build-tools;34.0.0" "platforms;android-34" > /dev/null 2>&1 || true
+  fi
+fi
+
+BT=$(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V | tail -1); BT="${BT%/}"
+AJAR="$SDK/platforms/android-34/android.jar"
+if [ ! -f "$AJAR" ]; then
+  AJAR=$(ls -d "$SDK"/platforms/android-3*/android.jar 2>/dev/null | sort -V | tail -1)
+fi
+echo "build-tools: $BT"
+echo "android.jar: $AJAR"
+test -x "$BT/aapt2"
+test -f "$AJAR"
+
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
 echo "== adhan dependency =="
