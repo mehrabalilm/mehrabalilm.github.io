@@ -140,6 +140,21 @@ public class MainActivity extends Activity {
         pendingUrl = getIntent() == null ? null : getIntent().getStringExtra("url");
         web.loadUrl(pendingUrl != null ? pendingUrl : SITE);
         pendingUrl = null;
+
+        askPermissions();
+        try { startService(new Intent(this, PrayerService.class)); } catch (Exception ignored) {}
+    }
+
+    private void askPermissions() {
+        java.util.ArrayList<String> need = new java.util.ArrayList<String>();
+        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            need.add(android.Manifest.permission.ACCESS_FINE_LOCATION);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            need.add("android.permission.POST_NOTIFICATIONS");
+        if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), 11);
     }
 
     private boolean handleUrl(Uri uri) {
