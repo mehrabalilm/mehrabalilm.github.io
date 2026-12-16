@@ -44,22 +44,22 @@ public class PrayerService extends Service {
         }
     }
 
-    /** [الاسم، الوقت، العدّاد] للصلاة القادمة. */
+    /** [الاسم، الوقت، العدّاد، وقت الصلاة بالمللي] للصلاة القادمة. */
     private String[] compute() {
         Date now = new Date();
         Date[] t = Prayer.times(this, now);
         int idx = Prayer.nextIndex(t, now);
         if (idx < 0) {
             Date[] tm = Prayer.times(this, Prayer.tomorrow(now));
-            if (tm == null || tm[0] == null) return new String[]{"مواقيت الصلاة", "--", ""};
+            if (tm == null || tm[0] == null) return new String[]{"مواقيت الصلاة", "--", "", "0"};
             return new String[]{"فجر غد", Prayer.hhmm(this, tm[0]),
-                    Ui.countdownAr(tm[0].getTime() - now.getTime())};
+                    Ui.countdownAr(tm[0].getTime() - now.getTime()), "" + tm[0].getTime()};
         }
-        if (t == null || t[idx] == null) return new String[]{"مواقيت الصلاة", "--", ""};
+        if (t == null || t[idx] == null) return new String[]{"مواقيت الصلاة", "--", "", "0"};
         String name = Prayer.NAMES[idx];
         if (idx == 0 && Prayer.currentIndex(t, now) > 0) name = "فجر غد";
         return new String[]{name, Prayer.hhmm(this, t[idx]),
-                Ui.countdownAr(t[idx].getTime() - now.getTime())};
+                Ui.countdownAr(t[idx].getTime() - now.getTime()), "" + t[idx].getTime()};
     }
 
     private PendingIntent open(String what, int code) {
@@ -71,7 +71,7 @@ public class PrayerService extends Service {
         return PendingIntent.getActivity(this, code, i, flags);
     }
 
-    private Notification build(String name, String time, String cd) {
+    private Notification build(String name, String time, String cd, long target) {
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(this, CH);
         else b = new Notification.Builder(this);
@@ -81,7 +81,10 @@ public class PrayerService extends Service {
                 .setContentText(time + " · باقي " + cd)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setShowWhen(false)
+                .setShowWhen(true)
+                .setWhen(target)
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
 
                 .setColor(0xFFE3C073)
                 .setContentIntent(open(null, 1))
@@ -110,9 +113,9 @@ public class PrayerService extends Service {
 
     private void refresh() {
         String[] s = compute();
-        String key = s[0] + "|" + s[1] + "|" + s[2];
+        String key = s[0] + "|" + s[1];
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        Notification n = build(s[0], s[1], s[2]);
+        Notification n = build(s[0], s[1], s[2], Long.parseLong(s[3]));
         if (!started) {
             startForeground(ID, n);
             started = true;
@@ -136,10 +139,10 @@ public class PrayerService extends Service {
             tick = new Runnable() {
                 public void run() {
                     refresh();
-                    handler.postDelayed(this, 1000);
+                    handler.postDelayed(this, 30000);
                 }
             };
-            handler.postDelayed(tick, 1000);
+            handler.postDelayed(tick, 30000);
         }
         return START_STICKY;
     }
