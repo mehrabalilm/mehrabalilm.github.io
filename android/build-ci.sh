@@ -60,6 +60,3 @@ echo "== align + sign =="
   --key-pass pass:mehrab2026 --out "$OUT/MehrabAlilm-1.0.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify --print-certs "$OUT/MehrabAlilm-1.0.apk" | head -3
 ls -l "$OUT/MehrabAlilm-1.0.apk"
-
-echo "== UI screenshots on emulator =="
-bash "$APP/ci-ui.sh" || echo "UI screenshot stage failed (build itself is fine)"
