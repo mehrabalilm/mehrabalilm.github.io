@@ -38,11 +38,14 @@ timeout 60 adb start-server > /dev/null 2>&1 || true
 
 echo "== avd =="
 AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
-echo "avdmanager: $AVDM"
-echo no | timeout 180 "$AVDM" create avd -n ci -k "system-images;android-30;google_apis;x86_64" --force > /tmp/avd.log 2>&1
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo "avdmanager: $AVDM home=$ANDROID_AVD_HOME"
+printf 'no\n' | timeout 180 "$AVDM" create avd -n ci -k "system-images;android-30;google_apis;x86_64" \
+  -p "$ANDROID_AVD_HOME/ci.avd" --force > /tmp/avd.log 2>&1
 echo "avd exit=$?"
-tail -5 /tmp/avd.log
-ls "$HOME/.android/avd" 2>/dev/null || echo "no avd dir"
+tail -6 /tmp/avd.log
+ls -la "$ANDROID_AVD_HOME" 2>/dev/null | head
 
 echo "== boot =="
 nohup "$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim \
