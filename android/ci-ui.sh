@@ -69,6 +69,12 @@ echo "booted"
 timeout 30 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
 timeout 30 adb shell settings put global transition_animation_scale 0 > /dev/null 2>&1
 timeout 30 adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
+timeout 30 adb shell settings put global auto_time_zone 0 > /dev/null 2>&1
+timeout 30 adb shell "su 0 setprop persist.sys.timezone Africa/Cairo" > /dev/null 2>&1
+timeout 30 adb emu geo fix 31.2355 30.0442 > /dev/null 2>&1
+sleep 2
+echo "device time: $(timeout 20 adb shell date)"
+echo "device tz: $(timeout 20 adb shell getprop persist.sys.timezone)"
 timeout 30 adb shell wm size 390x844 > /dev/null 2>&1
 timeout 30 adb shell wm density 160 > /dev/null 2>&1
 sleep 3
@@ -78,22 +84,26 @@ timeout 180 adb install -r -g "$APK" || { echo "install failed"; exit 0; }
 timeout 30 adb shell pm grant com.mehrabalilm.app android.permission.ACCESS_FINE_LOCATION > /dev/null 2>&1
 timeout 30 adb shell pm grant com.mehrabalilm.app android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1
-sleep 8
+sleep 14
 
 shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$SHOTS/$1.png" 2>/dev/null)"; }
 
 shot 01-home
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open adhkar > /dev/null 2>&1; sleep 3; shot 02-adhkar
-timeout 30 adb shell input tap 100 330 > /dev/null 2>&1; sleep 3; shot 03-adhkar-list
+timeout 30 adb shell input tap 280 160 > /dev/null 2>&1; sleep 3; shot 03-adhkar-list
 timeout 30 adb shell am force-stop com.mehrabalilm.app > /dev/null 2>&1; sleep 1
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 4
 timeout 30 adb shell input tap 195 812 > /dev/null 2>&1; sleep 8; shot 04-mushaf
-timeout 30 adb shell input tap 117 812 > /dev/null 2>&1; sleep 4; shot 05-mutoon
+timeout 30 adb shell input tap 273 812 > /dev/null 2>&1; sleep 4; shot 05-mutoon
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters > /dev/null 2>&1; sleep 4; shot 06-reciters
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla > /dev/null 2>&1; sleep 4; shot 07-qibla
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa > /dev/null 2>&1; sleep 4; shot 08-tuhfa
-timeout 30 adb shell input tap 351 812 > /dev/null 2>&1; sleep 3; shot 09-more
-timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification
+timeout 30 adb shell input tap 39 812 > /dev/null 2>&1; sleep 3; shot 09-more
+timeout 30 adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
+timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification-day
+timeout 30 adb shell cmd statusbar collapse > /dev/null 2>&1; sleep 1
+timeout 30 adb shell cmd uimode night yes > /dev/null 2>&1; sleep 35
+timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 11-notification-night
 
 echo "== upload screenshots =="
 API="https://api.github.com/repos/mehrabalilm/mehrabalilm.github.io"
