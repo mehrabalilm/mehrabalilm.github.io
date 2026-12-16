@@ -113,21 +113,11 @@ public class PrayerService extends Service {
         big.setTextColor(R.id.nf_cd, cGold);
         if (Build.VERSION.SDK_INT >= 24) {
             b.setStyle(new Notification.DecoratedCustomViewStyle());
-            b.setCustomContentView(big);
             b.setCustomBigContentView(big);
         } else {
             b.setCustomContentView(big);
         }
 
-        if (Build.VERSION.SDK_INT >= 23) {
-            b.addAction(new Notification.Action.Builder(
-                    android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_adhkar),
-                    "أذكار", open("#/adhkar", 2)).build());
-            b.addAction(new Notification.Action.Builder(
-                    android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_qibla),
-                    "القبلة", open("#/qibla", 3)).build());
-        }
-        if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
 
