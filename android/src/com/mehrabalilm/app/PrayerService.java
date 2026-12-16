@@ -118,6 +118,18 @@ public class PrayerService extends Service {
             b.setCustomContentView(big);
         }
 
+        if (Build.VERSION.SDK_INT >= 23) {
+            b.addAction(new Notification.Action.Builder(
+                    android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_logo),
+                    "أذكار", open("#/adhkar", 2)).build());
+            b.addAction(new Notification.Action.Builder(
+                    android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_logo),
+                    "القبلة", open("#/qibla", 3)).build());
+        } else {
+            b.addAction(R.drawable.ic_stat_logo, "أذكار", open("#/adhkar", 2));
+            b.addAction(R.drawable.ic_stat_logo, "القبلة", open("#/qibla", 3));
+        }
+
         return b.build();
     }
 
