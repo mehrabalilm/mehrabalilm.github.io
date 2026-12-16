@@ -37,8 +37,12 @@ export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
 timeout 60 adb start-server > /dev/null 2>&1 || true
 
 echo "== avd =="
-echo no | timeout 120 "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n ci \
-  -k "system-images;android-30;google_apis;x86_64" --device pixel_4 --force > /tmp/avd.log 2>&1 || true
+AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
+echo "avdmanager: $AVDM"
+echo no | timeout 180 "$AVDM" create avd -n ci -k "system-images;android-30;google_apis;x86_64" --force > /tmp/avd.log 2>&1
+echo "avd exit=$?"
+tail -5 /tmp/avd.log
+ls "$HOME/.android/avd" 2>/dev/null || echo "no avd dir"
 
 echo "== boot =="
 nohup "$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim \
