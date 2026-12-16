@@ -10,15 +10,17 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.widget.RemoteViews;
 
 import java.util.Date;
 
+/** إشعار ثابت بالصلاة القادمة: اسم الصلاة + الوقت + عدّاد كل ثانية + زرّي أذكار والقبلة. */
 public class PrayerService extends Service {
     public static final String CH = "prayer_ongoing";
     public static final int ID = 1001;
     private Handler handler;
     private Runnable tick;
-    private String lastText = "";
+    private String lastKey = "";
     private boolean started = false;
 
     @Override
@@ -36,60 +38,89 @@ public class PrayerService extends Service {
             ch.setShowBadge(false);
             ch.setSound(null, null);
             ch.enableVibration(false);
+            ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(ch);
         }
     }
 
+    /** [الاسم، الوقت، العدّاد] للصلاة القادمة. */
     private String[] compute() {
         Date now = new Date();
         Date[] t = Prayer.times(this, now);
         int idx = Prayer.nextIndex(t, now);
         if (idx < 0) {
-            t = Prayer.times(this, Prayer.tomorrow(now));
-            idx = 0;
+            Date[] tm = Prayer.times(this, Prayer.tomorrow(now));
+            if (tm == null || tm[0] == null) return new String[]{"مواقيت الصلاة", "--", ""};
+            return new String[]{"فجر غد", Prayer.hhmm(this, tm[0]),
+                    Ui.countdownAr(tm[0].getTime() - now.getTime())};
         }
-        if (t == null || t[idx] == null) return new String[]{"مواقيت الصلاة", "تعذّر حساب المواقيت"};
-        String title = "الصلاة القادمة: " + Prayer.NAMES[idx];
-        String text = Prayer.hhmm(this, t[idx]) + " · " + Ui.countdown(t[idx].getTime() - now.getTime());
-        return new String[]{title, text};
+        if (t == null || t[idx] == null) return new String[]{"مواقيت الصلاة", "--", ""};
+        String name = Prayer.NAMES[idx];
+        if (idx == 0 && Prayer.currentIndex(t, now) > 0) name = "فجر غد";
+        return new String[]{name, Prayer.hhmm(this, t[idx]),
+                Ui.countdownAr(t[idx].getTime() - now.getTime())};
     }
 
-    private Notification build(String title, String text) {
+    private PendingIntent open(String what, int code) {
         Intent i = new Intent(this, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pi = PendingIntent.getActivity(this, 0, i,
-                Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
-                        : PendingIntent.FLAG_UPDATE_CURRENT);
+        if (what != null) i.putExtra("open", what);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
+        return PendingIntent.getActivity(this, code, i, flags);
+    }
+
+    private Notification build(String name, String time, String cd) {
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(this, CH);
         else b = new Notification.Builder(this);
+
         b.setSmallIcon(R.drawable.ic_stat_logo)
-                .setContentTitle(title)
-                .setContentText(text)
+                .setContentTitle(name)
+                .setContentText(time + " · باقي " + cd)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
-                .setColor(0xFFC9A227)
-                .setContentIntent(pi)
+
+                .setColor(0xFFE3C073)
+                .setContentIntent(open(null, 1))
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setCategory(Notification.CATEGORY_SERVICE);
+
+        RemoteViews big = new RemoteViews(getPackageName(), R.layout.notif_prayer);
+        big.setTextViewText(R.id.nf_name, name);
+        big.setTextViewText(R.id.nf_time, time);
+        big.setTextViewText(R.id.nf_cd, "باقي " + cd);
+        b.setCustomBigContentView(big);
+        if (Build.VERSION.SDK_INT >= 24) b.setStyle(new Notification.DecoratedCustomViewStyle());
+
+        Notification.Action a1 = new Notification.Action.Builder(
+                android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_adhkar),
+                "أذكار", open("adhkar", 2)).build();
+        Notification.Action a2 = new Notification.Action.Builder(
+                android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_qibla),
+                "القبلة", open("qibla", 3)).build();
+        b.addAction(a1);
+        b.addAction(a2);
+
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
 
     private void refresh() {
         String[] s = compute();
-        String key = s[0] + "|" + s[1];
+        String key = s[0] + "|" + s[1] + "|" + s[2];
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        Notification n = build(s[0], s[1], s[2]);
         if (!started) {
-            startForeground(ID, build(s[0], s[1]));
+            startForeground(ID, n);
             started = true;
-            lastText = key;
+            lastKey = key;
             return;
         }
-        if (!key.equals(lastText)) {
-            lastText = key;
-            nm.notify(ID, build(s[0], s[1]));
+        if (!key.equals(lastKey)) {
+            lastKey = key;
+            nm.notify(ID, n);
         }
     }
 
@@ -104,10 +135,10 @@ public class PrayerService extends Service {
             tick = new Runnable() {
                 public void run() {
                     refresh();
-                    handler.postDelayed(this, 15000);
+                    handler.postDelayed(this, 1000);
                 }
             };
-            handler.postDelayed(tick, 15000);
+            handler.postDelayed(tick, 1000);
         }
         return START_STICKY;
     }

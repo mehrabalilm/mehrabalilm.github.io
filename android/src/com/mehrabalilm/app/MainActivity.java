@@ -15,6 +15,7 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -27,9 +28,11 @@ public class MainActivity extends Activity {
     private HomeView home;
     private MushafView mushaf;
     private AdhkarView adhkar;
-    private RecitersView reciters;
+    private MutoonView mutoon;
     private MoreView more;
-    private TextView[] tabs;
+    private TextView[] labels;
+    private ImageView[] icons;
+    private LinearLayout[] items;
     private int tab = 0;
 
     @Override
@@ -40,65 +43,105 @@ public class MainActivity extends Activity {
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Ui.BG);
+        root.setClipChildren(false);
 
         content = new FrameLayout(this);
-        content.setPadding(0, 0, 0, Ui.dp(this, 62));
+        content.setPadding(0, 0, 0, Ui.dp(this, 72));
         root.addView(content, new FrameLayout.LayoutParams(-1, -1));
 
         nav = buildNav();
-        FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(-1, Ui.dp(this, 62));
+        FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(-1, Ui.dp(this, 72));
         nlp.gravity = Gravity.BOTTOM;
         root.addView(nav, nlp);
 
         setContentView(root);
         selectTab(0);
+        handleIntent(getIntent());
         askPermissions();
         startService(new Intent(this, PrayerService.class));
     }
 
     private LinearLayout buildNav() {
         LinearLayout bar = Ui.row(this);
-        bar.setBackgroundColor(0xFF0A1712);
-        bar.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-        String[] names = {"الرئيسية", "المصحف", "الأذكار", "القراء", "المزيد"};
-        tabs = new TextView[names.length];
-        for (int i = 0; i < names.length; i++) {
+        bar.setClipChildren(false);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xFB0B1A15, 0xFE050D0A});
+        bar.setBackground(bg);
+        bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8));
+        bar.setWeightSum(5);
+
+        String[] names = {"الرئيسية", "المتون", "المصحف", "الأذكار", "المزيد"};
+        int[] res = {R.drawable.ic_home, R.drawable.ic_book, R.drawable.ic_mushaf,
+                R.drawable.ic_adhkar, R.drawable.ic_more};
+        labels = new TextView[5];
+        icons = new ImageView[5];
+        items = new LinearLayout[5];
+        for (int i = 0; i < 5; i++) {
             final int idx = i;
-            TextView t = Ui.tv(this, names[i], 12, Ui.MUTED, false);
-            t.setGravity(Gravity.CENTER);
-            t.setLayoutParams(new LinearLayout.LayoutParams(0, -1, 1f));
-            t.setOnClickListener(new View.OnClickListener() {
+            LinearLayout item = Ui.col(this);
+            item.setGravity(Gravity.CENTER);
+            item.setLayoutParams(new LinearLayout.LayoutParams(0, -1, 1f));
+            item.setClipChildren(false);
+
+            if (i == 2) {
+                LinearLayout circle = Ui.col(this);
+                circle.setGravity(Gravity.CENTER);
+                circle.setBackground(Ui.goldGrad(this, 26));
+                circle.setElevation(Ui.dp(this, 6));
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52));
+                clp.topMargin = -Ui.dp(this, 19);
+                circle.setLayoutParams(clp);
+                ImageView ic = Ui.icon(this, res[i], 23, 0xFF0B1A15);
+                circle.addView(ic);
+                item.addView(circle);
+                icons[i] = ic;
+            } else {
+                ImageView ic = Ui.icon(this, res[i], 21, 0xFFC2D3CA);
+                item.addView(ic);
+                icons[i] = ic;
+            }
+
+            TextView lb = Ui.tv(this, names[i], 11.5f, 0xFFC2D3CA, true);
+            lb.setGravity(Gravity.CENTER);
+            lb.setPadding(0, Ui.dp(this, 4), 0, 0);
+            item.addView(lb);
+            labels[i] = lb;
+
+            item.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { selectTab(idx); }
             });
-            tabs[i] = t;
-            bar.addView(t);
+            items[i] = item;
+            bar.addView(item);
         }
         return bar;
     }
 
     public void selectTab(int i) {
         tab = i;
-        for (int k = 0; k < tabs.length; k++) {
-            tabs[k].setTextColor(k == i ? Ui.GOLD : Ui.MUTED);
-            tabs[k].setTypeface(k == i ? Ui.fontBold() : Ui.font());
+        for (int k = 0; k < 5; k++) {
+            boolean on = k == i;
+            labels[k].setTextColor(on ? 0xFFF4DDA4 : 0xFFC2D3CA);
+            if (k != 2) icons[k].setColorFilter(on ? 0xFFF4DDA4 : 0xFFC2D3CA);
         }
         Screen s;
         if (i == 0) {
             if (home == null) home = new HomeView(this);
             s = home;
         } else if (i == 1) {
+            if (mutoon == null) mutoon = new MutoonView(this);
+            s = mutoon;
+        } else if (i == 2) {
             if (mushaf == null) mushaf = new MushafView(this);
             s = mushaf;
-        } else if (i == 2) {
+        } else if (i == 3) {
             if (adhkar == null) adhkar = new AdhkarView(this);
             s = adhkar;
-        } else if (i == 3) {
-            if (reciters == null) reciters = new RecitersView(this);
-            s = reciters;
         } else {
             if (more == null) more = new MoreView(this);
             s = more;
         }
+        if (!stack.isEmpty()) stack.get(stack.size() - 1).onHide();
         stack.clear();
         content.removeAllViews();
         stack.add(s);
@@ -120,6 +163,45 @@ public class MainActivity extends Activity {
         top.onHide();
         content.removeView(top);
         stack.get(stack.size() - 1).onShow();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
+    }
+
+    private void handleIntent(Intent intent) {
+        if (intent == null) return;
+        String open = intent.getStringExtra("open");
+        if (open == null) return;
+        if ("adhkar".equals(open)) selectTab(3);
+        else if ("qibla".equals(open)) {
+            selectTab(0);
+            push(new QiblaView(this));
+        } else if ("reciters".equals(open)) {
+            selectTab(0);
+            push(new RecitersView(this));
+        } else if ("times".equals(open)) {
+            selectTab(0);
+            push(new TimesView(this));
+        } else if ("settings".equals(open)) {
+            selectTab(4);
+            push(new SettingsView(this));
+        } else if ("tuhfa".equals(open)) {
+            selectTab(0);
+            push(new MatnView(this, "tuhfa"));
+        } else if ("jaz".equals(open)) {
+            selectTab(0);
+            push(new MatnView(this, "jaz"));
+        } else if ("wird".equals(open)) {
+            selectTab(0);
+            push(new WirdView(this));
+        } else if ("event".equals(open)) {
+            selectTab(0);
+            push(new EventView(this));
+        }
+        intent.removeExtra("open");
     }
 
     @Override
@@ -146,11 +228,8 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
             need.add("android.permission.POST_NOTIFICATIONS");
-        if (!need.isEmpty()) {
-            requestPermissions(need.toArray(new String[0]), 11);
-        } else {
-            locateNow();
-        }
+        if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), 11);
+        else locateNow();
     }
 
     @Override
@@ -199,6 +278,5 @@ public class MainActivity extends Activity {
     private void apply(Location l) {
         Prefs.setLocation(this, l.getLatitude(), l.getLongitude(), "موقعي الحالي");
         refreshHome();
-        sendBroadcast(new Intent("com.mehrabalilm.app.REFRESH"));
     }
 }

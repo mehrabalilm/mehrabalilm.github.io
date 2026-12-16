@@ -37,4 +37,21 @@ public class Prefs {
 
     public static String adhkarDone(Context c) { return sp(c).getString("adhkar", ""); }
     public static void setAdhkarDone(Context c, String v) { sp(c).edit().putString("adhkar", v).apply(); }
+
+    private static String day() {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        return c.get(java.util.Calendar.YEAR) + "-" + (c.get(java.util.Calendar.MONTH) + 1) + "-" + c.get(java.util.Calendar.DAY_OF_MONTH);
+    }
+
+    public static int wird(Context c) {
+        if (!day().equals(sp(c).getString("wirdDay", ""))) return 0;
+        return sp(c).getInt("wird", 0);
+    }
+
+    public static void setWird(Context c, int v) {
+        sp(c).edit().putString("wirdDay", day()).putInt("wird", v).apply();
+        if (v > wirdBest(c)) sp(c).edit().putInt("wirdBest", v).apply();
+    }
+
+    public static int wirdBest(Context c) { return sp(c).getInt("wirdBest", 0); }
 }
