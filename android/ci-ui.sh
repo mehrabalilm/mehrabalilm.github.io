@@ -2,6 +2,7 @@
 # UI screenshots on an Android emulator (CI only) + upload to a release.
 # Every step is time-boxed so a slow or missing emulator can never hang the job.
 set -uo pipefail
+export SKIP_JDK_VERSION_CHECK=1
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 APP="$(cd "$(dirname "$0")" && pwd)"
 APK="$APP/out/MehrabAlilm-1.0.apk"
