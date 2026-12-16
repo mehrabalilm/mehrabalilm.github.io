@@ -88,19 +88,16 @@ sleep 14
 
 shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$SHOTS/$1.png" 2>/dev/null)"; }
 
-shot 01-home
-timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open adhkar > /dev/null 2>&1; sleep 3; shot 02-adhkar
-timeout 30 adb shell input tap 280 160 > /dev/null 2>&1; sleep 3; shot 03-adhkar-list
+shot 01-app-loading
+timeout 30 adb shell input tap 195 634 > /dev/null 2>&1; sleep 2
+shot 02-app-home
+timeout 30 adb shell input tap 273 812 > /dev/null 2>&1; sleep 5; shot 03-app-mutoon
+timeout 30 adb shell input tap 195 812 > /dev/null 2>&1; sleep 6; shot 04-app-mushaf
 timeout 30 adb shell am force-stop com.mehrabalilm.app > /dev/null 2>&1; sleep 1
-timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 4
-timeout 30 adb shell input tap 195 812 > /dev/null 2>&1; sleep 8; shot 04-mushaf
-timeout 30 adb shell input tap 273 812 > /dev/null 2>&1; sleep 4; shot 05-mutoon
-timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters > /dev/null 2>&1; sleep 4; shot 06-reciters
-timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla > /dev/null 2>&1; sleep 4; shot 07-qibla
-timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa > /dev/null 2>&1; sleep 4; shot 08-tuhfa
-timeout 30 adb shell input tap 39 812 > /dev/null 2>&1; sleep 3; shot 09-more
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 10
 timeout 30 adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
 timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification-day
+timeout 30 adb shell input tap 341 371 > /dev/null 2>&1; sleep 3; shot 10b-notification-day-open
 timeout 30 adb shell cmd statusbar collapse > /dev/null 2>&1; sleep 1
 timeout 30 adb shell cmd uimode night yes > /dev/null 2>&1; sleep 35
 timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3

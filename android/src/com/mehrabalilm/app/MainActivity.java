@@ -1,283 +1,252 @@
 package com.mehrabalilm.app;
 
-import android.Manifest;
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
+import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.DownloadListener;
+import android.webkit.GeolocationPermissions;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.ArrayList;
-
+/**
+ * التطبيق = الموقع نفسه داخل WebView: نفس HTML ونفس CSS، بدون أي إعادة رسم.
+ */
 public class MainActivity extends Activity {
-    public FrameLayout content;
-    private LinearLayout nav;
-    private final ArrayList<Screen> stack = new ArrayList<Screen>();
-    private HomeView home;
-    private MushafView mushaf;
-    private AdhkarView adhkar;
-    private MutoonView mutoon;
-    private MoreView more;
-    private TextView[] labels;
-    private ImageView[] icons;
-    private LinearLayout[] items;
-    private int tab = 0;
+    public static final String SITE = "https://mehrabalilm.github.io";
+    private static final String HOST = "mehrabalilm.github.io";
+
+    private WebView web;
+    private FrameLayout splash;
+    private LinearLayout offline;
+    private String pendingUrl;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        Ui.init(this);
-        Data.init(this);
+        getWindow().setStatusBarColor(0xFF08130F);
+        getWindow().setNavigationBarColor(0xFF08130F);
+        if (Build.VERSION.SDK_INT >= 23) {
+            getWindow().getDecorView().setSystemUiVisibility(0);
+        }
 
         FrameLayout root = new FrameLayout(this);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.setBackgroundColor(Ui.BG);
-        root.setClipChildren(false);
+        root.setBackgroundColor(0xFF08130F);
 
-        content = new FrameLayout(this);
-        content.setPadding(0, 0, 0, Ui.dp(this, 72));
-        root.addView(content, new FrameLayout.LayoutParams(-1, -1));
+        web = new WebView(this);
+        web.setBackgroundColor(0xFF08130F);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setGeolocationEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        s.setLoadWithOverviewMode(false);
+        s.setUseWideViewPort(true);
+        s.setSupportMultipleWindows(false);
+        if (Build.VERSION.SDK_INT >= 26) s.setSafeBrowsingEnabled(false);
+        CookieManager.getInstance().setAcceptCookie(true);
+        if (Build.VERSION.SDK_INT >= 21) CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
-        nav = buildNav();
-        FrameLayout.LayoutParams nlp = new FrameLayout.LayoutParams(-1, Ui.dp(this, 72));
-        nlp.gravity = Gravity.BOTTOM;
-        root.addView(nav, nlp);
-
-        setContentView(root);
-        selectTab(0);
-        handleIntent(getIntent());
-        askPermissions();
-        startService(new Intent(this, PrayerService.class));
-    }
-
-    private LinearLayout buildNav() {
-        LinearLayout bar = Ui.row(this);
-        bar.setClipChildren(false);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xFB0B1A15, 0xFE050D0A});
-        bar.setBackground(bg);
-        bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8));
-        bar.setWeightSum(5);
-
-        String[] names = {"الرئيسية", "المتون", "المصحف", "الأذكار", "المزيد"};
-        int[] res = {R.drawable.ic_home, R.drawable.ic_book, R.drawable.ic_mushaf,
-                R.drawable.ic_adhkar, R.drawable.ic_more};
-        labels = new TextView[5];
-        icons = new ImageView[5];
-        items = new LinearLayout[5];
-        for (int i = 0; i < 5; i++) {
-            final int idx = i;
-            LinearLayout item = Ui.col(this);
-            item.setGravity(Gravity.CENTER);
-            item.setLayoutParams(new LinearLayout.LayoutParams(0, -1, 1f));
-            item.setClipChildren(false);
-
-            if (i == 2) {
-                LinearLayout circle = Ui.col(this);
-                circle.setGravity(Gravity.CENTER);
-                circle.setBackground(Ui.goldGrad(this, 26));
-                circle.setElevation(Ui.dp(this, 6));
-                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52));
-                clp.topMargin = -Ui.dp(this, 19);
-                circle.setLayoutParams(clp);
-                ImageView ic = Ui.icon(this, res[i], 23, 0xFF0B1A15);
-                circle.addView(ic);
-                item.addView(circle);
-                icons[i] = ic;
-            } else {
-                ImageView ic = Ui.icon(this, res[i], 21, 0xFFC2D3CA);
-                item.addView(ic);
-                icons[i] = ic;
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                return handleUrl(req.getUrl());
             }
 
-            TextView lb = Ui.tv(this, names[i], 11.5f, 0xFFC2D3CA, true);
-            lb.setGravity(Gravity.CENTER);
-            lb.setPadding(0, Ui.dp(this, 4), 0, 0);
-            item.addView(lb);
-            labels[i] = lb;
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                return handleUrl(Uri.parse(url));
+            }
 
-            item.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { selectTab(idx); }
-            });
-            items[i] = item;
-            bar.addView(item);
-        }
-        return bar;
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                if (splash != null) splash.setVisibility(View.GONE);
+                offline.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
+                if (req != null && req.isForMainFrame()) showOffline();
+            }
+
+            @Override
+            public void onReceivedError(WebView v, int code, String desc, String failingUrl) {
+                showOffline();
+            }
+        });
+
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                cb.invoke(origin, true, false);
+            }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(new Runnable() {
+                    public void run() { request.deny(); }
+                });
+            }
+        });
+
+        web.setDownloadListener(new DownloadListener() {
+            public void onDownloadStart(String url, String ua, String cd, String mime, long len) {
+                try {
+                    DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+                    r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,
+                            android.webkit.URLUtil.guessFileName(url, cd, mime));
+                    DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                    dm.enqueue(r);
+                } catch (Exception ignored) {}
+            }
+        });
+
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        splash = buildSplash();
+        root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        offline = buildOffline();
+        offline.setVisibility(View.GONE);
+        root.addView(offline, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
+
+        pendingUrl = getIntent() == null ? null : getIntent().getStringExtra("url");
+        web.loadUrl(pendingUrl != null ? pendingUrl : SITE);
+        pendingUrl = null;
     }
 
-    public void selectTab(int i) {
-        tab = i;
-        for (int k = 0; k < 5; k++) {
-            boolean on = k == i;
-            labels[k].setTextColor(on ? 0xFFF4DDA4 : 0xFFC2D3CA);
-            if (k != 2) icons[k].setColorFilter(on ? 0xFFF4DDA4 : 0xFFC2D3CA);
-        }
-        Screen s;
-        if (i == 0) {
-            if (home == null) home = new HomeView(this);
-            s = home;
-        } else if (i == 1) {
-            if (mutoon == null) mutoon = new MutoonView(this);
-            s = mutoon;
-        } else if (i == 2) {
-            if (mushaf == null) mushaf = new MushafView(this);
-            s = mushaf;
-        } else if (i == 3) {
-            if (adhkar == null) adhkar = new AdhkarView(this);
-            s = adhkar;
-        } else {
-            if (more == null) more = new MoreView(this);
-            s = more;
-        }
-        if (!stack.isEmpty()) stack.get(stack.size() - 1).onHide();
-        stack.clear();
-        content.removeAllViews();
-        stack.add(s);
-        content.addView(s, new FrameLayout.LayoutParams(-1, -1));
-        s.onShow();
+    private boolean handleUrl(Uri uri) {
+        if (uri == null) return false;
+        String host = uri.getHost();
+        if (host != null && (host.equals(HOST) || host.endsWith("." + HOST))) return false;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException ignored) {}
+        return true;
     }
 
-    public void push(Screen s) {
-        Screen top = stack.get(stack.size() - 1);
-        top.onHide();
-        stack.add(s);
-        content.addView(s, new FrameLayout.LayoutParams(-1, -1));
-        s.onShow();
+    private FrameLayout buildSplash() {
+        FrameLayout f = new FrameLayout(this);
+        f.setBackgroundColor(0xFF08130F);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher);
+        int sz = (int) (96 * getResources().getDisplayMetrics().density);
+        box.addView(logo, new LinearLayout.LayoutParams(sz, sz));
+        TextView t = new TextView(this);
+        t.setText("محراب العلم");
+        t.setTextColor(0xFFE3C073);
+        t.setTextSize(18);
+        t.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.topMargin = (int) (14 * getResources().getDisplayMetrics().density);
+        box.addView(t, lp);
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-2, -2);
+        blp.gravity = Gravity.CENTER;
+        f.addView(box, blp);
+        return f;
     }
 
-    public void pop() {
-        if (stack.size() <= 1) return;
-        Screen top = stack.remove(stack.size() - 1);
-        top.onHide();
-        content.removeView(top);
-        stack.get(stack.size() - 1).onShow();
+    private LinearLayout buildOffline() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(0xFF08130F);
+        TextView t = new TextView(this);
+        t.setText("مفيش نت");
+        t.setTextColor(0xFFF4F1E6);
+        t.setTextSize(20);
+        t.setGravity(Gravity.CENTER);
+        box.addView(t);
+        TextView sub = new TextView(this);
+        sub.setText("اتأكد من الاتصال وحاول تاني");
+        sub.setTextColor(0xFFA9BDB4);
+        sub.setTextSize(13);
+        sub.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+        slp.topMargin = (int) (8 * getResources().getDisplayMetrics().density);
+        box.addView(sub, slp);
+        TextView btn = new TextView(this);
+        btn.setText("حاول تاني");
+        btn.setTextColor(0xFF0B1A15);
+        btn.setTextSize(14);
+        btn.setGravity(Gravity.CENTER);
+        btn.setBackground(Ui.goldGrad(this, 14));
+        int ph = (int) (12 * getResources().getDisplayMetrics().density);
+        int pv = (int) (24 * getResources().getDisplayMetrics().density);
+        btn.setPadding(pv, ph, pv, ph);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
+        blp.topMargin = (int) (18 * getResources().getDisplayMetrics().density);
+        blp.gravity = Gravity.CENTER;
+        box.addView(btn, blp);
+        btn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                offline.setVisibility(View.GONE);
+                splash.setVisibility(View.VISIBLE);
+                web.reload();
+            }
+        });
+        return box;
+    }
+
+    private void showOffline() {
+        if (offline != null) offline.setVisibility(View.VISIBLE);
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        handleIntent(intent);
-    }
-
-    private void handleIntent(Intent intent) {
-        if (intent == null) return;
-        String open = intent.getStringExtra("open");
-        if (open == null) return;
-        if ("adhkar".equals(open)) selectTab(3);
-        else if ("qibla".equals(open)) {
-            selectTab(0);
-            push(new QiblaView(this));
-        } else if ("reciters".equals(open)) {
-            selectTab(0);
-            push(new RecitersView(this));
-        } else if ("times".equals(open)) {
-            selectTab(0);
-            push(new TimesView(this));
-        } else if ("settings".equals(open)) {
-            selectTab(4);
-            push(new SettingsView(this));
-        } else if ("tuhfa".equals(open)) {
-            selectTab(0);
-            push(new MatnView(this, "tuhfa"));
-        } else if ("jaz".equals(open)) {
-            selectTab(0);
-            push(new MatnView(this, "jaz"));
-        } else if ("wird".equals(open)) {
-            selectTab(0);
-            push(new WirdView(this));
-        } else if ("event".equals(open)) {
-            selectTab(0);
-            push(new EventView(this));
-        }
-        intent.removeExtra("open");
+        String url = intent == null ? null : intent.getStringExtra("url");
+        if (url != null && web != null) web.loadUrl(url);
     }
 
     @Override
     public void onBackPressed() {
-        if (stack.size() > 1) {
-            Screen top = stack.get(stack.size() - 1);
-            if (!top.onBack()) pop();
+        if (web != null && web.canGoBack()) {
+            web.goBack();
             return;
         }
-        Screen top = stack.get(0);
-        if (top.onBack()) return;
-        if (tab != 0) { selectTab(0); return; }
         super.onBackPressed();
     }
 
-    public void refreshHome() {
-        if (home != null) home.reload();
-    }
-
-    private void askPermissions() {
-        ArrayList<String> need = new ArrayList<String>();
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
-            need.add(Manifest.permission.ACCESS_FINE_LOCATION);
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
-            need.add("android.permission.POST_NOTIFICATIONS");
-        if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), 11);
-        else locateNow();
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (web != null) web.onPause();
     }
 
     @Override
-    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
-        super.onRequestPermissionsResult(req, perms, res);
-        locateNow();
-    }
-
-    public void locateNow() {
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
-        try {
-            final LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-            Location best = null;
-            for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
-                try {
-                    Location l = lm.getLastKnownLocation(p);
-                    if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
-                } catch (Exception ignored) {}
-            }
-            if (best != null) apply(best);
-            final LocationListener listener = new LocationListener() {
-                public void onLocationChanged(Location l) {
-                    apply(l);
-                    try { lm.removeUpdates(this); } catch (Exception ignored) {}
-                }
-                public void onStatusChanged(String a, int b, Bundle c) {}
-                public void onProviderEnabled(String a) {}
-                public void onProviderDisabled(String a) {}
-            };
-            boolean asked = false;
-            for (String p : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER}) {
-                try {
-                    if (lm.isProviderEnabled(p)) { lm.requestLocationUpdates(p, 0, 0, listener, Looper.getMainLooper()); asked = true; }
-                } catch (Exception ignored) {}
-            }
-            if (asked) {
-                new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
-                    public void run() {
-                        try { lm.removeUpdates(listener); } catch (Exception ignored) {}
-                    }
-                }, 25000);
-            }
-        } catch (Exception ignored) {}
-    }
-
-    private void apply(Location l) {
-        Prefs.setLocation(this, l.getLatitude(), l.getLongitude(), "موقعي الحالي");
-        refreshHome();
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
     }
 }
