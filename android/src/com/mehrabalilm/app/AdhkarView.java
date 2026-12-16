@@ -90,7 +90,7 @@ public class AdhkarView extends Screen {
             final JSONObject it = arr.optJSONObject(i);
             if (it == null) continue;
             final String key = tab + "#" + i;
-            final boolean isDone = done.contains(key);
+            final boolean isDone = done.contains(key + ",");
             if (isDone) doneCount++;
 
             LinearLayout card = Ui.card(act);
@@ -124,7 +124,7 @@ public class AdhkarView extends Screen {
             card.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     String cur = Prefs.adhkarDone(act);
-                    if (cur.contains(key)) return;
+                    if (cur.contains(key + ",")) return;
                     left[0]--;
                     if (left[0] <= 0) {
                         Prefs.setAdhkarDone(act, cur + key + ",");
