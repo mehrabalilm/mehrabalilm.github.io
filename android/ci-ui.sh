@@ -1,5 +1,6 @@
 #!/bin/bash
 # UI screenshots on an Android emulator (CI only) + upload to a release.
+# Every step is time-boxed so a slow or missing emulator can never hang the job.
 set -uo pipefail
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 APP="$(cd "$(dirname "$0")" && pwd)"
@@ -7,76 +8,85 @@ APK="$APP/out/MehrabAlilm-1.0.apk"
 SHOTS="$APP/out/shots"
 mkdir -p "$SHOTS"
 
+echo "== kvm =="
+if [ ! -e /dev/kvm ]; then echo "NO KVM on this runner — skipping emulator screenshots"; exit 0; fi
+ls -l /dev/kvm
+
 echo "== emulator packages =="
 yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-"$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" > /dev/null 2>&1 || echo "sdkmanager install issue (continuing)"
+"$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" > /tmp/sdkmgr.log 2>&1 || echo "sdkmanager warning (continuing)"
 export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
-adb start-server > /dev/null 2>&1
-
-echo "== kvm =="
-ls -l /dev/kvm || echo "NO KVM"
-"$SDK/cmdline-tools/latest/bin/sdkmanager" --list_installed 2>/dev/null | grep -E 'system-images|emulator' | head -5
+timeout 60 adb start-server > /dev/null 2>&1 || true
 
 echo "== avd =="
-echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n ci -k "system-images;android-30;google_apis;x86_64" --device pixel_4 --force > /dev/null 2>&1 || true
+echo no | timeout 120 "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n ci \
+  -k "system-images;android-30;google_apis;x86_64" --device pixel_4 --force > /tmp/avd.log 2>&1 || true
 
 echo "== boot =="
-"$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
-  -no-snapshot -memory 2048 -netdelay none -netspeed full > /tmp/emu.log 2>&1 &
-adb wait-for-device
-for i in $(seq 1 90); do
-  b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-  [ "$b" = "1" ] && break
-  sleep 3
+nohup "$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim \
+  -gpu swiftshader_indirect -no-snapshot -no-metrics -memory 2048 > /tmp/emu.log 2>&1 &
+EMU=$!
+if ! timeout 180 adb wait-for-device; then
+  echo "emulator never appeared on adb — see /tmp/emu.log"; tail -20 /tmp/emu.log; exit 0
+fi
+booted=0
+for i in $(seq 1 60); do
+  b=$(timeout 20 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+  if [ "$b" = "1" ]; then booted=1; break; fi
+  sleep 4
 done
-echo "boot_completed=$(adb shell getprop sys.boot_completed | tr -d '\r')"
-adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
-adb shell settings put global transition_animation_scale 0 > /dev/null 2>&1
-adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
-adb shell wm size 390x844 > /dev/null 2>&1
-adb shell wm density 160 > /dev/null 2>&1
+if [ "$booted" != "1" ]; then
+  echo "emulator did not finish booting"; tail -20 /tmp/emu.log; kill $EMU 2>/dev/null; exit 0
+fi
+echo "booted"
+timeout 30 adb shell settings put global window_animation_scale 0 > /dev/null 2>&1
+timeout 30 adb shell settings put global transition_animation_scale 0 > /dev/null 2>&1
+timeout 30 adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
+timeout 30 adb shell wm size 390x844 > /dev/null 2>&1
+timeout 30 adb shell wm density 160 > /dev/null 2>&1
 sleep 3
 
 echo "== install =="
-adb install -r -g "$APK" || adb install -r "$APK"
-adb shell pm grant com.mehrabalilm.app android.permission.ACCESS_FINE_LOCATION > /dev/null 2>&1
-adb shell pm grant com.mehrabalilm.app android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
-adb shell cmd appops set com.mehrabalilm.app POST_NOTIFICATION allow > /dev/null 2>&1
-adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1
-sleep 6
+timeout 180 adb install -r -g "$APK" || { echo "install failed"; exit 0; }
+timeout 30 adb shell pm grant com.mehrabalilm.app android.permission.ACCESS_FINE_LOCATION > /dev/null 2>&1
+timeout 30 adb shell pm grant com.mehrabalilm.app android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1
+sleep 8
 
-shot() { adb exec-out screencap -p > "$SHOTS/$1.png"; echo "shot $1 $(stat -c%s "$SHOTS/$1.png")"; }
+shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$SHOTS/$1.png" 2>/dev/null)"; }
 
 shot 01-home
-adb shell am start -n com.mehrabalilm.app/.MainActivity --es open adhkar > /dev/null 2>&1; sleep 3; shot 02-adhkar
-adb shell input tap 100 330 > /dev/null 2>&1; sleep 3; shot 03-adhkar-list
-adb shell am force-stop com.mehrabalilm.app; sleep 1
-adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 4
-adb shell input tap 195 812 > /dev/null 2>&1; sleep 6; shot 04-mushaf
-adb shell input tap 117 812 > /dev/null 2>&1; sleep 4; shot 05-mutoon
-adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters > /dev/null 2>&1; sleep 4; shot 06-reciters
-adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla > /dev/null 2>&1; sleep 4; shot 07-qibla
-adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa > /dev/null 2>&1; sleep 4; shot 08-tuhfa
-adb shell input tap 351 812 > /dev/null 2>&1; sleep 3; shot 09-more
-adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open adhkar > /dev/null 2>&1; sleep 3; shot 02-adhkar
+timeout 30 adb shell input tap 100 330 > /dev/null 2>&1; sleep 3; shot 03-adhkar-list
+timeout 30 adb shell am force-stop com.mehrabalilm.app > /dev/null 2>&1; sleep 1
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 4
+timeout 30 adb shell input tap 195 812 > /dev/null 2>&1; sleep 8; shot 04-mushaf
+timeout 30 adb shell input tap 117 812 > /dev/null 2>&1; sleep 4; shot 05-mutoon
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters > /dev/null 2>&1; sleep 4; shot 06-reciters
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla > /dev/null 2>&1; sleep 4; shot 07-qibla
+timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa > /dev/null 2>&1; sleep 4; shot 08-tuhfa
+timeout 30 adb shell input tap 351 812 > /dev/null 2>&1; sleep 3; shot 09-more
+timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification
 
 echo "== upload screenshots =="
-TAG="ui-shots"
 API="https://api.github.com/repos/mehrabalilm/mehrabalilm.github.io"
+TAG="ui-shots"
 REL=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" "$API/releases/tags/$TAG")
 RID=$(echo "$REL" | grep -o '"id": *[0-9]*' | head -1 | grep -o '[0-9]*')
 if [ -z "$RID" ]; then
   RID=$(curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-    -d "{\"tag_name\":\"$TAG\",\"name\":\"لقطات شاشة التطبيق\",\"prerelease\":true}" \
+    -d "{\"tag_name\":\"$TAG\",\"name\":\"UI screenshots\",\"prerelease\":true}" \
     "$API/releases" | grep -o '"id": *[0-9]*' | head -1 | grep -o '[0-9]*')
 fi
 echo "release=$RID"
-# احذف أي أصل قديم بنفس الاسم ثم ارفع الجديد
+OLD=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" "$API/releases/$RID/assets" | grep -o '"id": *[0-9]*' | grep -o '[0-9]*')
+for aid in $OLD; do curl -s -X DELETE -H "Authorization: Bearer $GITHUB_TOKEN" "$API/releases/assets/$aid" > /dev/null; done
 for f in "$SHOTS"/*.png; do
   n=$(basename "$f")
-  curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -H "Content-Type: image/png" --data-binary "@$f" \
+  curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: image/png" \
+    --data-binary "@$f" \
     "https://uploads.github.com/repos/mehrabalilm/mehrabalilm.github.io/releases/$RID/assets?name=$n" \
-    | grep -o '"name": *"[^"]*"' | head -1
+    -o /dev/null -w "upload $n %{http_code}\n"
 done
+kill $EMU 2>/dev/null
 ls -l "$SHOTS"
