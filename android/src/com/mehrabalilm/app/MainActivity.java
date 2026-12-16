@@ -93,12 +93,12 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
-                if (req != null && req.isForMainFrame()) showOffline();
+                if (req != null && req.isForMainFrame()) loadOffline(v);
             }
 
             @Override
             public void onReceivedError(WebView v, int code, String desc, String failingUrl) {
-                showOffline();
+                loadOffline(v);
             }
         });
 
@@ -231,6 +231,14 @@ public class MainActivity extends Activity {
             }
         });
         return box;
+    }
+
+    private void loadOffline(WebView v) {
+        if (v == null) return;
+        String cur = v.getUrl();
+        if (cur != null && cur.startsWith("file:///android_asset/offline")) return;
+        v.loadUrl("file:///android_asset/offline.html");
+        if (offline != null) offline.setVisibility(View.GONE);
     }
 
     private void showOffline() {
