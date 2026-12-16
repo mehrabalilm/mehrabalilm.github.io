@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private FrameLayout splash;
     private LinearLayout offline;
+    private android.webkit.ValueCallback<Uri[]> fileCallback;
     private String pendingUrl;
 
     @Override
@@ -106,6 +107,19 @@ public class MainActivity extends Activity {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
                 cb.invoke(origin, true, false);
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView v, android.webkit.ValueCallback<Uri[]> cb,
+                                             FileChooserParams params) {
+                fileCallback = cb;
+                try {
+                    startActivityForResult(params.createIntent(), 12);
+                    return true;
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
             }
 
             @Override
@@ -246,6 +260,16 @@ public class MainActivity extends Activity {
 
     private void showOffline() {
         if (offline != null) offline.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (req == 12 && fileCallback != null) {
+            fileCallback.onReceiveValue(android.webkit.WebChromeClient.FileChooserParams.parseResult(res, data));
+            fileCallback = null;
+            return;
+        }
+        super.onActivityResult(req, res, data);
     }
 
     @Override

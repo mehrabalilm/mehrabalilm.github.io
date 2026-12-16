@@ -90,9 +90,11 @@ shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; ech
 
 shot 01-app-loading
 timeout 30 adb shell input tap 195 631 > /dev/null 2>&1; sleep 2
+timeout 30 adb shell input tap 350 820 > /dev/null 2>&1; sleep 4
 shot 02-app-home
 timeout 30 adb shell input tap 273 820 > /dev/null 2>&1; sleep 6; shot 03-app-mutoon
-timeout 30 adb shell input tap 195 820 > /dev/null 2>&1; sleep 7; shot 04-app-mushaf
+timeout 30 adb shell input tap 350 820 > /dev/null 2>&1; sleep 4
+timeout 30 adb shell input tap 195 820 > /dev/null 2>&1; sleep 8; shot 04-app-mushaf
 timeout 30 adb shell cmd connectivity airplane-mode enable > /dev/null 2>&1; sleep 3
 timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/adhkar" > /dev/null 2>&1; sleep 8; shot 05-app-offline
 timeout 30 adb shell cmd connectivity airplane-mode disable > /dev/null 2>&1; sleep 2
