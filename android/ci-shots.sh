@@ -6,6 +6,10 @@ APP="$(cd "$(dirname "$0")" && pwd)"
 APK="$APP/out/MehrabAlilm-1.0.apk"
 SHOTS="$APP/out/shots"
 mkdir -p "$SHOTS"
+adb root > /dev/null 2>&1 || true
+adb shell settings put global auto_time_zone 0 || true
+adb shell setprop persist.sys.timezone Africa/Cairo || true
+adb emu geo fix 31.2357 30.0444 > /dev/null 2>&1 || true
 adb shell wm size 390x844 || true
 adb shell wm density 160 || true
 adb shell settings put global window_animation_scale 0 || true

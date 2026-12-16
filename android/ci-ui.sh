@@ -31,7 +31,7 @@ echo "sdkmanager: ${SM:-none} jdk17: $(ls $J17/bin/java 2>/dev/null)"
 if [ -n "$SM" ] && [ -x "$J17/bin/java" ]; then
   export JAVA_HOME="$J17"
   export PATH="$J17/bin:$PATH"
-  "$SM" --sdk_root="$SDK" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" 2>&1 | tail -8
+  "$SM" --sdk_root="$SDK" --install "platform-tools" "emulator" "system-images;android-33;google_apis;x86_64" 2>&1 | tail -8
 fi
 echo "sdk tree:"; ls "$SDK" 2>/dev/null | head
 ls "$SDK/emulator/emulator" 2>/dev/null || echo "NO EMULATOR BINARY"
@@ -43,7 +43,7 @@ AVDM=$(ls "$SDK"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1)
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p "$ANDROID_AVD_HOME"
 echo "avdmanager: $AVDM home=$ANDROID_AVD_HOME"
-printf 'no\n' | timeout 180 "$AVDM" create avd -n ci -k "system-images;android-30;google_apis;x86_64" \
+printf 'no\n' | timeout 180 "$AVDM" create avd -n ci -k "system-images;android-33;google_apis;x86_64" \
   -p "$ANDROID_AVD_HOME/ci.avd" --force > /tmp/avd.log 2>&1
 echo "avd exit=$?"
 tail -6 /tmp/avd.log

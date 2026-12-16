@@ -8,6 +8,7 @@ public abstract class Screen extends FrameLayout {
     public Screen(MainActivity a) {
         super(a);
         this.act = a;
+        setLayoutDirection(android.view.View.LAYOUT_DIRECTION_RTL);
     }
 
     public void onShow() {}

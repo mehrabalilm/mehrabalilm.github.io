@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
         Data.init(this);
 
         FrameLayout root = new FrameLayout(this);
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setBackgroundColor(Ui.BG);
         root.setClipChildren(false);
 
