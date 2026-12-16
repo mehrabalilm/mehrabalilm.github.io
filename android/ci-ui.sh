@@ -2,7 +2,6 @@
 # UI screenshots on an Android emulator (CI only) + upload to a release.
 # Every step is time-boxed so a slow or missing emulator can never hang the job.
 set -uo pipefail
-export SKIP_JDK_VERSION_CHECK=1
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 APP="$(cd "$(dirname "$0")" && pwd)"
 APK="$APP/out/MehrabAlilm-1.0.apk"
@@ -15,13 +14,22 @@ ls -l /dev/kvm
 
 echo "== emulator packages =="
 yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+# sdkmanager (cmdline-tools latest) needs JDK 17; the build itself uses JDK 11.
+J17=/tmp/jdk17
+if [ ! -x "$J17/bin/java" ]; then
+  echo "fetching JDK 17 for sdkmanager"
+  curl -sL --max-time 240 -o /tmp/jdk17.tgz "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse"
+  mkdir -p "$J17" && tar xzf /tmp/jdk17.tgz -C "$J17" --strip-components=1
+fi
 SM=""
-for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK"/cmdline-tools/*/bin/sdkmanager "$(command -v sdkmanager 2>/dev/null)"; do
+for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK"/cmdline-tools/*/bin/sdkmanager; do
   [ -x "$c" ] && SM="$c" && break
 done
-echo "sdkmanager: ${SM:-none}"
-if [ -n "$SM" ]; then
-  "$SM" --sdk_root="$SDK" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" 2>&1 | tail -12
+echo "sdkmanager: ${SM:-none} jdk17: $(ls $J17/bin/java 2>/dev/null)"
+if [ -n "$SM" ] && [ -x "$J17/bin/java" ]; then
+  export JAVA_HOME="$J17"
+  export PATH="$J17/bin:$PATH"
+  "$SM" --sdk_root="$SDK" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" 2>&1 | tail -8
 fi
 echo "sdk tree:"; ls "$SDK" 2>/dev/null | head
 ls "$SDK/emulator/emulator" 2>/dev/null || echo "NO EMULATOR BINARY"
