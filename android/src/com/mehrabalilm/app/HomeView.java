@@ -80,8 +80,8 @@ public class HomeView extends Screen {
         p1.setMargins(0, 0, Ui.dp(a, 9), 0);
         LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, -2, 1f);
         p2.setMargins(Ui.dp(a, 9), 0, 0, 0);
-        cta.addView(sec, p1);
         cta.addView(pri, p2);
+        cta.addView(sec, p1);
         hero.addView(cta);
         root.addView(hero);
 

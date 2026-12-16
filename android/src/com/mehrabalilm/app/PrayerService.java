@@ -33,11 +33,12 @@ public class PrayerService extends Service {
     private void createChannel() {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            NotificationChannel ch = new NotificationChannel(CH, "مواقيت الصلاة", NotificationManager.IMPORTANCE_LOW);
+            NotificationChannel ch = new NotificationChannel(CH, "مواقيت الصلاة", NotificationManager.IMPORTANCE_DEFAULT);
             ch.setDescription("إشعار ثابت بالصلاة القادمة والوقت الباقي");
             ch.setShowBadge(false);
             ch.setSound(null, null);
             ch.enableVibration(false);
+            ch.setVibrationPattern(new long[]{0});
             ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(ch);
         }
