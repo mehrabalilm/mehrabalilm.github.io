@@ -14,7 +14,16 @@ ls -l /dev/kvm
 
 echo "== emulator packages =="
 yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-"$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" > /tmp/sdkmgr.log 2>&1 || echo "sdkmanager warning (continuing)"
+SM=""
+for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK"/cmdline-tools/*/bin/sdkmanager "$(command -v sdkmanager 2>/dev/null)"; do
+  [ -x "$c" ] && SM="$c" && break
+done
+echo "sdkmanager: ${SM:-none}"
+if [ -n "$SM" ]; then
+  "$SM" --sdk_root="$SDK" --install "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" 2>&1 | tail -12
+fi
+echo "sdk tree:"; ls "$SDK" 2>/dev/null | head
+ls "$SDK/emulator/emulator" 2>/dev/null || echo "NO EMULATOR BINARY"
 export PATH="$SDK/platform-tools:$SDK/emulator:$PATH"
 timeout 60 adb start-server > /dev/null 2>&1 || true
 
