@@ -103,7 +103,9 @@ timeout 30 adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
 timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification-day
 timeout 30 adb shell cmd statusbar collapse > /dev/null 2>&1; sleep 1
 timeout 30 adb shell cmd uimode night yes > /dev/null 2>&1; sleep 35
-timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 11-notification-night
+timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3
+timeout 30 adb shell input tap 341 371 > /dev/null 2>&1; sleep 3
+shot 11-notification-night
 
 echo "== upload screenshots =="
 API="https://api.github.com/repos/mehrabalilm/mehrabalilm.github.io"
