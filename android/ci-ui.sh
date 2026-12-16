@@ -89,10 +89,12 @@ sleep 14
 shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$SHOTS/$1.png" 2>/dev/null)"; }
 
 shot 01-app-loading
-timeout 30 adb shell input tap 195 634 > /dev/null 2>&1; sleep 2
-shot 02-app-home
-timeout 30 adb shell input tap 273 812 > /dev/null 2>&1; sleep 5; shot 03-app-mutoon
-timeout 30 adb shell input tap 195 812 > /dev/null 2>&1; sleep 6; shot 04-app-mushaf
+sleep 2; shot 02-app-home
+timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/mutoon" > /dev/null 2>&1; sleep 6; shot 03-app-mutoon
+timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/mushaf" > /dev/null 2>&1; sleep 8; shot 04-app-mushaf
+timeout 30 adb shell cmd connectivity airplane-mode enable > /dev/null 2>&1; sleep 3
+timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/adhkar" > /dev/null 2>&1; sleep 8; shot 05-app-offline
+timeout 30 adb shell cmd connectivity airplane-mode disable > /dev/null 2>&1; sleep 2
 timeout 30 adb shell am force-stop com.mehrabalilm.app > /dev/null 2>&1; sleep 1
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 10
 timeout 30 adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
