@@ -11,6 +11,8 @@ mkdir -p "$SHOTS"
 echo "== kvm =="
 if [ ! -e /dev/kvm ]; then echo "NO KVM on this runner — skipping emulator screenshots"; exit 0; fi
 ls -l /dev/kvm
+sudo chmod 666 /dev/kvm 2>/dev/null || true
+ls -l /dev/kvm
 
 echo "== emulator packages =="
 yes 2>/dev/null | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
@@ -51,7 +53,7 @@ echo "== boot =="
 nohup "$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim \
   -gpu swiftshader_indirect -no-snapshot -no-metrics -memory 2048 > /tmp/emu.log 2>&1 &
 EMU=$!
-if ! timeout 180 adb wait-for-device; then
+if ! timeout 240 adb wait-for-device; then
   echo "emulator never appeared on adb — see /tmp/emu.log"; tail -20 /tmp/emu.log; exit 0
 fi
 booted=0
