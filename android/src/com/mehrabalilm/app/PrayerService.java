@@ -10,6 +10,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.content.res.Configuration;
 import android.widget.RemoteViews;
 
 import java.util.Date;
@@ -91,10 +92,17 @@ public class PrayerService extends Service {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setCategory(Notification.CATEGORY_SERVICE);
 
+        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        int cMain = night ? 0xFFFFFFFF : 0xFF1B1B1F;
+        int cGold = night ? 0xFFE3C073 : 0xFF8A6D1F;
         RemoteViews big = new RemoteViews(getPackageName(), R.layout.notif_prayer);
         big.setTextViewText(R.id.nf_name, name);
         big.setTextViewText(R.id.nf_time, time);
         big.setTextViewText(R.id.nf_cd, "باقي " + cd);
+        big.setTextColor(R.id.nf_name, cMain);
+        big.setTextColor(R.id.nf_time, cMain);
+        big.setTextColor(R.id.nf_cd, cGold);
         b.setCustomBigContentView(big);
         if (Build.VERSION.SDK_INT >= 24) b.setStyle(new Notification.DecoratedCustomViewStyle());
 
@@ -113,7 +121,9 @@ public class PrayerService extends Service {
 
     private void refresh() {
         String[] s = compute();
-        String key = s[0] + "|" + s[1];
+        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        String key = s[0] + "|" + s[1] + "|" + (night ? "n" : "d");
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         Notification n = build(s[0], s[1], s[2], Long.parseLong(s[3]));
         if (!started) {

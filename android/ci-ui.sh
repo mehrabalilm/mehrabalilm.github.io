@@ -51,7 +51,7 @@ ls -la "$ANDROID_AVD_HOME" 2>/dev/null | head
 
 echo "== boot =="
 nohup "$SDK/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim \
-  -gpu swiftshader_indirect -no-snapshot -no-metrics -memory 2048 > /tmp/emu.log 2>&1 &
+  -gpu swiftshader_indirect -no-snapshot -no-metrics -memory 2048 -timezone Africa/Cairo > /tmp/emu.log 2>&1 &
 EMU=$!
 if ! timeout 240 adb wait-for-device; then
   echo "emulator never appeared on adb — see /tmp/emu.log"; tail -20 /tmp/emu.log; exit 0

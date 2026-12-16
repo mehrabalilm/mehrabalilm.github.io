@@ -9,7 +9,11 @@ mkdir -p "$SHOTS"
 adb root > /dev/null 2>&1 || true
 adb shell settings put global auto_time_zone 0 || true
 adb shell setprop persist.sys.timezone Africa/Cairo || true
-adb emu geo fix 31.2357 30.0444 > /dev/null 2>&1 || true
+adb shell "su 0 setprop persist.sys.timezone Africa/Cairo" > /dev/null 2>&1 || true
+adb emu geo fix 31.2355 30.0442 > /dev/null 2>&1 || true
+sleep 2
+echo "device time: $(adb shell date)"
+echo "device tz: $(adb shell getprop persist.sys.timezone)"
 adb shell wm size 390x844 || true
 adb shell wm density 160 || true
 adb shell settings put global window_animation_scale 0 || true
@@ -20,7 +24,7 @@ adb install -r -g "$APK"
 adb shell pm grant com.mehrabalilm.app android.permission.ACCESS_FINE_LOCATION || true
 adb shell pm grant com.mehrabalilm.app android.permission.POST_NOTIFICATIONS || true
 adb shell am start -n com.mehrabalilm.app/.MainActivity
-sleep 8
+sleep 14
 
 shot() { adb exec-out screencap -p > "$SHOTS/$1.png"; echo "shot $1 $(stat -c%s "$SHOTS/$1.png")"; }
 
@@ -35,7 +39,11 @@ adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters; slee
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla; sleep 4; shot 07-qibla
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa; sleep 4; shot 08-tuhfa
 adb shell input tap 39 812; sleep 3; shot 09-more
-adb shell cmd statusbar expand-notifications; sleep 3; shot 10-notification
+adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
+adb shell cmd statusbar expand-notifications; sleep 3; shot 10-notification-day
+adb shell cmd statusbar collapse > /dev/null 2>&1; sleep 1
+adb shell cmd uimode night yes > /dev/null 2>&1; sleep 35
+adb shell cmd statusbar expand-notifications; sleep 3; shot 11-notification-night
 
 API="https://api.github.com/repos/mehrabalilm/mehrabalilm.github.io"
 TAG="ui-shots"

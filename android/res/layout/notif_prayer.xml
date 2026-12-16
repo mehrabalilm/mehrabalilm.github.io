@@ -12,7 +12,7 @@
         android:id="@+id/nf_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFFFF"
+        android:textColor="#FF1B1B1F"
         android:textSize="17sp"
         android:textStyle="bold" />
 
@@ -27,7 +27,7 @@
             android:id="@+id/nf_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#FF1B1B1F"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:textColor="#FFE3C073"
+            android:textColor="#FF8A6D1F"
             android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>
