@@ -31,7 +31,7 @@
   function isFav(id){ return st.fav.indexOf(id)>-1; }
   function letter(n){ n=n.replace(/^(الشيخ|الدكتور|د\.)\s*/,'').trim(); return n.charAt(0)||'ق'; }
   function hue(id){ return id%3; }
-  function av(r,cls){ if(PH[r.i]) return '<div class="rav ph '+(cls||'')+'" style="background-image:url(photos/'+r.i+'.jpg?v=1)" role="img" aria-label="'+esc2(r.n)+'"></div>'; return '<div class="rav h'+hue(r.i)+' '+(cls||'')+'"><span class="rl">'+esc2(letter(r.n))+'</span></div>'; }
+  function av(r,cls){ if(PH[r.i]) return '<div class="rav ph '+(cls||'')+'" style="background-image:url(photos/'+r.i+'.webp?v=1)" role="img" aria-label="'+esc2(r.n)+'"></div>'; return '<div class="rav h'+hue(r.i)+' '+(cls||'')+'"><span class="rl">'+esc2(letter(r.n))+'</span></div>'; }
   function surahOK(m,s){ return !m.k || m.k.indexOf(s)>-1; }
   function sName(s){ try{return QURAN[s-1].n;}catch(e){return 'سورة '+s;} }
   function pad(n){ return String(n).padStart(3,'0'); }

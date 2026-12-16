@@ -175,3 +175,13 @@ button,.btn,.fx-btn,.gl-btn{
 
 /* خلفية شخصية: لا تلاشٍ أسفل الشاشة فوق الصورة */
 body.has-bg::after{ display:none !important }
+
+.v3-lib{ display:flex; align-items:center; gap:12px; margin:12px 20px 0; padding:13px 16px;
+  border-radius:20px; background:var(--card); border:1px solid var(--border); text-decoration:none; color:var(--ink) }
+.v3-lib .ic{ width:38px; height:38px; border-radius:12px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  background:rgba(227,192,115,.10); border:1px solid rgba(227,192,115,.22) }
+.v3-lib svg{ width:20px; height:20px; fill:none; stroke:var(--gold); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+.v3-lib .tx{ display:flex; flex-direction:column; gap:3px; min-width:0 }
+.v3-lib b{ font-size:14px; font-weight:600 }
+.v3-lib small{ font-size:11px; color:var(--ink-faint) }
+.v3-lib .chev{ margin-inline-start:auto; color:var(--gold); font-size:16px; line-height:1 }

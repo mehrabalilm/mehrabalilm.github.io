@@ -140,12 +140,14 @@
     share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'
   };
   function svg(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
+  var MIRROR='https://mehrab-matn-preview.hamodedarwish86.workers.dev';
+  function mushafHref(s,a){ try{ if(typeof window.__mpage==='function') return MIRROR+'/mushaf/?p='+window.__mpage(s,a); }catch(e){} return MIRROR+'/mushaf/'; }
 
   /* ---------- شريط التنقل لكل اتجاه ---------- */
   var NAVS={
-    '1':[['home','#/','الرئيسية',I.home],['mushaf','#/mushaf','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]],
-    '2':[['home','#/','الرئيسية',I.home],['mushaf','#/mushaf','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['prayer','#/prayer','المواقيت',I.clock]],
-    '3':[['home','#/','الرئيسية',I.home],['tuhfa','#/learn','المتون',I.matn],['mushaf','#/mushaf','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
+    '1':[['home','#/','الرئيسية',I.home],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]],
+    '2':[['home','#/','الرئيسية',I.home],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['prayer','#/prayer','المواقيت',I.clock]],
+    '3':[['home','#/','الرئيسية',I.home],['mutun',MIRROR+'/mutun/','المتون',I.matn],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
   };
   function buildNav(){
     var nav=$('nav.bottom'); if(!nav) return;
@@ -170,10 +172,10 @@
     var paper = r
       ? '<div class="v1-lbl">أكمل من حيث توقفت</div><div class="v1-surah">سورة '+esc(r.surah)+' · الآية '+AR(r.a)+'</div>'+
         (v?'<div class="v1-aya">﴿ '+esc(v.text)+' ﴾</div>':'<div class="v1-aya" style="font-size:15px">صفحة '+AR(r.page)+'</div>')+
-        '<a class="v1-btn" href="#/surah/'+r.s+'/aya/'+r.a+'">افتح المصحف</a>'
+        '<a class="v1-btn" href="'+mushafHref(r.s,r.a)+'">افتح المصحف</a>'
       : '<div class="v1-lbl">آية اليوم</div><div class="v1-surah">سورة '+esc(v?v.surah:'')+'</div>'+
         '<div class="v1-aya">﴿ '+esc(v?v.text:'')+' ﴾</div>'+
-        '<a class="v1-btn" href="#/mushaf">افتح المصحف</a>';
+        '<a class="v1-btn" href="'+MIRROR+'/mushaf/">افتح المصحف</a>';
     var rows=[['#/prayer','مواقيت الصلاة',p?esc(p.city):''],['#/adhkar','الأذكار',''],['#/hifz','الحفظ والورد',w.done?AR(w.done)+'/'+AR(w.plan):''],
       ['#/goals','أهدافي اليومية',''],['#/qibla','اتجاه القبلة',''],['#/tuhfa','المتون','']];
     return '<div class="v1">'+
@@ -204,7 +206,7 @@
     }).join('');
     var dotsN=(w.plan>1)?Math.min(7,w.plan):0, dotHtml='';
     for(var i=0;i<dotsN;i++) dotHtml+='<i class="'+(i<Math.round(w.done/Math.max(1,w.plan)*dotsN)?'on':'')+'"></i>';
-    var tiles=[['#/mushaf','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
+    var tiles=[[MIRROR+'/mushaf/','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
       ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock]];
     return '<div class="v2">'+
       '<div class="v2-hi">'+greet()+'، محمد</div>'+
@@ -220,7 +222,7 @@
         '<div class="v2-wird"><div style="flex:1"><div style="font-size:12.5px;color:var(--ink-faint);line-height:1.6">'+esc(w.sub)+'</div>'+
           (dotHtml?'<div class="v2-dots">'+dotHtml+'</div>':'<div style="font-size:12px;color:var(--ink-faint);margin-top:6px">'+esc(w.sub)+'</div>')+
           '</div></div></div>'+
-      (v?'<div class="v2-sec"><div class="v2-sec-h"><b>آية اليوم</b><i>'+esc(v.surah)+' · '+AR(v.a)+'</i><a href="#/surah/'+v.s+'/aya/'+v.a+'">اقرأ</a></div>'+
+      (v?'<div class="v2-sec"><div class="v2-sec-h"><b>آية اليوم</b><i>'+esc(v.surah)+' · '+AR(v.a)+'</i><a href="'+mushafHref(v.s,v.a)+'">اقرأ</a></div>'+
         '<div class="v2-aya"><div class="q">﴿ '+esc(v.text)+' ﴾</div><div class="r">'+esc(v.surah)+'</div></div></div>':'')+
       '<div class="v2-sec"><div class="v2-sec-h"><b>أدواتك</b></div><div class="v2-grid">'+
         tiles.map(function(t){ return '<a class="v2-t" href="'+t[0]+'">'+svg(t[3])+'<b>'+t[1]+'</b><small>'+t[2]+'</small></a>'; }).join('')+
@@ -252,7 +254,7 @@
       var shown=(_nx&&_nx.tomorrow&&_nx.x.n===x.n)?_nx.x.d:x.d;
       return '<div class="v3-chip'+(i===nowI?' now':'')+'"><b>'+esc(x.n)+'</b><span>'+esc(hhmm(shown,tz))+'</span></div>';
     }).join('');
-    var strip=[['#/mushaf','المصحف',I.book],['#/adhkar','الأذكار',I.beads],['#/prayer','المواقيت',I.clock],
+    var strip=[[MIRROR+'/mushaf/','المصحف',I.book],['#/adhkar','الأذكار',I.beads],['#/prayer','المواقيت',I.clock],
       ['#/hifz','الورد',I.leaf],['./event/','المسابقة',I.cup]];
     var duo=[['#/hifz','الحفظ والمراجعة','وردك اليومي ومراجعة محفوظك',I.leaf],['#/share','بطاقة مشاركة','آية أو فائدة مع رابط التطبيق',I.share]];
     return '<div class="v3">'+
@@ -260,7 +262,7 @@
         '<div class="v3-brand">'+svg(I.beads)+'<b>محراب العلم</b></div>'+
         '<div class="v3-hi">'+greet()+'، محمد</div>'+
         '<div class="v3-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
-        '<div class="v3-cta"><a class="pri" href="#/adhkar">تابع أذكارك</a><a class="sec" href="#/mushaf">المصحف</a></div>'+
+        '<div class="v3-cta"><a class="pri" href="#/adhkar">تابع أذكارك</a><a class="sec" href="'+MIRROR+'/mushaf/">المصحف</a></div>'+
       '</div>'+
       '<div class="v3-dialwrap"><div class="v3-dial">'+dots+
         '<div class="lbl">الصلاة القادمة</div>'+
@@ -271,8 +273,9 @@
       '<div class="v3-chips">'+chips+'</div>'+
       '<div class="v3-strip">'+strip.map(function(s){
         return '<a class="v3-s" href="'+s[0]+'">'+svg(s[2])+'<b>'+s[1]+'</b></a>'; }).join('')+'</div>'+
+      '<a class="v3-lib" href="#/reciters"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3z"/><path d="M19 11a7 7 0 01-14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></svg></span><span class="tx"><b>مكتبة القرّاء</b><small>٢٤٤ قارئاً · استمع للسور كاملة</small></span><span class="chev">‹</span></a>'+
       (v?'<div class="v3-wide"><div class="k">آية اليوم</div><div class="q">﴿ '+esc(v.text)+' ﴾</div>'+
-        '<div class="r">'+esc(v.surah)+' · '+AR(v.a)+'<a href="#/surah/'+v.s+'/aya/'+v.a+'">اقرأ في المصحف ›</a></div></div>':'')+
+        '<div class="r">'+esc(v.surah)+' · '+AR(v.a)+'<a href="'+mushafHref(v.s,v.a)+'">اقرأ في المصحف ›</a></div></div>':'')+
       '<div class="v3-h2"><b>وردك</b><a href="'+w.href+'">فتح ›</a></div>'+
       '<div class="v3-duo">'+duo.map(function(t){
         return '<a class="v3-d" href="'+t[0]+'">'+svg(t[3])+'<b>'+t[1]+'</b><small>'+t[2]+'</small></a>'; }).join('')+'</div>'+

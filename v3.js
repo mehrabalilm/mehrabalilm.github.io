@@ -316,12 +316,12 @@ function setNav(r){
 })();
 /* one-time update notice per device, keyed to the update version */
 (function(){
-  var V='5dec-zumurrud';
+  var V='16dec-release2';
   try{
     if(localStorage.getItem('mal_upd')===V) return;
 
     var d=document.createElement('div');d.className='upd';
-    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تحديث جديد في محراب العلم</div><div class="upd-s">تم تحديث التطبيق تلقائياً، وإليك الجديد:</div><ul class="upd-l"><li>تصميم جديد للتطبيق كله، أخضر داكن وذهبي وعناوين بخط الرقعة</li><li>الرئيسية فيها الصلاة الجاية بعدّاد تنازلي وشريط الصلوات الخمس</li><li>المصحف بقى ٦٠٤ صفحة مطبوعة بخط مجمع الملك فهد، بعلامات الوقف وأرقام الآيات زي المطبوع</li><li>صفحة المصحف بتتحفظ على جهازك وتفتح بدون إنترنت بعد أول مرة</li><li>مواقيت الصلاة والقبلة بيقولوا اسم مكانك بدل الأرقام</li><li>التحية بتتغير حسب وقت اليوم، وكل الأرقام بقت عربية</li></ul><button type="button">ابدأ الاستخدام</button></div>';
+    d.innerHTML='<div class="upd-c"><div class="upd-t">✨ تحديث جديد في محراب العلم</div><div class="upd-s">تم تحديث التطبيق تلقائياً، وإليك الجديد:</div><ul class="upd-l"><li>المصحف الجديد: صفحة أكبر وأوضح، وتفتح على طول من أي مكان في التطبيق</li><li>مكتبة القرّاء: ٢٤٤ قارئاً بسور كاملة، ومفضلة، ومشغّل جديد — من الرئيسية</li><li>مكتبة المتون: تطبيق المتون في مكان واحد — قراءة الكتب، التحميل، وخطة الحفظ</li><li>آية اليوم بقت تفتح صفحتها في المصحف مباشرة</li></ul><button type="button">ابدأ الاستخدام</button></div>';
     d.querySelector('button').onclick=function(){localStorage.setItem('mal_upd',V);d.remove();};
     document.body.appendChild(d);
   }catch(e){}
