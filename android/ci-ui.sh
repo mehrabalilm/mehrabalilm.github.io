@@ -89,7 +89,8 @@ sleep 14
 shot() { timeout 60 adb exec-out screencap -p > "$SHOTS/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$SHOTS/$1.png" 2>/dev/null)"; }
 
 shot 01-app-loading
-sleep 2; shot 02-app-home
+timeout 30 adb shell input tap 195 631 > /dev/null 2>&1; sleep 2
+shot 02-app-home
 timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/mutoon" > /dev/null 2>&1; sleep 6; shot 03-app-mutoon
 timeout 30 adb shell am start -n com.mehrabalilm.app/.MainActivity -e url "https://mehrabalilm.github.io/#/mushaf" > /dev/null 2>&1; sleep 8; shot 04-app-mushaf
 timeout 30 adb shell cmd connectivity airplane-mode enable > /dev/null 2>&1; sleep 3
@@ -99,13 +100,11 @@ timeout 30 adb shell am force-stop com.mehrabalilm.app > /dev/null 2>&1; sleep 1
 timeout 60 adb shell am start -n com.mehrabalilm.app/.MainActivity > /dev/null 2>&1; sleep 10
 timeout 30 adb shell cmd uimode night no > /dev/null 2>&1; sleep 2
 timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot 10-notification-day
-timeout 30 adb shell input tap 348 400 > /dev/null 2>&1; sleep 2
-timeout 30 adb shell input tap 348 440 > /dev/null 2>&1; sleep 3; shot 10b-notification-day-open
+timeout 30 adb shell input tap 348 371 > /dev/null 2>&1; sleep 3; shot 10b-notification-day-open
 timeout 30 adb shell cmd statusbar collapse > /dev/null 2>&1; sleep 1
 timeout 30 adb shell cmd uimode night yes > /dev/null 2>&1; sleep 35
 timeout 30 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3
-timeout 30 adb shell input tap 348 400 > /dev/null 2>&1; sleep 2
-timeout 30 adb shell input tap 348 440 > /dev/null 2>&1; sleep 3
+timeout 30 adb shell input tap 348 371 > /dev/null 2>&1; sleep 3
 shot 11-notification-night
 
 echo "== upload screenshots =="
