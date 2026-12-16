@@ -161,6 +161,9 @@ public class MainActivity extends Activity {
         if (uri == null) return false;
         String host = uri.getHost();
         if (host != null && (host.equals(HOST) || host.endsWith("." + HOST))) return false;
+        // صفحات الموقع المستضافة على Workers (المصحف، بطاقات المتون) تفضل جوه التطبيق
+        if (host != null && host.endsWith(".hamodedarwish86.workers.dev")) return false;
+        if (host != null && (host.equals("cdn.islamic.network") || host.equals("everyayah.com"))) return false;
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (ActivityNotFoundException ignored) {}
