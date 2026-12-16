@@ -1,0 +1,37 @@
+name: build-apk
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
+      - name: Build APK
+        run: bash android/build-ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MehrabAlilm-apk
+          path: android/out/MehrabAlilm-1.0.apk
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v1.0
+          name: تطبيق محراب العلم — أندرويد 1.0
+          prerelease: true
+          files: android/out/MehrabAlilm-1.0.apk
