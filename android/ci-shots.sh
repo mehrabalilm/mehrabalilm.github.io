@@ -26,15 +26,15 @@ shot() { adb exec-out screencap -p > "$SHOTS/$1.png"; echo "shot $1 $(stat -c%s 
 
 shot 01-home
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open adhkar; sleep 3; shot 02-adhkar
-adb shell input tap 100 330; sleep 3; shot 03-adhkar-list
+adb shell input tap 280 160; sleep 3; shot 03-adhkar-list
 adb shell am force-stop com.mehrabalilm.app; sleep 1
 adb shell am start -n com.mehrabalilm.app/.MainActivity; sleep 4
 adb shell input tap 195 812; sleep 8; shot 04-mushaf
-adb shell input tap 117 812; sleep 4; shot 05-mutoon
+adb shell input tap 273 812; sleep 4; shot 05-mutoon
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open reciters; sleep 4; shot 06-reciters
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open qibla; sleep 4; shot 07-qibla
 adb shell am start -n com.mehrabalilm.app/.MainActivity --es open tuhfa; sleep 4; shot 08-tuhfa
-adb shell input tap 351 812; sleep 3; shot 09-more
+adb shell input tap 39 812; sleep 3; shot 09-more
 adb shell cmd statusbar expand-notifications; sleep 3; shot 10-notification
 
 API="https://api.github.com/repos/mehrabalilm/mehrabalilm.github.io"
