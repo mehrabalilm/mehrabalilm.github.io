@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v85';
+const VERSION = 'v86';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)

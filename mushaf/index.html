@@ -186,8 +186,11 @@ window.addEventListener("orientationchange", function(){ setTimeout(fit, 120); }
 function clamp(n){ n = parseInt(n,10); if(isNaN(n)) n = 1; return n<1?1:(n>MAX?MAX:n); }
 function initPage(){
   var m = /[?&#]p=(\d+)/.exec(location.href) || /^#(\d+)$/.exec(location.hash||"");
-  return clamp(m ? m[1] : 1);
+  if(m) return clamp(m[1]);
+  try{ var last = localStorage.getItem("mushaf_last"); if(last && +last > 0) return clamp(+last); }catch(err){}
+  return 1;
 }
+function savePos(){ try{ localStorage.setItem("mushaf_last", String(cur)); }catch(err){} }
 function suraOf(p){ for(var i=SURAH.length-1;i>=0;i--) if(SURAH[i][4]<=p) return SURAH[i]; return SURAH[0]; }
 function juzOf(p){ for(var i=JSTART.length-1;i>=0;i--) if(JSTART[i]<=p) return i+1; return 1; }
 
@@ -209,6 +212,7 @@ function go(n, silent){
   n = clamp(n);
   if(n === cur) return;
   cur = n;
+  savePos();
   fit();
   var src = IMG(cur);
   pg.classList.add("hide");
@@ -411,6 +415,11 @@ document.getElementById("dno").addEventListener("click", function(){ dlg.classLi
 dnum.addEventListener("keydown", function(e){ if(e.key === "Enter"){ document.getElementById("dok").click(); } });
 dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.classList.remove("on"); });
 
+/* ---------- حفظ آخر صفحة ---------- */
+window.addEventListener("pagehide", savePos);
+window.addEventListener("beforeunload", savePos);
+document.addEventListener("visibilitychange", function(){ if(document.hidden) savePos(); });
+
 /* ---------- الإقلاع ---------- */
 cur = initPage();
 render();
@@ -427,6 +436,7 @@ pg.addEventListener("error", function(){
 });
 pg.addEventListener("load", function(){ if (offMsg) { offMsg.remove(); offMsg = null; } });
 pg.src = IMG(cur);
+savePos();
 preload(cur+1); preload(cur-1);
 </script>
 <script>
