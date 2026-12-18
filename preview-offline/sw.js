@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v82';
+const VERSION = 'v83';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -137,7 +137,7 @@ async function downloadMushaf(limit) {
   if (downloading) return;
   downloading = true;
   const c = await caches.open(MUSHAF);
-  let done = 0, failed = 0, added = 0;
+  let done = 0, failed = 0, added = 0, full = false;
   const max = limit > 0 ? limit : 0;   // 0 = الكل
   try {
     for (let n = 1; n <= MUSHAF_TOTAL; n++) {
@@ -147,8 +147,10 @@ async function downloadMushaf(limit) {
         const have = await c.match(abs);
         if (!have) {
           const res = await fetch(abs, { cache: 'reload' });
-          if (res && res.ok) { await c.put(abs, res); added++; }
-          else failed++;
+          if (res && res.ok) {
+            try { await c.put(abs, res); added++; }
+            catch (err) { full = true; break; }   // المساحة خلصت
+          } else failed++;
         }
       } catch (err) { failed++; }
       done++;
@@ -159,7 +161,7 @@ async function downloadMushaf(limit) {
     }
   } finally {
     downloading = false;
-    broadcast({ type: 'mushaf-done', done, total: MUSHAF_TOTAL, failed });
+    broadcast({ type: 'mushaf-done', done, total: MUSHAF_TOTAL, failed, full });
   }
 }
 

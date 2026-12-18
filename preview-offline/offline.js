@@ -100,6 +100,13 @@
       state.downloading = false;
       state.pages = msg.done - (msg.failed || 0);
       render();
+      if (msg.full) {
+        var el = $('#of-msg');
+        if (el) el.textContent = 'المساحة على جهازك خلصت — اتمسح ' + state.pages + ' صفحة بس. فضّي شوية مساحة وجرّب تاني.';
+      } else if (msg.failed) {
+        var e2 = $('#of-msg');
+        if (e2) e2.textContent = 'خلص مع ' + msg.failed + ' صفحة ما نزلتش — جرّب تاني وانت على نت أحسن.';
+      }
       return;
     }
     if (msg.type === 'mushaf-cleared') {
