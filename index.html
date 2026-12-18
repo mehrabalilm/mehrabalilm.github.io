@@ -9,9 +9,9 @@
   window.__mpage=pageOf;
   function go(){
     var h=location.hash||'';
-    if(h.indexOf('#/mushaf')===0){location.replace('https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/');return true;}
+    if(h.indexOf('#/mushaf')===0){location.replace('./mushaf/');return true;}
     var m=/^#\/surah\/(\d+)(?:\/aya\/(\d+))?/.exec(h);
-    if(m){location.replace('https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/?p='+pageOf(+m[1],+(m[2]||1)));return true;}
+    if(m){location.replace('./mushaf/?p='+pageOf(+m[1],+(m[2]||1)));return true;}
     return false;
   }
   window.addEventListener('hashchange',function(){go();});
@@ -441,7 +441,7 @@ body .mp-foot{padding-top:2px;font-size:14px}
   <a href="#/" data-r="home"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v11h5v-6h4v6h5V10"/></svg></span>الرئيسية</a>
   <a href="#/tuhfa" data-r="tuhfa"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg></span>التحفة</a>
   <a href="#/jaz" data-r="jaz"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10a8 8 0 0116 0v11"/><path d="M9 21v-8a3 3 0 016 0v8"/></svg></span>الجزرية</a>
-  <a href="https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/" data-r="mushaf"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>المصحف</a>
+  <a href="./mushaf/" data-r="mushaf"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>المصحف</a>
   <a href="#/adhkar" data-r="adhkar"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="3.2" stroke-dasharray="0.1 4.1"/></svg></span>الأذكار</a>
   <a href="#/prayer" data-r="prayer"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>المواقيت</a>
   <a href="#/qibla" data-r="qibla"><span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg></span>القبلة</a>
@@ -577,7 +577,7 @@ function vHome(){
       <p>متن الإمام ابن الجزري فيما يجب على قارئ القرآن أن يعلمه، بالنص المحقق والشرح والصوت لكل باب</p>
       <span class="stat">١٠٩ أبيات · ١٩ باباً</span>
     </div>
-    <div class="card" onclick="location.href='https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/'">
+    <div class="card" onclick="location.href='./mushaf/'">
       <div class="big-ico">ﷲ</div>
       <h3>المصحف الشريف</h3>
       <p>القرآن الكريم كاملاً بالنص العثماني الموثق، مع بحث فوري في الآيات وتلاوة بستة قرّاء</p>
@@ -838,7 +838,7 @@ function vSurah(s, gotoAya){
   const rec = RECITERS.map(r=>`<button class="chip ${r.id===reciter?'on':''}" onclick="setReciter('${r.id}')">${r.name}</button>`).join('');
   const prev = s>1, next = s<114;
   app.innerHTML = `
-  <span class="back-link" onclick="location.href='https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/'">→ فهرس السور</span>
+  <span class="back-link" onclick="location.href='./mushaf/'">→ فهرس السور</span>
   <div class="surah-view-head">
     <div class="nm ruqaa">سورة ${S.n}</div>
     <div class="meta">${AR_NUM(S.a.length)} آية</div>
@@ -1065,7 +1065,7 @@ function vPage(p, hl, keepAudio){
   const rec=RECITERS.map(r=>`<button class="chip ${r.id===reciter?'on':''}" onclick="setReciter('${r.id}')">${r.name}</button>`).join('');
   app.innerHTML=`
   <div class="pg-top">
-    <span class="back-link" onclick="location.href='https://mehrab-matn-preview.hamodedarwish86.workers.dev/mushaf/'">→ الفهرس</span>
+    <span class="back-link" onclick="location.href='./mushaf/'">→ الفهرس</span>
     <select id="pgSurah" aria-label="السورة" onchange="vPage(pageOf(+this.value,1))">${opts}</select>
     <input id="pgNum" type="number" inputmode="numeric" min="1" max="604" value="${p}" aria-label="رقم الصفحة"
       onchange="vPage(+this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
@@ -2171,6 +2171,7 @@ window.addEventListener('appinstalled', function(){
 <script src="style2.js?v=2"></script>
 <script src="numeral.js"></script>
 <script src="variants.js"></script>
+<script src="offline.js"></script>
 <script>setTimeout(function(){var b=document.getElementById("pBoot");if(b&&b.parentNode&&b.parentNode.children.length===1)b.remove();},6000);</script>
 </body>
 </html>

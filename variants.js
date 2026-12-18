@@ -137,17 +137,18 @@
     target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
     qibla:'<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>',
     cup:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M16 5h3v2a3 3 0 01-3 3"/><path d="M8 5H5v2a3 3 0 003 3"/><path d="M10 17h4M12 13v4"/>',
+    dl:'<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>',
     share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'
   };
   function svg(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
   var MIRROR='https://mehrab-matn-preview.hamodedarwish86.workers.dev';
-  function mushafHref(s,a){ try{ if(typeof window.__mpage==='function') return MIRROR+'/mushaf/?p='+window.__mpage(s,a); }catch(e){} return MIRROR+'/mushaf/'; }
+  function mushafHref(s,a){ try{ if(typeof window.__mpage==='function') return './mushaf/?p='+window.__mpage(s,a); }catch(e){} return './mushaf/'; }
 
   /* ---------- شريط التنقل لكل اتجاه ---------- */
   var NAVS={
-    '1':[['home','#/','الرئيسية',I.home],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]],
-    '2':[['home','#/','الرئيسية',I.home],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['prayer','#/prayer','المواقيت',I.clock]],
-    '3':[['home','#/','الرئيسية',I.home],['mutun',MIRROR+'/mutun/','المتون',I.matn],['mushaf',MIRROR+'/mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
+    '1':[['home','#/','الرئيسية',I.home],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]],
+    '2':[['home','#/','الرئيسية',I.home],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['prayer','#/prayer','المواقيت',I.clock]],
+    '3':[['home','#/','الرئيسية',I.home],['mutun',MIRROR+'/mutun/','المتون',I.matn],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
   };
   function buildNav(){
     var nav=$('nav.bottom'); if(!nav) return;
@@ -206,8 +207,8 @@
     }).join('');
     var dotsN=(w.plan>1)?Math.min(7,w.plan):0, dotHtml='';
     for(var i=0;i<dotsN;i++) dotHtml+='<i class="'+(i<Math.round(w.done/Math.max(1,w.plan)*dotsN)?'on':'')+'"></i>';
-    var tiles=[[MIRROR+'/mushaf/','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
-      ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock]];
+    var tiles=[['./mushaf/','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
+      ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock],['#/offline','أوفلاين','حمّل المصحف على جهازك',I.dl]];
     return '<div class="v2">'+
       '<div class="v2-hi">'+greet()+'</div>'+
       '<div class="v2-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
@@ -254,8 +255,8 @@
       var shown=(_nx&&_nx.tomorrow&&_nx.x.n===x.n)?_nx.x.d:x.d;
       return '<div class="v3-chip'+(i===nowI?' now':'')+'"><b>'+esc(x.n)+'</b><span>'+esc(hhmm(shown,tz))+'</span></div>';
     }).join('');
-    var strip=[[MIRROR+'/mushaf/','المصحف',I.book],['#/adhkar','الأذكار',I.beads],['#/prayer','المواقيت',I.clock],
-      ['#/hifz','الورد',I.leaf],['./event/','المسابقة',I.cup]];
+    var strip=[['./mushaf/','المصحف',I.book],['#/adhkar','الأذكار',I.beads],['#/prayer','المواقيت',I.clock],
+      ['#/hifz','الورد',I.leaf],['#/offline','أوفلاين',I.dl],['./event/','المسابقة',I.cup]];
     var duo=[['#/hifz','الحفظ والمراجعة','وردك اليومي ومراجعة محفوظك',I.leaf],['#/share','بطاقة مشاركة','آية أو فائدة مع رابط التطبيق',I.share]];
     return '<div class="v3">'+
       '<div class="v3-hero">'+
@@ -302,6 +303,7 @@
         row('#/hifz',I.leaf,'الحفظ والورد','وردك اليومي ومراجعتك')+
         row('#/goals',I.target,'أهدافي اليومية','خطة قراءة بمقدار وموعد')+
         row('#/share',I.share,'بطاقة مشاركة','آية أو فائدة مع رابط التطبيق')+
+        row('#/offline',I.dl,'العمل بدون نت','حمّل المصحف كامل على جهازك')+
       '</div>'+
       '<div class="p-list">'+
         row('./event/',I.cup,'مسابقة الذكر','ترتيب المشاركين والنتيجة')+
@@ -327,6 +329,7 @@
   var _route=window.route;
   window.route=function(){
     var h=location.hash||'#/';
+    if(h==='#/offline'||h==='#/offline/'){ document.body.classList.remove('is-home'); try{ window.malOfflinePage&&window.malOfflinePage(); }catch(e){} return; }
     if(h==='#/more'||h==='#/more/'){
       document.body.classList.remove('is-home');
       try{ window.vMore(); window.scrollTo(0,0); }catch(e){}
