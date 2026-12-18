@@ -98,8 +98,10 @@
     }
     if (msg.type === 'mushaf-done') {
       state.downloading = false;
-      state.pages = msg.done - (msg.failed || 0);
+      if (typeof msg.pages === 'number') state.pages = msg.pages;
+      if (msg.full) driving = false;
       render();
+      if (!msg.full && state.pages < TOTAL) nextBatch();
       if (msg.full) {
         var el = $('#of-msg');
         if (el) el.textContent = 'المساحة على جهازك خلصت — اتمسح ' + state.pages + ' صفحة بس. فضّي شوية مساحة وجرّب تاني.';
@@ -145,11 +147,24 @@
       return c.type === 'wifi';
     } catch (e) { return false; }
   }
+  var driving = false;
   function autoPrefetch() {
     if (!isWifi()) return;
     var c = sw(); if (!c) return;
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-    c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 40 });
+    driving = true;
+    c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20 });
+  }
+  /* يكمّل لوحده لحد ما الـ604 تخلص، طول ما الصفحة مفتوحة وعلى الواي فاي */
+  function nextBatch() {
+    if (!driving) return;
+    if (!isWifi()) { driving = false; return; }
+    if (document.hidden) { setTimeout(nextBatch, 5000); return; }
+    if (state.pages >= TOTAL) { driving = false; return; }
+    setTimeout(function () {
+      var c = sw();
+      if (c) c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20 });
+    }, 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(autoPrefetch, 5000); });
   else setTimeout(autoPrefetch, 5000);

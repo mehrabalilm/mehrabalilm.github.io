@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v84';
+const VERSION = 'v85';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -163,7 +163,7 @@ async function downloadMushaf(limit) {
     }
   } finally {
     downloading = false;
-    broadcast({ type: 'mushaf-done', done, total: MUSHAF_TOTAL, failed, full });
+    broadcast({ type: 'mushaf-done', pages: await mushafCount(), done, total: MUSHAF_TOTAL, failed, full });
   }
 }
 

@@ -419,5 +419,24 @@ pg.referrerPolicy = "no-referrer";
 pg.src = IMG(cur);
 preload(cur+1); preload(cur-1);
 </script>
+<script>
+/* يكمّل تنزيل المصحف في الخلفية طول ما الصفحة مفتوحة على الواي فاي */
+(function(){
+  function ctl(){ return navigator.serviceWorker && navigator.serviceWorker.controller; }
+  var wifi=false;
+  try{ var c=navigator.connection; wifi=!!(c && !c.saveData && c.type==='wifi'); }catch(e){}
+  if(!wifi || !ctl()) return;
+  var TOTAL=604, done=false, timer=null;
+  function next(){ if(done || document.hidden) return; var s=ctl(); if(s) s.postMessage({type:'MUSHAF_DOWNLOAD', limit:20}); }
+  navigator.serviceWorker.addEventListener('message', function(e){
+    var d=e.data||{};
+    if(d.type==='mushaf-done'){
+      if(d.pages>=TOTAL){ done=true; return; }
+      clearTimeout(timer); timer=setTimeout(next, 1200);
+    }
+  });
+  timer=setTimeout(next, 4000);
+})();
+</script>
 </body>
 </html>
