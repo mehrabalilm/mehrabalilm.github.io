@@ -24,7 +24,7 @@ const CORE = [
 ];
 
 const MUSHAF_TOTAL = 604;
-const pageUrl = n => './mushaf/pages/p' + ('00' + n).slice(-3) + '.webp';
+const pageUrl = n => '/mushaf/pages/p' + ('00' + n).slice(-3) + '.webp';
 
 /* ملفات لازم تفضل طازة (كود التطبيق) */
 const CODE = /\/(v3\.js|goals\.js|features\.js|variants\.js|style2\.js|owner-bg\.js|numeral\.js|offline\.js|sw\.js|index\.html|themes\/[a-z0-9]+\.css)?$/;
