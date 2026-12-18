@@ -127,4 +127,12 @@
     return _route.apply(this, arguments);
   };
   window.malOfflinePage = render;
+
+  /* فتح الصفحة مباشرة على #/offline (مش عن طريق التنقل) */
+  function boot() {
+    var h = location.hash || '';
+    if (h === '#/offline' || h === '#/offline/') render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
