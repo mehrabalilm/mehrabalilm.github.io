@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- build: build-1797423785 -->
+<meta charset="utf-8">
+<meta name="app-build" content="build-1797423785">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08130f">
+<title>المتون — نموذج تجريبي | محراب العلم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1a14'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23c9a227'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08130f; --bg2:#0c1d17; --card:#0f231c; --card2:#123028;
+    --gold:#e8c766; --gold2:#f4dda4; --gold-dim:rgba(232,199,102,.28);
+    --ink:#f4f1e6; --dim:#a9bdb4; --faint:#c2d3ca;
+    --ok:#4ecb8f; --nav:76px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif}
+  body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 10px);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+  .pv{position:fixed;top:8px;left:8px;z-index:60;background:rgba(201,162,39,.16);border:1px solid var(--gold-dim);
+      color:var(--gold2);font-size:10.5px;padding:3px 9px;border-radius:999px;letter-spacing:.04em}
+
+  .hero{position:relative;overflow:hidden;padding:22px 18px 24px;margin:0 0 14px;
+    background:radial-gradient(120% 80% at 85% -10%,rgba(227,192,115,.30),transparent 60%),
+               linear-gradient(160deg,#134236 0%,#0d2b23 46%,#08130f 100%);
+    border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.42)}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:16px 16px;opacity:.6}
+  .hero>*{position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:8px;color:var(--gold2);font-size:12px;letter-spacing:.12em}
+  .brand b{font-family:"Aref Ruqaa",serif;font-size:16px;font-weight:400;letter-spacing:0}
+  .hi{margin-top:12px;font-family:"Aref Ruqaa",serif;font-size:25px;line-height:1.5;color:#fffdf6}
+  .sub{font-size:12px;color:var(--faint);margin-top:6px;opacity:.85}
+
+  .card{background:var(--card);border:1px solid var(--gold-dim);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .sec-h{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+  .sec-h b{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.5}
+  .sec-h a{color:var(--gold);font-size:13px}
+
+  .plan .t{color:var(--gold2);font-size:13px;margin-bottom:6px}
+  .plan .big{font-size:19px;font-weight:700;margin-bottom:4px}
+  .plan .d{color:var(--dim);font-size:13px;line-height:1.8}
+  .row{display:flex;gap:10px;margin-top:12px}
+  .btn{flex:1;border:1px solid var(--gold-dim);background:rgba(255,255,255,.04);color:var(--ink);
+    border-radius:14px;padding:12px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-align:center}
+  .btn.pri{background:linear-gradient(180deg,#f0d79a,#c9a227);border:0;color:#1b2a20}
+  .btn.sm{flex:none;padding:9px 14px;font-size:13px}
+  .empty{text-align:center;padding:18px 10px}
+  .empty .e1{font-size:15px;font-weight:700;margin-bottom:6px}
+  .empty .e2{color:var(--dim);font-size:13px;line-height:1.8;margin-bottom:12px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cat{background:var(--card);border:1px solid var(--gold-dim);border-radius:18px;padding:14px;cursor:pointer;position:relative;overflow:hidden;display:block}
+  .cat .ic{width:34px;height:34px;border-radius:11px;background:rgba(232,199,102,.14);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .cat .ic svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cat .n{font-size:14.5px;font-weight:700;line-height:1.4}
+  .cat .c{color:var(--dim);font-size:11.5px;margin-top:5px}
+  .cat .go{position:absolute;left:10px;top:12px;color:var(--gold);opacity:.7;font-size:16px}
+  .cat.wide{grid-column:1/-1}
+  .grid2 > .cat:last-child:nth-child(odd){grid-column:1/-1}
+
+  .list{display:flex;flex-direction:column;gap:9px}
+  .m{display:block;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:13px 14px}
+  .m .top{display:flex;align-items:center;gap:10px}
+  .m .n{font-size:15px;font-weight:700;flex:1}
+  .m .meta{color:var(--dim);font-size:11.5px;margin-top:5px}
+  .m .pct{color:var(--gold2);font-size:12.5px;font-weight:700;direction:ltr}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a227,#f0d79a)}
+
+  .lvrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--gold-dim);
+    border-radius:18px;padding:14px;margin-bottom:9px}
+  .lvrow .num{width:38px;height:38px;border-radius:50%;background:rgba(232,199,102,.15);border:1px solid var(--gold-dim);
+    color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+  .lvrow .tx{flex:1}
+  .lvrow .tx b{display:block;font-size:15px}
+  .lvrow .tx small{color:var(--dim);font-size:11.5px}
+  .lvrow .chev{color:var(--gold);font-size:18px}
+
+  .mt-h{display:flex;align-items:flex-start;gap:12px}
+  .mt-h h1{font-family:"Aref Ruqaa",serif;font-size:25px;font-weight:400;margin:0;line-height:1.4}
+  .chip{display:inline-block;background:rgba(232,199,102,.13);border:1px solid var(--gold-dim);color:var(--gold2);
+    font-size:11.5px;padding:3px 10px;border-radius:999px;margin:8px 0 0 6px}
+  .seg{display:flex;background:rgba(255,255,255,.05);border-radius:14px;padding:4px;margin:6px 0 4px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--dim);font:inherit;font-size:14px;font-weight:600;padding:9px;border-radius:11px;cursor:pointer}
+  .seg button.on{background:linear-gradient(180deg,#f0d79a,#c9a227);color:#1b2a20}
+  mark{background:#ffe680;color:#111;padding:0 1px;border-radius:2px}
+  .txt{background:#0b1c16;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 14px;margin-top:12px}
+  body.reading .wrap{padding:0 10px;max-width:540px}
+  body.reading .setbtn{display:none}
+  .chap{margin:18px 0 4px;padding:7px 12px;border-radius:12px;background:rgba(232,199,102,.10);
+    border:1px solid rgba(232,199,102,.28);color:var(--gold2);font-size:12.5px;font-weight:700;text-align:center}
+  .chap:first-child{margin-top:4px}
+  .ln{display:flex;gap:9px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.07);cursor:pointer}
+  body.hidenum .ln .num{display:none}
+  .ln .num{flex:none;min-width:24px;height:24px;border-radius:50%;background:rgba(232,199,102,.14);
+    border:1px solid rgba(232,199,102,.3);color:var(--gold2);font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .ln .sep{color:var(--gold);opacity:.7;padding:0 6px;font-size:15px}
+  .ln:last-child{border-bottom:0}
+  .ln .h{flex:1;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:calc(21px * var(--fs,1));line-height:2.3;color:#f7f1de}
+  .ln .ok{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;flex:none}
+  .ln.done .ok{background:var(--ok);border-color:var(--ok);color:#06251a}
+  .ln.done .h{opacity:.72}
+  .ph{color:var(--dim);font-size:13.5px;line-height:2;text-align:center;padding:14px 6px}
+  .warn{color:var(--dim);font-size:11.5px;line-height:1.8;margin-top:8px;opacity:.9}
+  .demo{background:rgba(232,199,102,.10);border:1px dashed rgba(232,199,102,.45);border-radius:14px;padding:10px 12px;
+    color:var(--gold2);font-size:12px;line-height:1.9;margin-top:10px}
+
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+  .day{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 1px;text-align:center;font-size:11px;color:var(--dim);cursor:pointer}
+  .day.on{background:rgba(232,199,102,.16);border-color:var(--gold);color:var(--gold2);font-weight:700}
+  .step{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .step button{width:42px;height:42px;border-radius:12px;border:1px solid var(--gold-dim);background:rgba(255,255,255,.05);color:var(--gold2);font-size:19px;cursor:pointer}
+  .step .v{flex:1;text-align:center;font-size:17px;font-weight:700}
+  .step .v small{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:3px}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+  .wd{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 3px;text-align:center;min-height:74px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+  .wd .dn{font-size:10.5px;color:var(--dim)}
+  .wd .amt{font-size:12px;font-weight:700;color:var(--ink)}
+  .wd.plan{background:rgba(232,199,102,.10);border-color:var(--gold-dim)}
+  .wd.done{background:rgba(78,203,143,.14);border-color:rgba(78,203,143,.5)}
+  .wd.done .amt{color:var(--ok)}
+  .wd.today{outline:1px solid var(--gold)}
+  .ringwrap{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .ring{width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--gold) calc(var(--p)*1%), rgba(255,255,255,.08) 0)}
+  .ring i{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:var(--gold2)}
+  .note{color:var(--dim);font-size:12px;line-height:1.9;margin-top:10px}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .field label{font-size:13.5px;color:var(--ink)}
+  .field input[type=time]{background:#0a1a15;border:1px solid rgba(255,255,255,.14);border-radius:12px;
+    padding:9px 12px;color:var(--gold2);font:inherit;font-size:14px;direction:ltr}
+  .sw{width:50px;height:28px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;flex:none;transition:.15s}
+  .sw.on{background:linear-gradient(90deg,#c9a227,#f0d79a)}
+  .sw i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#08130f;transition:.15s}
+  .sw.on i{right:25px}
+  .toast{position:fixed;bottom:calc(var(--nav) + 24px);left:50%;transform:translateX(-50%) translateY(10px);
+    background:rgba(20,40,32,.97);border:1px solid var(--gold-dim);color:var(--gold2);font-size:13px;
+    padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:80}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  nav.b{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-between;
+    background:linear-gradient(180deg,rgba(11,26,21,.985),rgba(5,13,10,.995));
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(227,192,115,.28);box-shadow:0 -12px 34px rgba(0,0,0,.62);
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto}
+  nav.b a{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;color:#c2d3ca;
+    font-size:10px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+  nav.b a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  nav.b a.on{color:#f4dda4}
+  nav.b a.plus{flex:0 0 54px;color:#1b2a20}
+  nav.b a.plus svg{width:34px;height:34px;padding:6px;border-radius:50%;
+    background:linear-gradient(180deg,#f0d79a,#c9a227);stroke:#1b2a20;stroke-width:2.4}
+  .wird{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 0;
+    border-bottom:1px dashed rgba(255,255,255,.08)}
+  .wird:last-of-type{border-bottom:0}
+  .wird b{display:block;font-size:13.5px;color:var(--gold2);margin-bottom:3px}
+  .wird span{font-size:12.5px;color:var(--dim)}
+  .setbtn{position:fixed;left:10px;bottom:calc(var(--nav) + 16px);z-index:61;width:40px;height:40px;border-radius:50%;
+    background:rgba(16,34,27,.96);border:1px solid rgba(227,192,115,.45);display:grid;place-items:center;
+    color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .setbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+  .seg2{display:flex;gap:8px;margin-top:8px}
+  .seg2 button{flex:1;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--dim);
+    font:inherit;font-size:13px;font-weight:600;padding:10px;border-radius:12px;cursor:pointer}
+  .seg2 button.on{background:rgba(232,199,102,.16);border-color:var(--gold);color:var(--gold2)}
+  .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+  .opt2{display:flex;gap:8px;margin:0 0 12px}
+  .opt{flex:1;text-align:center;padding:11px 6px;border-radius:14px;font-size:13px;font-weight:600;
+    border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--dim);cursor:pointer}
+  .opt.on{background:rgba(232,199,102,.18);border-color:var(--gold);color:var(--gold2)}
+  .lbl{font-size:13px;color:var(--gold2);font-weight:700;margin-bottom:8px}
+  .wirdrow{display:flex;align-items:center;justify-content:space-between}
+  .wirdv b{font-size:22px;color:#fffdf6}
+  .wirdv span{font-size:13px;color:var(--dim)}
+  .dur{font-size:12.5px;font-weight:700;color:var(--gold2);background:rgba(232,199,102,.12);
+    border:1px solid rgba(232,199,102,.3);padding:5px 12px;border-radius:999px}
+  .daygrid{display:flex;flex-wrap:wrap;gap:8px}
+  .dchip{padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--dim);
+    border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer}
+  .dchip.on{background:rgba(232,199,102,.18);border-color:var(--gold);color:var(--gold2)}
+  .dchip.wide{padding:9px 18px}
+  .srow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .slbl{font-size:14px;font-weight:600}
+  .ssub{font-size:13px;color:var(--gold2);margin-top:4px;font-weight:700}
+  .chev2{color:var(--gold);font-size:18px;opacity:.8}
+  .btn.big{font-size:15.5px;padding:15px}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:13px;margin:20px 0 4px;cursor:pointer}
+  .mtbar{display:flex;align-items:center;gap:10px;margin:46px 0 12px}
+  .mtbar .mttl{flex:1;font-family:"Amiri",serif;font-size:17.5px;line-height:1.5;color:#fffdf6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .icb{width:38px;height:38px;border-radius:12px;border:1px solid var(--gold-dim);background:rgba(255,255,255,.04);
+    color:var(--gold2);font:inherit;font-size:18px;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+  .icb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .icb.on{background:rgba(232,199,102,.2);border-color:var(--gold)}
+  .icb.on svg{fill:var(--gold);stroke:var(--gold)}
+  .intro{background:linear-gradient(180deg,#f6f1e2,#ebe2ca);border:1px solid rgba(201,162,39,.5);border-radius:20px;
+    padding:18px 16px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+  .intro .in-t{color:#26301f;font-size:14.5px;line-height:2.05;text-align:center}
+  .intro .in-s{margin-top:12px;color:#6f6d57;font-size:12.5px;line-height:1.9;text-align:center}
+  .intro .in-link{display:block;margin-top:10px;color:#8a6a1c;font-size:13px;font-weight:700;text-align:center}
+  .cnt{margin:16px 2px 2px;font-size:14px;color:var(--dim);text-align:center}
+  .cnt b{color:var(--gold2);font-size:17px}
+  .act2{margin-top:20px}
+  .tabs2{display:flex;gap:8px;margin:12px 0 14px}
+  .tabs2 a,.tabs2 span{flex:1;text-align:center;padding:10px 6px;border-radius:12px;font-size:13.5px;font-weight:700;
+    border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--dim);cursor:pointer}
+  .tabs2 .on{background:rgba(232,199,102,.18);border-color:var(--gold);color:var(--gold2)}
+  .vwrap{touch-action:pan-y pinch-zoom;direction:rtl}
+  /* ===== عارض الصفحة full-bleed: الورقة بعرض الشاشة من غير أي هامش ===== */
+  body.bleed .wrap{padding:0;max-width:none}
+  body.bleed .mtbar{padding-left:14px;padding-right:14px}
+  body.bleed .tabs2{margin:10px 14px 12px}
+  body.bleed .vwrap{padding:0;margin:0}
+  body.bleed .vscroll{padding:0;margin:0}
+  .vpg{background:#fff;width:100%;margin:0 0 6px;overflow:hidden;position:relative}
+  .vpg:last-child{margin-bottom:0}
+  .vpg canvas,.vpg img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+  /* كل صفحة تظهر كاملة فوق شارة «صفحة س من ص» — مفيش سطر بيتغطى */
+  .vpg{scroll-snap-align:none}
+  /* منطقة القراءة بتقف فوق شريط العدّاد — مفيش سطر بيتغطى */
+  body.bleed .vscroll{position:relative;height:calc(100dvh - var(--nav) - 46px);overflow-y:auto;overscroll-behavior:contain;
+    scroll-snap-type:none;scroll-padding-top:6px;padding-bottom:12px}
+  @supports not (height:100dvh){body.bleed .vscroll{height:calc(100vh - var(--nav) - 46px)}}
+  .pgstrip{position:fixed;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));height:46px;z-index:61;
+    display:flex;align-items:center;justify-content:center;background:#0b1411;border-top:1px solid rgba(232,199,102,.22)}
+  /* عرض كامل دايمًا: صفحة الطبع بتاخد عرض الشاشة كله بدل ما تتصغّر لتدخل في ارتفاعها */
+  .vpg canvas,.vpg img{max-height:none;width:100%;height:auto;margin:0}
+  .vpg .vload{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:16px;color:#8b8874;font-size:12px;background:#eee8d8}
+#vprog{position:fixed;inset:0;z-index:140;background:#0b1411;display:flex;align-items:center;justify-content:center;
+  padding:28px;opacity:0;transition:opacity .18s}
+#vprog.on{opacity:1}
+#vprog .vbox{width:100%;max-width:320px;text-align:center;color:#f2efe6;font-family:inherit}
+#vprog .vt{font-size:16px;font-weight:700;margin-bottom:8px}
+#vprog .vp{font-size:13px;color:#cfc9b8;margin-bottom:14px;min-height:18px}
+#vprog .vbar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#vprog .vbar i{display:block;height:100%;width:0;background:#d9b45e;transition:width .2s}
+  .pgbar{background:rgba(8,20,17,.92);color:var(--gold2);border:1px solid var(--gold-dim);border-radius:999px;
+    padding:5px 14px;font-size:12px;font-weight:700;pointer-events:none;white-space:nowrap}
+  body.bleed .vhint{padding:0 14px}
+  body.bleed .vnav,body.bleed .row{padding-left:14px;padding-right:14px}
+  .vfoot{margin:0;padding-bottom:52px}
+  @keyframes slideNext{from{opacity:.3;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  @keyframes slidePrev{from{opacity:.3;transform:translateX(30px)}to{opacity:1;transform:none}}
+  .paper.anim-next{animation:slideNext .22s ease-out}
+  .paper.anim-prev{animation:slidePrev .22s ease-out}
+  .paper{background:#fff;border-radius:10px;padding:10px 10px 0;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+  .paper img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+  .paper canvas{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+  .pdfload{color:#6b6a55;font-size:12px;text-align:center;padding:24px 8px}
+  .pgn{text-align:center;color:#6b6a55;font-size:12px;padding:8px 0 10px;font-weight:700;font-family:"IBM Plex Sans Arabic",sans-serif}
+  .vhint{color:var(--dim);font-size:11.5px;text-align:center;margin-top:10px;line-height:1.9}
+  .vnav{display:flex;gap:10px;margin-top:12px}
+  .zoom{display:none;position:fixed;inset:0;z-index:90;background:rgba(4,10,8,.97);overflow:auto;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+  .zoom.on{display:block}
+  .zoom img{display:block;width:240%;max-width:none;height:auto;margin:58px auto 40px}
+  .zoom .zbar{position:fixed;top:0;left:0;right:0;height:50px;z-index:2;display:flex;align-items:center;gap:8px;
+    padding:0 10px;background:rgba(8,20,17,.95);border-bottom:1px solid rgba(232,199,102,.25)}
+  .zoom .zb{width:38px;height:34px;border-radius:10px;border:1px solid rgba(232,199,102,.4);background:rgba(255,255,255,.06);
+    color:var(--gold2);font-family:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+  .zoom .zl{color:var(--gold2);font-size:12.5px;font-weight:700}
+  .zoom .zsp{flex:1}
+  .zbtn{position:absolute;inset-inline-start:12px;top:6px;height:34px;padding:0 12px;border-radius:999px;
+    border:1px solid rgba(232,199,102,.45);background:rgba(232,199,102,.14);color:var(--gold2);font-family:inherit;
+    font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .foot{color:#5d7a6f;font-size:11px;text-align:center;margin:22px 0 6px;line-height:1.9}
+
+  /* ===== إخفاء الشريط العلوي بالضغط (شاشات القراءة) ===== */
+  .mtbar{max-height:140px;overflow:hidden;transition:max-height .28s ease,opacity .22s ease,transform .28s ease,margin .28s ease}
+  .tabs2{max-height:90px;overflow:hidden;transition:max-height .28s ease,opacity .22s ease,transform .28s ease,margin .28s ease}
+  .pv{transition:opacity .22s ease,transform .22s ease}
+  body.chromeoff .mtbar{max-height:0;opacity:0;transform:translateY(-14px);margin-top:0;margin-bottom:0;pointer-events:none}
+  body.chromeoff .tabs2{max-height:0;opacity:0;transform:translateY(-14px);margin-top:0;margin-bottom:0;padding:0;border-width:0;pointer-events:none}
+  body.chromeoff .pv{opacity:0;transform:translateY(-10px);pointer-events:none}
+  body.chromeoff.bleed .vscroll{height:calc(100dvh - var(--nav) - 4px)}
+  @supports not (height:100dvh){body.chromeoff.bleed .vscroll{height:calc(100vh - var(--nav) - 4px)}}
+  @media (prefers-reduced-motion:reduce){.mtbar,.tabs2,.pv{transition:none}}
+</style>
+<script type="module">
+  import * as pdfjsLib from './vendor/pdf/pdf.min.mjs';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf/pdf.worker.min.mjs';
+  window.PDFJS = pdfjsLib;
+  window.dispatchEvent(new Event('pdfjs-ready'));
+</script>
+<script>
+/* الكتب على الوركر — الصفحة من نفس الموقع، والملفات من كلاودفلير */
+(function(){
+  var BOOKS = 'https://mehrab-matn-preview.hamodedarwish86.workers.dev';
+  var _f = window.fetch;
+  window.fetch = function(u, o){
+    try{
+      if (typeof u === 'string' && u.indexOf('/books/') === 0) u = BOOKS + u;
+    }catch(e){}
+    return _f.call(this, u, o);
+  };
+})();
+</script>
+</head>
+<body>
+<div class="pv">نموذج تجريبي</div>
+<div id="app" class="wrap"></div>
+<nav class="b" id="nav"></nav>
+<a class="setbtn" href="#/settings" aria-label="إعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 004 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0011 4a2 2 0 114 0 1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1A1.7 1.7 0 0020 11a2 2 0 110 4z"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= البيانات (أسماء مؤقتة لحد قايمة محمد) ================= */
+const ICONS = {
+  talib:'<path d="M4 19V6a2 2 0 012-2h9a2 2 0 012 2v13"/><path d="M4 19a2 2 0 012-2h9"/><path d="M17 8h3v11"/>',
+  aqeedah:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+  fiqh:'<path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M5 8v8l7 5 7-5V8"/>',
+  hadith:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>',
+  tajweed:'<path d="M12 4v10"/><path d="M8 8c0 4 8 4 8 0"/><circle cx="12" cy="18" r="2"/>',
+  bm:'<path d="M7 4h10a1 1 0 011 1v15l-6-4-6 4V5a1 1 0 011-1z"/>',
+  usul:'<path d="M12 4v16"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5z"/><path d="M19 7l-2.5 6h5z"/>'
+};
+const CATS = [
+  {id:'talib',   n:'متون طالب العلم', d:'مسار مرقّم: تمهيدي + خمسة مستويات + متون إضافية', icon:'talib'},
+  {id:'aqeedah', n:'العقيدة',         d:'أصول الدين والتوحيد',                   icon:'aqeedah'},
+  {id:'fiqh',    n:'الفقه',           d:'المذاهب الأربعة',                        icon:'fiqh'},
+  {id:'usul',    n:'أصول الفقه',      d:'المذاهب الأربعة',                        icon:'usul'},
+  {id:'hadith',  n:'الحديث',          d:'المتون الحديثية',                        icon:'hadith'},
+  {id:'tajweed', n:'التجويد والقراءات', d:'أحكام التلاوة',                         icon:'tajweed'}
+];
+const MADHHAB = [
+  {id:'hanafi',  n:'الفقه الحنفي'},
+  {id:'maliki',  n:'الفقه المالكي'},
+  {id:'shafii',  n:'الفقه الشافعي',  open:true},
+  {id:'hanbali', n:'الفقه الحنبلي'}
+];
+
+/* ===== متون طالب العلم (مسار المستويات) ===== */
+const TALIB = [
+  {id:'t_adhkar',   level:0, n:'الأذكار والآداب',              unit:'صفحة', size:80, kind:'كتاب'},
+  {id:'t_adhkarm',  level:0, n:'مختصر الأذكار والآداب',        unit:'صفحة', size:16, kind:'كتاب'},
+  {id:'t_arbain', cats:['hadith'],   level:1, n:'الأربعون النووية',             unit:'حديث', size:42},
+  {id:'t_usul3', cats:['aqeedah'],    level:1, n:'الأصول الثلاثة',               unit:'صفحة',  size:10},
+  {id:'t_qawaid4', cats:['aqeedah'],  level:1, n:'القواعد الأربع',               unit:'صفحة',  size:4},
+  {id:'t_nawaqid', cats:['aqeedah'],  level:1, n:'نواقض الإسلام',                unit:'صفحة',  size:2},
+  {id:'t_tuhfa', cats:['tajweed'],    level:2, n:'تحفة الأطفال',                 unit:'بيت',  size:61,  text:'tuhfa'},
+  {id:'t_shurut', cats:['fiqh'],   level:2, n:'شروط الصلاة وأركانها وواجباتها', unit:'صفحة', size:9},
+  {id:'t_tawhid', cats:['aqeedah'],   level:2, n:'كتاب التوحيد',                 unit:'سطر',  size:1692, kind:'كتاب'},
+  {id:'t_wasitiyya', cats:['aqeedah'],level:3, n:'العقيدة الواسطية',             unit:'صفحة', size:24},
+  {id:'t_ajurrumiyya',level:3,n:'الآجرومية',                   unit:'صفحة',  size:14},
+  {id:'t_tayyiat',  level:3, n:'تائية الألبيري',               unit:'بيت',  size:113},
+  {id:'t_bayquniyya',level:3,n:'المنظومة البيقونية',            unit:'بيت',  size:34},
+  {id:'t_tahawiyya', cats:['aqeedah'],level:4, n:'العقيدة الطحاوية',             unit:'صفحة', size:9},
+  {id:'t_unwan',    level:4, n:'عنوان الحكم',                  unit:'بيت',  size:59},
+  {id:'t_waraqat',  level:4, n:'الورقات',                      unit:'صفحة', size:7},
+  {id:'t_rahabiyya',level:4, n:'الرحبية',                      unit:'بيت',  size:187},
+  {id:'t_alfiyya',  level:5, n:'ألفية ابن مالك',               unit:'بيت',  size:1002},
+  {id:'t_zad', cats:['fiqh'],      level:5, n:'زاد المستقنع في اختصار المقنع', unit:'سطر', size:1884, kind:'كتاب'},
+  {id:'t_bulugh', cats:['hadith'],   level:5, n:'بلوغ المرام',                  unit:'حديث', size:1353, kind:'كتاب'},
+  {id:'t_jaz', cats:['tajweed'],      level:'extra', n:'المقدمة الجزرية',        unit:'بيت',  size:107, text:'jaz'},
+  {id:'t_lamiyya',  level:'extra', n:'لامية الأفعال',          unit:'بيت',  size:114},
+  {id:'t_alfiyya_iraqi',level:'extra',n:'ألفية العراقي',       unit:'بيت',  size:1002},
+  {id:'t_nukhba',   level:'extra', n:'نخبة الفكر',             unit:'صفحة',  size:9},
+  {id:'t_umdah', cats:['hadith'],    level:'extra', n:'عمدة الأحكام',           unit:'حديث', size:414},
+  {id:'t_alfiyya_suyuti',level:'extra',n:'ألفية السيوطي',      unit:'بيت',  size:995},
+  {id:'t_kashf', cats:['aqeedah'],    level:'extra', n:'كشف الشبهات',            unit:'صفحة',  size:21},
+  {id:'t_muharrar', cats:['hadith'], level:'extra', n:'المحرر في الحديث',       unit:'حديث', size:1301, kind:'كتاب'}
+];
+
+/* ===== العقيدة ===== */
+const AQEEDAH = [
+  {id:'aq_nawaqid', hidden:true,  n:'نواقض الإسلام',                  unit:'صفحة', size:2},
+  {id:'aq_usul3', hidden:true,    n:'الأصول الثلاثة',                 unit:'صفحة', size:10},
+  {id:'aq_qawaid4', hidden:true,  n:'القواعد الأربع',                 unit:'صفحة', size:4},
+  {id:'aq_lamiyya',  n:'القصيدة اللامية',                unit:'بيت',  size:16},
+  {id:'aq_raiyya',   n:'القصيدة الرائية في السنة',       unit:'بيت',  size:44},
+  {id:'aq_haiyya',   n:'المنظومة الحائية',               unit:'بيت',  size:33},
+  {id:'aq_raazin',   n:'عقيدة الرازين',                  unit:'صفحة',  size:13},
+  {id:'aq_taaiyya',  n:'القصيدة التائية في القدر',       unit:'بيت',  size:133},
+  {id:'aq_tawhid_iman',n:'منظومة التوحيد والإيمان',      unit:'بيت',  size:31},
+  {id:'aq_kashf', hidden:true,    n:'كشف الشبهات',                    unit:'صفحة', size:21},
+  {id:'aq_ura',      n:'عرى الإيمان وذرى الجنان',        unit:'بيت',  size:300},
+  {id:'aq_alam',     n:'أعلام السنة المنشورة',           unit:'صفحة', size:135},
+  {id:'aq_wasitiyya', hidden:true,n:'العقيدة الواسطية',               unit:'صفحة', size:24},
+  {id:'aq_tahawiyya', hidden:true,n:'العقيدة الطحاوية',               unit:'صفحة',  size:9},
+  {id:'aq_lum3a',    n:'لمعة الاعتقاد',                  unit:'صفحة',  size:15},
+  {id:'aq_jawhara',  n:'الجوهرة الفريدة',                unit:'بيت',  size:296},
+  {id:'aq_nuniyya',  n:'القصيدة النونية للقحطاني',       unit:'بيت',  size:686},
+  {id:'aq_sullam',   n:'سلم الوصول',                     unit:'بيت',  size:290},
+  {id:'aq_saffariniyya',n:'السفارينية',                  unit:'بيت',  size:210},
+  {id:'aq_qayrawaniyya',n:'القيروانية',                  unit:'صفحة',  size:10},
+  {id:'aq_tawhid', hidden:true,   n:'كتاب التوحيد',                   unit:'سطر',  size:1692, kind:'كتاب'},
+  {id:'aq_kafiyya',  n:'الكافية الشافية لابن القيم',     unit:'بيت',  size:5842}
+];
+
+/* ===== الفقه (لحد ما تيجي القايمة الحقيقية) ===== */
+const FIQH = [
+  /* الحنفي */
+  {id:'f_kanz',   n:'كنز الدقائق',                        unit:'سطر', size:1997, madhhab:'hanafi'},
+  {id:'f_kifaya', n:'كفاية الغلام في أركان الإسلام',      unit:'بيت', size:151,  madhhab:'hanafi'},
+  /* المالكي */
+  {id:'f_murshid',n:'المرشد المعين لابن عاشر',            unit:'بيت', size:317,  madhhab:'maliki'},
+  {id:'f_akhdari',n:'متن الأخضري',                        unit:'صفحة', size:11,  madhhab:'maliki'},
+  {id:'f_ashal',  n:'أسهل المسالك',                       unit:'بيت', size:1150, madhhab:'maliki'},
+  /* الشافعي */
+  {id:'f_abushuja',n:'مختصر أبي شجاع',                    unit:'صفحة', size:29,  madhhab:'shafii'},
+  {id:'f_safina', n:'سفينة النجاة',                       unit:'صفحة', size:24,  madhhab:'shafii'},
+  {id:'f_zubad',  n:'نظم صفوة الزبد',                     unit:'بيت', size:1078, madhhab:'shafii'},
+  /* الحنبلي */
+  {id:'f_bayn',   n:'النظم البين في الفقه المتعين',        unit:'بيت', size:50,   madhhab:'hanbali'},
+  {id:'f_shurut', hidden:true, n:'شروط الصلاة وأركانها وواجباتها',      unit:'صفحة', size:9,   madhhab:'hanbali'},
+  {id:'f_akhsar', n:'أخصر المختصرات',                     unit:'صفحة', size:77, madhhab:'hanbali'},
+  {id:'f_dalil',  n:'دليل الطالب لنيل المطالب',           unit:'سطر', size:2437, madhhab:'hanbali'},
+  {id:'f_bidaya', n:'بداية العابد وكفاية الزاهد',          unit:'صفحة', size:38,  madhhab:'hanbali'},
+  {id:'f_jali',   n:'النظم الجلي مع الاحمرار',             unit:'بيت', size:1002,  madhhab:'hanbali'},
+  {id:'f_zad', hidden:true,    n:'زاد المستقنع في اختصار المقنع',      unit:'سطر', size:1884, madhhab:'hanbali', kind:'كتاب'},
+  {id:'f_umdah',  n:'العمدة في الفقه',                    unit:'سطر', size:1804, madhhab:'hanbali'},
+  {id:'f_milh',   n:'ملح الناد في نظم الزاد',             unit:'بيت', size:2660, madhhab:'hanbali'},
+  {id:'f_mala',   n:'ما لا يسع الحنبلي جهله',             unit:'صفحة', size:297, madhhab:'hanbali'}
+];
+
+/* ===== أصول الفقه =====
+   كل كتاب سطر واحد هنا: id / n / unit / size / usul / madhhab + (سكان + نص مطبوع في BOOKS).
+   الترتيب داخل المذهب = ترتيب السلسلة (المبتدئ الأول). */
+const USUL = [
+  /* الحنفي */
+  {id:'u_shashi', n:'أصول الشاشي',        unit:'صفحة', size:60, usul:'hanafi'},
+  {id:'u_manar',  n:'مختصر متن المنار',   unit:'صفحة', size:13, usul:'hanafi'},
+  /* المالكي */
+  {id:'u_maasul',   n:'النظم المعسول في تعليم الأصول', unit:'بيت', size:90,   usul:'maliki'},
+  {id:'u_maraqi',   n:'مراقي السعود',                  unit:'بيت', size:1001, usul:'maliki'},
+  {id:'u_nzm_malik',n:'نظم أصول مذهب الإمام مالك',     unit:'بيت', size:30,   usul:'maliki'},
+  {id:'u_murtaka',  n:'مرتقى الوصول إلى علم الأصول',   unit:'بيت', size:849,  usul:'maliki'},
+  {id:'u_hajib',    n:'مختصر ابن الحاجب في الأصول',    unit:'صفحة', size:239,  usul:'maliki'},
+  /* الشافعي */
+  {id:'u_kawkab',  n:'الكوكب الساطع نظم جمع الجوامع',   unit:'بيت',  size:1480, usul:'shafii'},
+  {id:'u_tashil',  n:'تسهيل الطرقات في نظم الورقات',    unit:'بيت',  size:211,  usul:'shafii'},
+  {id:'u_lubb',    n:'لب الأصول',                       unit:'صفحة',  size:34,  usul:'shafii'},
+  {id:'u_waraqat', n:'الورقات',                         unit:'صفحة',  size:7,  usul:'shafii'},
+  {id:'u_luma',    n:'اللمع في أصول الفقه',             unit:'صفحة', size:147,  usul:'shafii'},
+  {id:'u_manh',    n:'منح الفعال في نظم ورقات أبي المعالي', unit:'بيت', size:222, usul:'shafii'},
+  {id:'u_nazm_murtab', n:'النظم المرتب في أصول الفقه',   unit:'بيت', size:85,  usul:'shafii'},
+  {id:'u_jawami',  n:'جمع الجوامع',                     unit:'صفحة',  size:47,  usul:'shafii'},
+  /* الحنبلي */
+  {id:'u_saghir',   n:'النظم الصغير من مختصر التحرير', unit:'بيت',   size:90,  usul:'hanbali'},
+  {id:'u_waraqat233',n:'نظم الورقات وزياداته',         unit:'بيت',   size:233, usul:'hanbali'},
+  {id:'u_bidayat',  n:'بداية المأمول من علم الأصول',   unit:'بيت',   size:272, usul:'hanbali'},
+  {id:'u_tahrir',   n:'مختصر التحرير',                 unit:'صفحة',  size:51, usul:'hanbali'},
+  {id:'u_bulghat',  n:'بلغة الوصول',                   unit:'صفحة',  size:1, usul:'hanbali'},
+  {id:'u_rasm',     n:'رسم المفتي الحنبلي',            unit:'بيت',   size:85,  usul:'hanbali'},
+];
+
+/* ===== الحديث ===== */
+const HADITH = [
+  {id:'h_sabaik',   n:'سبائك البخاري',      unit:'حديث', size:500},
+  {id:'h_arbain', hidden:true,   n:'الأربعون النووية',   unit:'حديث', size:42},
+  {id:'h_rajabiyya',n:'الزيادات الرجبية',   unit:'صفحة', size:2},
+  {id:'h_umdah', hidden:true,    n:'عمدة الأحكام',       unit:'حديث', size:414},
+  {id:'h_bulugh', hidden:true,   n:'بلوغ المرام',        unit:'حديث', size:1353, kind:'كتاب'},
+  {id:'h_muharrar', hidden:true, n:'المحرر في الحديث',   unit:'حديث', size:1301},
+  {id:'h_riyad',    n:'رياض الصالحين',      unit:'حديث', size:1936, kind:'كتاب'}
+];
+
+/* ===== التجويد والقراءات ===== */
+const TAJWEED = [
+  {id:'w_tuhfa', hidden:true,    n:'تحفة الأطفال',                        unit:'بيت', size:61,   text:'tuhfa'},
+  {id:'w_naat',     n:'نعت الدرجات',                          unit:'بيت', size:102},
+  {id:'w_jaz', hidden:true,      n:'المقدمة الجزرية',                      unit:'بيت', size:107,  text:'jaz'},
+  {id:'w_salsabil', n:'السلسبيل الشافي',                      unit:'بيت', size:265},
+  {id:'w_khaqaniyya',n:'الخاقانية ونونية السخاوي',                           unit:'بيت', size:115},
+  {id:'w_shatibiyya',n:'الشاطبية',                            unit:'بيت', size:1173},
+  {id:'w_durra',    n:'الدرة المضية',                         unit:'بيت', size:239},
+  {id:'w_tayyiba',  n:'طيبة النشر',                           unit:'بيت', size:1006},
+  {id:'w_hidaya',   n:'هداية المرتاب لمتشابه أي الكتاب',      unit:'بيت', size:431}
+];
+
+const MATNS = [
+  ...TALIB.map(m => ({...m, cat:'talib'})),
+  ...AQEEDAH.map(m => ({...m, cat:'aqeedah'})),
+  ...FIQH.map(m => ({...m, cat:'fiqh'})),
+  ...USUL.map(m => ({...m, cat:'usul'})),
+  ...HADITH.map(m => ({...m, cat:'hadith'})),
+  ...TAJWEED.map(m => ({...m, cat:'tajweed'}))
+];
+/* ===== نبذة كل متن ومصدر النص (تتوسّع لما محمد يبعت النصوص المعتمدة) ===== */
+const INFO = {
+  t_tuhfa: ['منظومة وجيزة في تجويد القرآن للشيخ سليمان بن حسين الجمزوري، نظم فيها ما يلزم المبتدئ من أحكام النون الساكنة والتنوين، والميم والنون المشددتين، والميم الساكنة، ولام «أل» ولام الفعل، والمثلين والمتقاربين والمتجانسين، وأقسام المد.', 'وقد اعتمدنا في إثبات النص على «متون طالب العلم — المستوى الثاني»، ص٢١–٣٢.'],
+  w_tuhfa: ['منظومة وجيزة في تجويد القرآن للشيخ سليمان بن حسين الجمزوري، نظم فيها ما يلزم المبتدئ من أحكام النون الساكنة والتنوين، والميم والنون المشددتين، والميم الساكنة، ولام «أل» ولام الفعل، والمثلين والمتقاربين والمتجانسين، وأقسام المد.', 'وقد اعتمدنا في إثبات النص على «متون طالب العلم — المستوى الثاني»، ص٢١–٣٢.'],
+  t_jaz:   ['مقدمة منظومة في علم التجويد للشيخ محمد بن محمد بن الجزري، جمعت ما يجب على قارئ القرآن معرفته: مخارج الحروف وصفاتها، وأحكام النون الساكنة والتنوين والميم، والمدود، والوقف والابتداء، والمقطوع والموصول، والتاءات.', 'وقد اعتمدنا في إثبات النص على طبعة الشيخ محمد تميم الزعبي — مؤسسة ألف لام ميم، المدينة المنورة، الطبعة الثامنة ١٤٣٦هـ/٢٠١٥م.'],
+  w_jaz:   ['مقدمة منظومة في علم التجويد للشيخ محمد بن محمد بن الجزري، جمعت ما يجب على قارئ القرآن معرفته: مخارج الحروف وصفاتها، وأحكام النون الساكنة والتنوين والميم، والمدود، والوقف والابتداء، والمقطوع والموصول، والتاءات.', 'وقد اعتمدنا في إثبات النص على طبعة الشيخ محمد تميم الزعبي — مؤسسة ألف لام ميم، المدينة المنورة، الطبعة الثامنة ١٤٣٦هـ/٢٠١٥م.']
+};
+INFO.u_shashi = ['متن في أصول الفقه على مذهب الإمام أبي حنيفة، صنفه نظام الدين أبو علي أحمد بن محمد الشاشي (ت ٣٤٤هـ)، جمع فيه مسائل الأصول على ترتيب دقيق: العام والخاص، والمطلق والمقيد، والحقيقة والمجاز، وأقسام البيان، والأخبار، والإجماع، والقياس، والعلل والأسباب والأحكام. وهو من أوجز متون الحنفية وأكثرها تحريرًا للمسائل.', 'وقد اعتمدنا في إثبات النص على نسخة المكتبة الشاملة لـ«أصول الشاشي مع عمدة الحواشي»، وقد قابلنا النص على النسخة المصورة المرفقة: طبعة دار الغرب الإسلامي، بيروت، الطبعة الأولى ٢٠٠٠، بتحقيق محمد أكرم الندوي (٣٠٥ صفحة)، وصُحِّح ما اختلف.'];
+INFO.u_manar = ['مختصر لطيف لمتن «منار الأنوار» للنسفي في أصول الفقه، اختصره ابن حبيب الحلبي (ت ٧٧٩هـ)، رتّب فيه أبواب الأصول على مذهب الحنفية: الكتاب والسنة والإجماع والقياس، وما يتصل بها من العام والخاص والأمر والنهي والبيان والتعارض والاجتهاد.', 'وقد اعتمدنا في إثبات النص على النسخة الرقمية الكاملة للمختصر، والنسخة المصورة هي النسخة التي بعتها محمد (٢١ صفحة).'];
+INFO.u_maasul = ['نظم في أصول الفقه على مذهب الإمام مالك، للشيخ عامر بهجت، تسعون بيتًا جمع فيها مقاصد علم الأصول: الأحكام وأدلتها ودلالاتها والحكام، على أسلوب تعليمي ميسّر للمبتدئ.', 'وقد اعتمدنا في إثبات النص على النسخة المصفوفة على الحاسوب، وهي نفسها النسخة المصورة.'];
+INFO.u_maraqi = ['أرجوزة في أصول الفقه المالكي للعلامة عبد الله بن الحاج إبراهيم العلوي الشنقيطي (ت ١٢٣٣هـ)، ألف بيت وبيت، وهي من أجلّ ما نُظم في أصول المالكية وأكثرها تحريرًا للمسائل، وعليها شروح كثيرة.', 'وقد اعتمدنا في إثبات النص على نسخة إلكترونية من الطبعة الأولى ١٤٢٦هـ بترقيم متصل من ١ إلى ١٠٠١، والنسخة المصورة هي الطبعة نفسها (١٢٥ صفحة).'];
+INFO.u_nzm_malik = ['نظم موجز في أصول مذهب الإمام مالك للعلامة أحمد بن محمد بن أبي كف، ثلاثون بيتًا في أدلة المذهب ومسائله على وجه الاختصار.', 'وقد اعتمدنا في النص على النسخة المنشورة على virtualmosque.com، وقوبل ترتيبها وعدد أبياتها على فهرس المتن في مكتبة matn.dev، والنسخة المصورة نسخة مصفوفة (٦ صفحات).'];
+INFO.aq_lum3a = ['رسالة وجيزة في اعتقاد أهل السنة والجماعة، صنفها موفق الدين ابن قدامة المقدسي (ت ٦٢٠هـ)، جمعت أصول الإيمان وأسماء الله وصفاته والقدر واليوم الآخر على مذهب السلف، وهي من أنفع ما يبتدئ به طالب الاعتقاد، وعليها شروح كثيرة.', 'وقد اعتمدنا في إثبات النص على نسخة ويكي مصدر الكاملة (٦٣ فصلًا)، والنسخة المصورة هي السكان المرفوع في التطبيق (٢٢ صفحة).'];
+INFO.u_saghir = ['نظم وجيز في أصول الفقه الحنبلي، نظمه الشيخ عامر بهجت على «مختصر التحرير» لابن النجار في تسعين بيتًا، جمع فيه مقاصد الأصول على ترتيب المختصر.', 'النسخة المصورة هي النسخة المصفوفة التي بعتها محمد (٧ صفحات)، والنص المطبوع بيتضاف أول ما يوصل.'];
+INFO.u_waraqat233 = ['من متون أصول الفقه: نظم الورقات للعمريطي في مائتين وعشرة أبيات، زاد عليه الشيخ عامر بهجت ثلاثًا وعشرين مسألة، فصار ٢٣٣ بيتًا، وهو المتن المعروف في التطبيق بـ«تسهيل الطرقات».', 'النسخة المصورة هي النسخة المصفوفة (١٦ صفحة)، والنص المطبوع بيتضاف أول ما يوصل.'];
+INFO.u_bidayat = ['متن في أصول الفقه الحنبلي للشيخ سعيد بن محمد المري، ٢٧٢ بيتًا، على طريقة المتون التعليمية: يذكر المسألة ودليلها ومذهب الحنابلة فيها.', 'النسخة المصورة هي النسخة المصفوفة (٢٨ صفحة)، والنص المطبوع بيتضاف أول ما يوصل.'];
+INFO.u_tahrir = ['مختصر التحرير في أصول الفقه لابن النجار تقي الدين أبي البقاء (ت ٩٧٢هـ)، اختصر فيه «تحرير المقول» لعلاء الدين المرداوي (ت ٨٨٥هـ)، وهو من أجلّ ما حُرِّر في أصول الحنابلة، وعليه شرح «الكوكب المنير».', 'النسخة المصورة: الطبعة الأولى، الكويت ١٤٣٨هـ/٢٠١٨م، تحقيق د. عبد الرحمن بن محمود المطيري (٣٠٩ صفحة في السكان، والمطبوع ٢٨٥ صفحة). والنص المطبوع: المتن كاملًا مشكولًا كما في المصدر، من ص٢٠ إلى ص٢٩١، بلا حواشي المحقق، وفيه ٧٧ عنوانًا (فصل/باب/مقدمة/خاتمة).'];
+INFO.u_bulghat = ['بلغة الوصول إلى علم الأصول للقاضي عز الدين أحمد بن إبراهيم بن نصر الله الكناني الحنبلي (ت ٨٧٦هـ)، مختصر نثري مرتب على أبواب الأصول اختصره من «البلبل» مختصر الروضة للطوفي، وهو أول متن يقرأه طالب الحنابلة في هذا الفن.', 'النص منقول صفحة بصفحة من طبعة أسفار بتحقيق محمد الفوزان، والنسخة المصورة هي الطبعة نفسها كاملة (١٦١ صفحة).'];
+INFO.u_kawkab = ['أرجوزة في أصول الفقه على مذهب الشافعية، نظم فيها السيوطي «جمع الجوامع» للسبكي في ألف وأربعمائة وثمانين بيتًا، وهي من أجمع ما نُظم في الأصول وأيسرها للحفظ.', 'وقد اعتمدنا في النص على نسخة «جامع الكتب الإسلامية» المضبوطة (١٤٨٠ بيتًا)، والنسخة المصورة طبعة محمد الإتيوبي ١٩٩٨ (٦٦٢ صفحة).'];
+INFO.u_tashil = ['منظومة في أصول الفقه للعمريطي (ت ٩٨٩هـ) على «الورقات» للجوبني، مائتان وأحد عشر بيتًا، من أوضح ما يبتدئ به الطالب في الأصول.', 'وقد اعتمدنا في النص على النسخة المصفوفة من IslamHouse، والنسخة المصورة هي نفسها (٢٦ صفحة).'];
+INFO.u_lubb = ['متن في أصول الفقه الشافعي لشيخ الإسلام زكريا الأنصاري (ت ٩٢٦هـ)، اختصر فيه «جمع الجوامع» وهذّبه، وهو من متون الشافعية المعتمدة في التدريس.', 'وقد اعتمدنا في النص على نسخة «جامع الكتب الإسلامية»، والنسخة المصورة نسخة مصفوفة (١٠٨ صفحات A5).'];
+INFO.u_waraqat = ['الرسالة المشهورة في أصول الفقه لإمام الحرمين الجوبني (ت ٤٧٨هـ)، أول ما يُقرأ في الأصول، جمعت أبواب العلم على وجه الإيجاز.', 'وقد اعتمدنا في النص على نسخة «جامع الكتب الإسلامية»، والنسخة المصورة تحقيق السويفي (٤٦ صفحة) وفي آخرها صورة مخطوط.'];
+INFO.u_luma = ['من أقدم ما أُلّف في أصول الفقه الشافعي، للشيخ أبي إسحاق الشيرازي (ت ٤٧٦هـ)، رتّب فيه الأبواب على طريقة الفقهاء، وهو أصل «اللمع» الذي بنى عليه الشيرازي «التبصرة».', 'وقد اعتمدنا في النص على نسخة «جامع الكتب الإسلامية» (٢٥٢ فصلًا)، والنسخة المصورة تحقيق الحسني (٣٦٠ صفحة).'];
+INFO.u_manh = ['منظومة في أصول الفقه على «الورقات» للجوبني، للعلامة محمد بن الشيخ المختار الكنتي الشنقيطي (ت ١٢٤٤هـ)، وهو الكتاب المعروف في التطبيق باسم «منج الفعال».', 'النسخة المصورة هي السكان (٣٤ صفحة)، والنص المطبوع هو المتن المرقّم من الطبعة المرفقة (٢٢١ بيتًا، ١٥ بابًا وفصلًا).'];
+INFO.u_jawami = ['متن «جمع الجوامع» في أصول الفقه لتاج الدين السبكي (ت ٧٧١هـ)، من أجلّ متون الشافعية وأكثرها جمعًا للمسائل، وعليه شروح وحواشٍ كثيرة، وهو آخر ما ألّفه السبكي في الأصول.', 'النص: المتن فقط، مشكول بالكامل، من طبعة دار الكتب العلمية (ط.٢ ١٤٢٤هـ، ت عبد المنعم خليل إبراهيم) بلا حواشٍ ولا أرقام صفحات. والنسخة المصورة هي الطبعة نفسها (١٤٢ صفحة، المتن من ص١١ إلى ص١٣٣).'];
+INFO.u_rasm = ['منظومة في أدب المفتي وآداب الفتوى على مذهب الإمام أحمد، نظمها الشيخ عامر بهجت في خمسة وثمانين بيتًا، وهي التي يدرسها طالب الحنابلة في أول الطريق إلى الفتوى.', 'النسخة المصورة هي السكان الذي بعته محمد (١٠ صفحات، والمنظومة في الصفحات ٥–١٠)، والنص المطبوع هو المتن المرقّم من نسخة المؤلف المطبوعة (٨٥ بيتًا).'];
+INFO.u_murtaka = ['منظومة في أصول الفقه على مذهب الإمام مالك لأبي بكر محمد بن محمد ابن عاصم الغرناطي (ت ٨٢٩هـ)، صاحب «تحفة الحكام»، نظم فيها «تقريب الوصول» لجده ابن جزي، وجاءت في ٨٤٩ بيتًا على ثمانية أبواب، وهي من أشهر متون الأصول المالكية.', 'النص مأخوذ من المتن المرقّم في شرح د. فخر الدين المحسي (٨٤٩ بيتًا)، والنسخة المصورة هي متن النظم من الطبعة نفسها (٥٨ صفحة).'];
+INFO.u_hajib = ['مختصر المنتهى الأصولي، وهو «مختصر ابن الحاجب» في أصول الفقه، من أدقّ ما صُنّف في الأصول وأشدّها إيجازًا، وعليه «منتهى السول والأمل» للسبكي وشرح الأصفهاني وغيرهما.', 'النسخة المصورة: مطبعة كردستان العامة، القاهرة ١٣٢٦هـ (٢٥١ صفحة، وكان التصوير ٢٥٣ وفي وسطه صفحتان مكرّرتان فحُذفتا). والنص المطبوع: المتن كاملًا، الصفحات ٢–٢٤٠ (٢٣٩ صفحة)، ينتهي بخاتمة الناسخ «(تم)».'];
+INFO.u_nazm_murtab = ['منظومة في أصول الفقه على مذهب الإمام الشافعي، نظمها الشيخ عامر بهجت في ٨٥ بيتًا، ورتّبها على أبواب الفن من الأحكام والأدلة والدلالة والحكام، وهي مدخل مختصر لأصول الشافعية.', 'النص من نسخة المؤلف المنسّقة (سبتمبر ٢٠٢٤)، والنسخة المصورة هي الملف نفسه كما أخرجه المؤلف (٨ صفحات).'];
+MATNS.forEach(function(m){ const i = INFO[m.id]; if(i){ m.intro = i[0] || ''; m.src = i[1] || ''; } });
+/* صور صفحات الطبعات الأصلية لكل متن: مسارات تحت /pages/<id>/1.jpg ... (تتوسّع لما الصور توصل) */
+const PAGES = (function(){
+  /* لكل متن: ملف PDF الطبعة + مجلد الصور (احتياطي) + [رقم الملف, رقم الصفحة المطبوعة] */
+  const sets = {}; /* مفيش نسخ صور قديمة خلاص — الطبعة الرسمية بتيجي PDF بس */
+  const out = {};
+  Object.keys(sets).forEach(function(k){
+    const st = sets[k];
+    const arr = st.pages.map(function(pr){
+      const f = String(pr[0]).padStart(3, '0');
+      return { s:'/pages/v4/' + st.dir + '/' + f + '.jpg', o:'/pages/v4/' + st.dir + '/off/' + f + '.jpg', p:pr[1] };
+    });
+    if(k === 'tuhfa'){ out.t_tuhfa = arr; out.w_tuhfa = arr; }
+    else { out.t_jaz = arr; out.w_jaz = arr; }
+  });
+  return out;
+})();
+/* v3 = سكان الطبعة المطبوعة (الزعبي) كما وصلت، بعد تصحيح المنظور. v2 (الملفات المنسّقة) لسه على السيرفر كاحتياط. */
+const BOOKS = {
+  tuhfa: { url:'/books/v6/tuhfa.pdf', pages:12, r:1.4118, tpdf:'/books/m/u_tuhfa_text.pdf?v=6', tpages:4, tr:1.4142 },
+  jaz:   { url:'/books/v7/jazariyya.pdf', pages:44, r:1.4468, tpdf:'/books/m/u_jaz_text.pdf?v=4', tpages:7, tr:1.4142 },
+  /* متون طالب العلم — كتب المستويات (كل ملف أصلي كما هو من موقع المحقق) */
+  nukhba:{ url:'/books/m/nukhba.pdf', pages:52, r:1.4118, tpdf:'/books/m/u_nukhba_text.pdf?v=1', tpages:9, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/nukhba_c1.pdf?v=1','/books/m/nukhba_c2.pdf?v=1','/books/m/nukhba_c3.pdf?v=1']},
+  kashf: { url:'/books/m/kashf.pdf', pages:104, r:1.4118, tpdf:'/books/m/u_kashf_text.pdf?v=3', tpages:21, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/kashf_c1.pdf?v=1','/books/m/kashf_c2.pdf?v=1','/books/m/kashf_c3.pdf?v=1']},
+  alfiyya:{ url:'/books/m/alfiyya.pdf', pages:144, r:1.4118, tpdf:'/books/m/alfiyya_text.pdf?v=3', tpages:58, tr:1.4142, src:'متون طالب العلم — المستوى السادس' , parts:['/books/m/alfiyya_c1.pdf?v=1','/books/m/alfiyya_c2.pdf?v=1','/books/m/alfiyya_c3.pdf?v=1','/books/m/alfiyya_c4.pdf?v=1','/books/m/alfiyya_c5.pdf?v=1','/books/m/alfiyya_c6.pdf?v=1','/books/m/alfiyya_c7.pdf?v=1','/books/m/alfiyya_c8.pdf?v=1']},
+  zad:   { url:'/books/m/zad.pdf', pages:404, r:1.4118, tpdf:'/books/m/zad_text.pdf?v=19', tpages:210, tr:1.4142, src:'متون طالب العلم — المستوى السادس' , parts:['/books/m/zad_c1.pdf?v=1','/books/m/zad_c2.pdf?v=1','/books/m/zad_c3.pdf?v=1','/books/m/zad_c4.pdf?v=1','/books/m/zad_c5.pdf?v=1','/books/m/zad_c6.pdf?v=1','/books/m/zad_c7.pdf?v=1','/books/m/zad_c8.pdf?v=1','/books/m/zad_c9.pdf?v=1','/books/m/zad_c10.pdf?v=1','/books/m/zad_c11.pdf?v=1']},
+  bulugh:{ url:'/books/m/bulugh.pdf', pages:376, r:1.4118, src:'متون طالب العلم — المستوى السادس', tpdf:'/books/m/u_bulugh_text.pdf?v=3', tpages:207, tr:1.4142 , parts:['/books/m/bulugh_c1.pdf?v=1','/books/m/bulugh_c2.pdf?v=1','/books/m/bulugh_c3.pdf?v=1','/books/m/bulugh_c4.pdf?v=1','/books/m/bulugh_c5.pdf?v=1','/books/m/bulugh_c6.pdf?v=1','/books/m/bulugh_c7.pdf?v=1','/books/m/bulugh_c8.pdf?v=1','/books/m/bulugh_c9.pdf?v=1','/books/m/bulugh_c10.pdf?v=1']},
+  adhkar:{ url:'/books/m/adhkar.pdf', pages:286, r:1.4118, tpdf:'/books/m/adhkar_text.pdf?v=2', tpages:80, tr:1.4142, src:'متون طالب العلم — المستوى الأول' , parts:['/books/m/adhkar_c1.pdf?v=1','/books/m/adhkar_c2.pdf?v=1','/books/m/adhkar_c3.pdf?v=1','/books/m/adhkar_c4.pdf?v=1','/books/m/adhkar_c5.pdf?v=1','/books/m/adhkar_c6.pdf?v=1','/books/m/adhkar_c7.pdf?v=1','/books/m/adhkar_c8.pdf?v=1']},
+  usul3: { url:'/books/m/usul3.pdf', pages:40, r:1.4118, tpdf:'/books/m/u_usul3_text.pdf?v=4', tpages:10, tr:1.4142, src:'متون طالب العلم — المستوى الثاني' },
+  qawaid4:{ url:'/books/m/qawaid4.pdf', pages:20, r:1.4118, tpdf:'/books/m/u_qawaid4_text.pdf?v=3', tpages:4, tr:1.4142, src:'متون طالب العلم — المستوى الثاني' },
+  nawaqid:{ url:'/books/m/nawaqid.pdf', pages:14, r:1.4118, tpdf:'/books/m/u_nawaqid_text.pdf?v=3', tpages:2, tr:1.4142, src:'متون طالب العلم — المستوى الثاني' },
+  arbain:{ url:'/books/m/arbain.pdf', pages:66, r:1.4118, tpdf:'/books/m/arbain_text.pdf?v=2', tpages:15, tr:1.4142, src:'متون طالب العلم — المستوى الثاني' },
+  rajabiyya:{ url:'/books/m/rajabiyya.pdf', pages:14, r:1.4118, tpdf:'/books/m/u_rajabiyya_text.pdf?v=3', tpages:2, tr:1.4142, src:'متون طالب العلم — المستوى الثاني' },
+  shurut:{ url:'/books/m/shurut.pdf', pages:38, r:1.4118, tpdf:'/books/m/u_shurut_text.pdf?v=3', tpages:9, tr:1.4142, src:'متون طالب العلم — المستوى الثالث' },
+  tawhid:{ url:'/books/m/tawhid.pdf', pages:171, r:1.4118, tpdf:'/books/m/tawhid_text.pdf?v=1', tpages:47, tr:1.4142, src:'متون طالب العلم — المستوى الثالث' },
+  umdah:{ url:'/books/m/umdah.pdf', pages:252, r:1.4118, tpdf:'/books/m/umdah_text.pdf?v=6', tpages:77, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' },
+  bayquniyya:{ url:'/books/m/bayquniyya.pdf', pages:18, r:1.4118, tpdf:'/books/m/u_bayquniyya_text.pdf?v=5', tpages:3, tr:1.4142, src:'متون طالب العلم — المستوى الرابع' },
+  tayyiat:{ url:'/books/m/tayyiat.pdf', pages:28, r:1.4118, src:'متون طالب العلم — المستوى الرابع', tpdf:'/books/m/u_tayyiat_text.pdf?v=4', tpages:7, tr:1.4142 },
+  ajurrumiyya:{ url:'/books/m/ajurrumiyya.pdf', pages:53, r:1.4118, tpdf:'/books/m/u_ajurrumiyya_text.pdf?v=3', tpages:14, tr:1.4142, src:'متون طالب العلم — المستوى الرابع' },
+  wasitiyya:{ url:'/books/m/wasitiyya4.pdf', pages:103, r:1.4118, tpdf:'/books/m/u_wasitiyya_text.pdf?v=3', tpages:24, tr:1.4142, src:'متون طالب العلم — المستوى الرابع' },
+  waraqat_maton:{ url:'/books/m/waraqat.pdf', pages:48, r:1.4118, tpdf:'/books/m/waraqat_maton_text.pdf?v=2', tpages:8, tr:1.4142, src:'متون طالب العلم — المستوى الخامس' },
+  unwan:{ url:'/books/m/unwan.pdf', pages:20, r:1.4118, tpdf:'/books/m/unwan_text.pdf?v=4', tpages:4, tr:1.4142, src:'متون طالب العلم — المستوى الخامس' },
+  rahabiyya:{ url:'/books/m/rahabiyya.pdf', pages:54, r:1.4118, src:'متون طالب العلم — المستوى الخامس' , tpdf:'/books/m/u_rahabiyya_text.pdf?v=7', tpages:13, tr:1.4142 },
+  tahawiyya:{ url:'/books/m/tahawiyya.pdf', pages:52, r:1.4118, tpdf:'/books/m/u_tahawiyya_text.pdf?v=3', tpages:9, tr:1.4142, src:'متون طالب العلم — المستوى الخامس' },
+  mukhtasar:{ url:'/books/m/mukhtasar.pdf', pages:130, r:1.4118, src:'متون طالب العلم — المستوى الأول', tpdf:'/books/m/u_mukhtasar_text.pdf?v=2', tpages:16, tr:1.4142 , parts:['/books/m/mukhtasar_c1.pdf?v=1','/books/m/mukhtasar_c2.pdf?v=1','/books/m/mukhtasar_c3.pdf?v=1','/books/m/mukhtasar_c4.pdf?v=1']},
+  lamiyya:{ url:'/books/m/lamiyya.pdf', pages:48, r:1.4118, tpdf:'/books/m/u_lamiyya_text.pdf?v=5', tpages:8, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/lamiyya_c1.pdf?v=1','/books/m/lamiyya_c2.pdf?v=1','/books/m/lamiyya_c3.pdf?v=1']},
+  alfiya_iraqi:{ url:'/books/m/alfiya_iraqi.pdf', pages:148, r:1.4118, tpdf:'/books/m/alfiya_iraqi_text.pdf?v=5', tpages:59, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/alfiya_iraqi_c1.pdf?v=1','/books/m/alfiya_iraqi_c2.pdf?v=1','/books/m/alfiya_iraqi_c3.pdf?v=1','/books/m/alfiya_iraqi_c4.pdf?v=1']},
+  alfiya_suyuti:{ url:'/books/m/alfiya_suyuti.pdf', pages:164, r:1.4118, tpdf:'/books/m/alfiya_suyuti_text.pdf?v=2', tpages:57, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/alfiya_suyuti_c1.pdf?v=1','/books/m/alfiya_suyuti_c2.pdf?v=1','/books/m/alfiya_suyuti_c3.pdf?v=1','/books/m/alfiya_suyuti_c4.pdf?v=1','/books/m/alfiya_suyuti_c5.pdf?v=1']},
+  muharrar:{ url:'/books/m/muharrar.pdf', pages:492, r:1.4106, tpdf:'/books/m/muharrar_text.pdf?v=8', tpages:235, tr:1.4142, src:'متون طالب العلم — المتون الإضافية' , parts:['/books/m/muharrar_c1.pdf?v=1','/books/m/muharrar_c2.pdf?v=1','/books/m/muharrar_c3.pdf?v=1','/books/m/muharrar_c4.pdf?v=1','/books/m/muharrar_c5.pdf?v=1','/books/m/muharrar_c6.pdf?v=1','/books/m/muharrar_c7.pdf?v=1','/books/m/muharrar_c8.pdf?v=1','/books/m/muharrar_c9.pdf?v=1','/books/m/muharrar_c10.pdf?v=1','/books/m/muharrar_c11.pdf?v=1','/books/m/muharrar_c12.pdf?v=1','/books/m/muharrar_c13.pdf?v=1']},
+  /* التجويد والقراءات — سكانات الطبعات المعتمدة */
+  shatibiyya:{ url:'/books/m/w_shatibiyya2.pdf?v=2',pages:114, r:1.5,    tpdf:'/books/m/w_shatibiyya_text.pdf?v=6', tpages:67, tr:1.4142, src:'التجويد والقراءات — حرز الأماني، ط الحلبي ١٣٥٦هـ' , parts:['/books/m/w_shatibiyya2_c1.pdf?v=1','/books/m/w_shatibiyya2_c2.pdf?v=1','/books/m/w_shatibiyya2_c3.pdf?v=1','/books/m/w_shatibiyya2_c4.pdf?v=1','/books/m/w_shatibiyya2_c5.pdf?v=1']},
+  durra:     { url:'/books/m/w_durra4.pdf?v=2',     pages:67,  r:1.4974, tpdf:'/books/m/w_durra_text.pdf?v=7', tpages:18, tr:1.4142, src:'دار السلام — القاهرة' , parts:['/books/m/w_durra4_c1.pdf?v=1','/books/m/w_durra4_c2.pdf?v=1','/books/m/w_durra4_c3.pdf?v=1']},
+  tayyiba:   { url:'/books/m/w_tayyiba.pdf',    pages:111, r:1.4563, src:'التجويد والقراءات — طيبة النشر، ط الهدى ١٤١٤هـ', tpdf:'/books/m/u_tayyiba_text.pdf?v=6', tpages:57, tr:1.4142 , parts:['/books/m/w_tayyiba_c1.pdf?v=1','/books/m/w_tayyiba_c2.pdf?v=1','/books/m/w_tayyiba_c3.pdf?v=1','/books/m/w_tayyiba_c4.pdf?v=1']},
+  salsabil:  { url:'/books/m/w_salsabil.pdf',   pages:169, r:1.6115, tpdf:'/books/m/w_salsabil_text.pdf?v=4', tpages:17, tr:1.4142, src:'التجويد والقراءات — السلسبيل الشافي، دار الزمان ١٤٢٤هـ' , parts:['/books/m/w_salsabil_c1.pdf?v=1','/books/m/w_salsabil_c2.pdf?v=1','/books/m/w_salsabil_c3.pdf?v=1','/books/m/w_salsabil_c4.pdf?v=1','/books/m/w_salsabil_c5.pdf?v=1']},
+  khaqaniyya:{ url:'/books/m/w_khaqaniyya.pdf', pages:86,  r:1.4858, tpdf:'/books/m/u_khaqaniyya_text.pdf?v=8', tpages:8, tr:1.4142, src:'التجويد والقراءات — الخاقانية مع نونية السخاوي، ط قاري ١٤٠٢هـ' },
+  naat:      { url:'/books/m/w_naat2.pdf',      pages:55,  r:1.4126, src:'التجويد والقراءات — نعت الدرجات، صالح العصيمي، ط١ ١٤٣٠هـ، الجمعية العلمية السعودية للقرآن الكريم، الرياض' , tpdf:'/books/m/u_naat_text.pdf?v=6', tpages:10, tr:1.4142 },
+  hidaya:    { url:'/books/m/w_hidaya.pdf',     pages:192, r:1.4224, tpdf:'/books/m/w_hidaya_text.pdf?v=3', tpages:37, tr:1.4142, src:'التجويد والقراءات — هداية المرتاب، مركز جمعة الماجد ١٤١٦هـ' , parts:['/books/m/w_hidaya_c1.pdf?v=1','/books/m/w_hidaya_c2.pdf?v=1','/books/m/w_hidaya_c3.pdf?v=1','/books/m/w_hidaya_c4.pdf?v=1','/books/m/w_hidaya_c5.pdf?v=1']},
+  /* العقيدة والفقه — سكانات مطبوعة */
+  nooniyya:  { url:'/books/m/aq_nooniyya.pdf',    pages:56,  r:1.548,  tpdf:'/books/m/aq_nooniyya_text.pdf?v=3', tpages:37, tr:1.4142, src:'العقيدة — نونية القحطاني' },
+  safariniyya:{ url:'/books/m/aq_safariniyya.pdf',pages:104, r:1.479, tpdf:'/books/m/aq_safariniyya_text.pdf?v=6', tpages:14, tr:1.4142,  src:'العقيدة — السفارينية' },
+  jawhara:   { url:'/books/m/aq_jawhara.pdf',   pages:392, r:1.5592, src:'العقيدة — الجوهرة الفريدة للحكمي، تحقيق مريم طاهر مدخلي، دار الشريف ١٤٢٥هـ (سكان)', tpdf:'/books/m/aq_jawhara_text.pdf?v=16', tpages:18, tr:1.4142 , parts:['/books/m/aq_jawhara_c1.pdf?v=1','/books/m/aq_jawhara_c2.pdf?v=1','/books/m/aq_jawhara_c3.pdf?v=1','/books/m/aq_jawhara_c4.pdf?v=1','/books/m/aq_jawhara_c5.pdf?v=1','/books/m/aq_jawhara_c6.pdf?v=1','/books/m/aq_jawhara_c7.pdf?v=1','/books/m/aq_jawhara_c8.pdf?v=1','/books/m/aq_jawhara_c9.pdf?v=1','/books/m/aq_jawhara_c10.pdf?v=1']},
+  safina:    { url:'/books/m/f_safina.pdf',       pages:78,  r:1.543, tpdf:'/books/m/u_safina_text.pdf?v=3', tpages:24, tr:1.4142,  src:'الفقه — سفينة النجاة' },
+  abushuja:  { url:'/books/m/f_abushuja.pdf',     pages:48,  r:1.620, tpdf:'/books/m/u_abushuja_text.pdf?v=3', tpages:29, tr:1.4142,  src:'الفقه — متن أبي شجاع (الغاية والتقريب)' },
+  bidaya:    { url:'/books/m/f_bidaya.pdf',       pages:96,  r:1.600,  tr:1.4142, src:'الفقه — بداية العابد وكفاية الزاهد' },
+  zabad:     { url:'/books/m/f_zabad.pdf',        pages:132, r:1.5200, src:'الفقه — متن الزبد في الفقه الشافعي لابن رسلان، مكتبة الثقافة بمكة ١٤٠٤هـ، سكان ٣٠٠dpi' , tpdf:'/books/m/u_zabad_text.pdf?v=7', tpages:62, tr:1.4142 },
+  umdahfiqh: { url:'/books/m/f_umdah.pdf',        pages:176, r:1.4264, tpdf:'/books/m/f_umdahfiqh_text.pdf?v=7', tpages:89, tr:1.4142, src:'الفقه — العمدة في الفقه لابن قدامة' , parts:['/books/m/f_umdah_c1.pdf?v=1','/books/m/f_umdah_c2.pdf?v=1','/books/m/f_umdah_c3.pdf?v=1','/books/m/f_umdah_c4.pdf?v=1','/books/m/f_umdah_c5.pdf?v=1']},
+  akhsar:    { url:'/books/m/f_akhsar.pdf',       pages:280, r:1.5621, tpdf:'/books/m/f_akhsar_text.pdf?v=2', tpages:77, tr:1.4142, src:'الفقه — أخصر المختصرات' , parts:['/books/m/f_akhsar_c1.pdf?v=1','/books/m/f_akhsar_c2.pdf?v=1','/books/m/f_akhsar_c3.pdf?v=1','/books/m/f_akhsar_c4.pdf?v=1','/books/m/f_akhsar_c5.pdf?v=1','/books/m/f_akhsar_c6.pdf?v=1','/books/m/f_akhsar_c7.pdf?v=1']},
+  dalil:     { url:'/books/m/f_dalil.pdf',        pages:396, r:1.4742, tpdf:'/books/m/f_dalil_text.pdf?v=21', tpages:192, tr:1.4142, src:'الفقه — دليل الطالب لنيل المطالب' , parts:['/books/m/f_dalil_c1.pdf?v=1','/books/m/f_dalil_c2.pdf?v=1','/books/m/f_dalil_c3.pdf?v=1','/books/m/f_dalil_c4.pdf?v=1','/books/m/f_dalil_c5.pdf?v=1','/books/m/f_dalil_c6.pdf?v=1','/books/m/f_dalil_c7.pdf?v=1','/books/m/f_dalil_c8.pdf?v=1','/books/m/f_dalil_c9.pdf?v=1','/books/m/f_dalil_c10.pdf?v=1']},
+  murshid:   { url:'/books/m/f_murshid_scan.pdf?v=2', pages:32,  r:1.4872, src:'الفقه — المرشد المعين لابن عاشر (سكان الطبعة)', tpdf:'/books/m/f_murshid.pdf?v=3', tpages:22, tr:1.4143 , parts:['/books/m/f_murshid_scan_c1.pdf?v=1','/books/m/f_murshid_scan_c2.pdf?v=1','/books/m/f_murshid_scan_c3.pdf?v=1']},
+  alamat:    { url:'/books/m/aq_alamat.pdf',      pages:144, r:1.5, tpdf:'/books/m/aq_alamat_text.pdf?v=3', tpages:137, tr:1.4142,    src:'العقيدة — أعلام السنة المنشورة' , parts:['/books/m/aq_alamat_c1.pdf?v=1','/books/m/aq_alamat_c2.pdf?v=1','/books/m/aq_alamat_c3.pdf?v=1','/books/m/aq_alamat_c4.pdf?v=1']},
+  qayrawan:  { url:'/books/m/aq_qayrawaniyya.pdf',pages:70,  r:1.5, tpdf:'/books/m/u_qayrawaniyya_text.pdf?v=4', tpages:10, tr:1.4142,    src:'العقيدة — مقدمة الرسالة لابن أبي زيد القيرواني' , parts:['/books/m/aq_qayrawaniyya_c1.pdf?v=1','/books/m/aq_qayrawaniyya_c2.pdf?v=1','/books/m/aq_qayrawaniyya_c3.pdf?v=1','/books/m/aq_qayrawaniyya_c4.pdf?v=1']},
+  akhdari:   { url:'/books/m/f_akhdari.pdf',      pages:24,  r:1.5,    src:'الفقه — متن الأخضري', tpdf:'/books/m/f_akhdari_text.pdf?v=2', tpages:11, tr:1.4142 , parts:['/books/m/f_akhdari_c1.pdf?v=1','/books/m/f_akhdari_c2.pdf?v=1']},
+  haiya:     { url:'/books/m/aq_haiya.pdf',       pages:28,  r:1.4458, src:'العقيدة — المنظومة الحائية، نسخة الحفظ، تحقيق عبد المحسن القاسم', tpdf:'/books/m/aq_haiya_text.pdf?v=3', tpages:3, tr:1.4142 , parts:['/books/m/aq_haiya_c1.pdf?v=1','/books/m/aq_haiya_c2.pdf?v=1','/books/m/aq_haiya_c3.pdf?v=1']},
+  raziayn:   { url:'/books/m/aq_raziayn.pdf',   pages:8,   r:1.4426, src:'العقيدة — عقيدة الرازيين (سكان)', tpdf:'/books/m/aq_raziayn_text.pdf?v=2', tpages:13, tr:1.4142 },
+  lumaa:     { url:'/books/m/aq_lumaa.pdf',       pages:22,  r:1.4426, src:'العقيدة — لمعة الاعتقاد لابن قدامة (سكان)', tpdf:'/books/m/aq_lumaa_text.pdf?v=2', tpages:17, tr:1.4142 },
+  lam_m:     { url:'/books/m/aq_lamiyya.pdf',   pages:7,   r:1.4426, src:'العقيدة — القصيدة اللامية المنسوبة لابن تيمية (سكان)', tpdf:'/books/m/aq_lamiyya_text.pdf?v=5', tpages:2, tr:1.4142 },
+  taiyya:    { url:'/books/m/aq_taiyya.pdf',      pages:7,   r:1.4446, tpdf:'/books/m/aq_taaiyya_text.pdf?v=8', tpages:8, tr:1.4142, src:'العقيدة — القصيدة التائية في القدر، كاملة من البيت ١ إلى ١١٥' },
+  kanz:      { url:'/books/m/f_kanz.pdf',         pages:726, r:1.5276, tpdf:'/books/m/f_kanz_text.pdf?v=1', tpages:281, tr:1.4142, src:'الفقه — كنز الدقائق للنسفي' , parts:['/books/m/f_kanz_c1.pdf?v=1','/books/m/f_kanz_c2.pdf?v=1','/books/m/f_kanz_c3.pdf?v=1','/books/m/f_kanz_c4.pdf?v=1','/books/m/f_kanz_c5.pdf?v=1','/books/m/f_kanz_c6.pdf?v=1','/books/m/f_kanz_c7.pdf?v=1','/books/m/f_kanz_c8.pdf?v=1','/books/m/f_kanz_c9.pdf?v=1','/books/m/f_kanz_c10.pdf?v=1','/books/m/f_kanz_c11.pdf?v=1','/books/m/f_kanz_c12.pdf?v=1','/books/m/f_kanz_c13.pdf?v=1','/books/m/f_kanz_c14.pdf?v=1','/books/m/f_kanz_c15.pdf?v=1','/books/m/f_kanz_c16.pdf?v=1','/books/m/f_kanz_c17.pdf?v=1','/books/m/f_kanz_c18.pdf?v=1','/books/m/f_kanz_c19.pdf?v=1']},
+  raiya:     { url:'/books/m/aq_raiya.pdf',     pages:8,   r:1.4426, src:'العقيدة — المنظومة الرائية في السنة للزنجاني (سكان)', tpdf:'/books/m/aq_raiya_text.pdf?v=7', tpages:3, tr:1.4142 },
+  shashi:    { url:'/books/m/u_shashi.pdf',    pages:305, r:1.4151, src:'أصول الفقه — أصول الشاشي لنظام الدين الشاشي (ت ٣٤٤هـ)، تحقيق محمد أكرم الندوي، دار الغرب الإسلامي، بيروت، ط.١ ٢٠٠٠', tpdf:'/books/m/u_shashi_text.pdf?v=29', tpages:61, tr:1.4142 , parts:['/books/m/u_shashi_c1.pdf?v=1','/books/m/u_shashi_c2.pdf?v=1','/books/m/u_shashi_c3.pdf?v=1','/books/m/u_shashi_c4.pdf?v=1','/books/m/u_shashi_c5.pdf?v=1','/books/m/u_shashi_c6.pdf?v=1','/books/m/u_shashi_c7.pdf?v=1','/books/m/u_shashi_c8.pdf?v=1']},
+  manar:     { url:'/books/m/u_manar.pdf',     pages:21,  r:1.4151, src:'أصول الفقه — مختصر متن المنار لابن حبيب الحلبي (ت ٧٧٩هـ) (سكان)', tpdf:'/books/m/u_manar_text.pdf?v=2', tpages:13, tr:1.4142 , parts:['/books/m/u_manar_c1.pdf?v=1','/books/m/u_manar_c2.pdf?v=1']},
+  maasul:    { url:'/books/m/u_maasul.pdf?v=2',    pages:11,  r:1.4151, src:'أصول الفقه المالكي — النظم المعسول في تعليم الأصول لعامر بهجت (نسخة مصفوفة)', tpdf:'/books/m/u_maasul_text.pdf?v=6', tpages:6, tr:1.4142 },
+  maraqi:    { url:'/books/m/u_maraqi.pdf?v=2',    pages:125, r:1.4094, src:'أصول الفقه المالكي — مراقي السعود للشنقيطي (ت ١٢٣٣هـ)، الطبعة الأولى ١٤٢٦هـ (سكان)', tpdf:'/books/m/u_maraqi_text.pdf?v=9', tpages:56, tr:1.4142 , parts:['/books/m/u_maraqi_c1.pdf?v=1','/books/m/u_maraqi_c2.pdf?v=1','/books/m/u_maraqi_c3.pdf?v=1','/books/m/u_maraqi_c4.pdf?v=1','/books/m/u_maraqi_c5.pdf?v=1','/books/m/u_maraqi_c6.pdf?v=1','/books/m/u_maraqi_c7.pdf?v=1','/books/m/u_maraqi_c8.pdf?v=1','/books/m/u_maraqi_c9.pdf?v=1']},
+  murtaka:   { url:'/books/m/u_murtaka.pdf?v=2',   pages:58,  r:1.5794, src:'أصول الفقه المالكي — مرتقى الوصول إلى علم الأصول لابن عاصم الغرناطي (ت ٨٢٩هـ)، متن مرقّم من ١ إلى ٨٤٩ (سكان ٥٨ صفحة من شرح المحسي)', tpdf:'/books/m/u_murtaka_text.pdf?v=10', tpages:45, tr:1.4142 },
+  hajib:     { url:'/books/m/u_hajib.pdf?v=2',     pages:251,  r:1.4851, src:'أصول الفقه المالكي — مختصر المنتهى الأصولي لابن الحاجب (ت ٦٤٦هـ)، مطبعة كردستان العامة القاهرة ١٣٢٦هـ (٢٥١ صفحة)', tpdf:'/books/m/u_hajib_text.pdf?v=4', tpages:101, tr:1.4142 , parts:['/books/m/u_hajib_c1.pdf?v=1','/books/m/u_hajib_c2.pdf?v=1','/books/m/u_hajib_c3.pdf?v=1','/books/m/u_hajib_c4.pdf?v=1','/books/m/u_hajib_c5.pdf?v=1','/books/m/u_hajib_c6.pdf?v=1','/books/m/u_hajib_c7.pdf?v=1']},
+  nzm_malik: { url:'/books/m/u_nzm_malik.pdf?v=2', pages:6,   r:1.4151, src:'أصول الفقه المالكي — نظم أصول مذهب الإمام مالك لابن أبي كف (نسخة مصفوفة)', tpdf:'/books/m/u_nzm_malik_text.pdf?v=5', tpages:3, tr:1.4142 },
+  saghir:    { url:'/books/m/u_saghir.pdf',    pages:7,   r:1.4143, src:'أصول الفقه الحنبلي — النظم الصغير من مختصر التحرير، نظم عامر بهجت (٩٠ بيتًا)', tpdf:'/books/m/u_saghir_text.pdf?v=6', tpages:6, tr:1.4142 },
+  waraqat233:{ url:'/books/m/u_waraqat233.pdf',pages:16,  r:1.4143, src:'أصول الفقه الحنبلي — متون أصول الفقه: نظم الورقات للعمريطي (٢١٠) مع زيادات عامر بهجت، ٢٣٣ بيتًا', tpdf:'/books/m/u_waraqat233_text.pdf?v=7', tpages:15, tr:1.4142 },
+  bidayat:   { url:'/books/m/u_bidayat.pdf',   pages:28,  r:1.4143, src:'أصول الفقه الحنبلي — بداية المأمول من علم الأصول للشيخ سعيد المري (٢٧٢ بيتًا)', tpdf:'/books/m/u_bidayat_text.pdf?v=4', tpages:17, tr:1.4142 },
+  tahrir:    { url:'/books/m/u_tahrir.pdf',    pages:309, r:1.5477, src:'أصول الفقه الحنبلي — مختصر التحرير لابن النجار (ت ٩٧٢هـ)، ط.١ الكويت ١٤٣٨هـ/٢٠١٨م، تحقيق د. عبد الرحمن المطيري (٣٠٩ صفحة)', tpdf:'/books/m/u_tahrir_text.pdf?v=2', tpages:51, tr:1.4142 , parts:['/books/m/u_tahrir_c1.pdf?v=1','/books/m/u_tahrir_c2.pdf?v=1','/books/m/u_tahrir_c3.pdf?v=1','/books/m/u_tahrir_c4.pdf?v=1','/books/m/u_tahrir_c5.pdf?v=1','/books/m/u_tahrir_c6.pdf?v=1','/books/m/u_tahrir_c7.pdf?v=1','/books/m/u_tahrir_c8.pdf?v=1']},
+  bulghat:   { url:'/books/m/u_bulghat.pdf',   pages:161, r:1.4604, src:'أصول الفقه الحنبلي — بلغة الوصول للكناني، طبعة أسفار (١٦١ صفحة، كاملة)', tpdf:'/books/m/u_bulghat_text.pdf?v=3', tpages:46, tr:1.4142 },
+  rasm:      { url:'/books/m/u_rasm.pdf',      pages:10,  r:1.4143, src:'أصول الفقه الحنبلي — رسم المفتي الحنبلي، نظم عامر بهجت (٨٥ بيتًا)', tpdf:'/books/m/u_rasm_text.pdf?v=5', tpages:6, tr:1.4142 },
+  kawkab:    { url:'/books/m/u_kawkab.pdf',    pages:662, r:1.3936, src:'أصول الفقه الشافعي — الكوكب الساطع نظم جمع الجوامع للسيوطي، طبعة محمد الإتيوبي ١٩٩٨ (سكان)', tpdf:'/books/m/u_kawkab_text.pdf?v=3', tpages:85, tr:1.4142 , parts:['/books/m/u_kawkab_c1.pdf?v=1','/books/m/u_kawkab_c2.pdf?v=1','/books/m/u_kawkab_c3.pdf?v=1','/books/m/u_kawkab_c4.pdf?v=1','/books/m/u_kawkab_c5.pdf?v=1','/books/m/u_kawkab_c6.pdf?v=1','/books/m/u_kawkab_c7.pdf?v=1','/books/m/u_kawkab_c8.pdf?v=1','/books/m/u_kawkab_c9.pdf?v=1','/books/m/u_kawkab_c10.pdf?v=1','/books/m/u_kawkab_c11.pdf?v=1','/books/m/u_kawkab_c12.pdf?v=1','/books/m/u_kawkab_c13.pdf?v=1','/books/m/u_kawkab_c14.pdf?v=1','/books/m/u_kawkab_c15.pdf?v=1','/books/m/u_kawkab_c16.pdf?v=1','/books/m/u_kawkab_c17.pdf?v=1']},
+  tashil:    { url:'/books/m/u_tashil.pdf',    pages:26,  r:1.4143, src:'أصول الفقه الشافعي — تسهيل الطرقات في نظم الورقات للعمريطي (نسخة مصفوفة IslamHouse)', tpdf:'/books/m/u_tashil_text.pdf?v=7', tpages:13, tr:1.4142 },
+  lubb:      { url:'/books/m/u_lubb.pdf',      pages:108, r:1.4188, src:'أصول الفقه الشافعي — لب الأصول لزكريا الأنصاري (نسخة مصفوفة A5)', tpdf:'/books/m/u_lubb_text.pdf?v=5', tpages:36, tr:1.4142 },
+  waraqat:   { url:'/books/m/u_waraqat.pdf',   pages:46,  r:1.4284, src:'أصول الفقه الشافعي — الورقات للجوبني، تحقيق السويفي (سكان، وفي آخره صورة مخطوط)', tpdf:'/books/m/u_waraqat_text.pdf?v=5', tpages:7, tr:1.4142 },
+  luma:      { url:'/books/m/u_luma.pdf',      pages:360, r:1.4859, src:'أصول الفقه الشافعي — اللمع للشيرازي، تحقيق الحسني (سكان)', tpdf:'/books/m/u_luma_text.pdf?v=2', tpages:147, tr:1.4142 , parts:['/books/m/u_luma_c1.pdf?v=1','/books/m/u_luma_c2.pdf?v=1','/books/m/u_luma_c3.pdf?v=1','/books/m/u_luma_c4.pdf?v=1','/books/m/u_luma_c5.pdf?v=1','/books/m/u_luma_c6.pdf?v=1','/books/m/u_luma_c7.pdf?v=1','/books/m/u_luma_c8.pdf?v=1','/books/m/u_luma_c9.pdf?v=1']},
+  nazm_murtab: { url:'/books/m/u_nazm_murtab.pdf', pages:8, r:1.4145, src:'أصول الفقه الشافعي — النظم المرتب في أصول الفقه (على أصول الشافعية)، نظم عامر بهجت، نسخة المؤلف المنسّقة سبتمبر ٢٠٢٤', tpdf:'/books/m/u_nazm_murtab_text.pdf?v=3', tpages:5, tr:1.4142 },
+  manh:      { url:'/books/m/u_manh.pdf',      pages:34,  r:1.4118, src:'أصول الفقه الشافعي — منح الفعال في نظم ورقات أبي المعالي للكنتي الشنقيطي (ت ١٢٤٤هـ)', tpdf:'/books/m/u_manh_text.pdf?v=3', tpages:14, tr:1.4142 },
+  jawami:    { url:'/books/m/u_jawami.pdf',    pages:142, r:1.4687, src:'أصول الفقه الشافعي — جمع الجوامع للسبكي (ت ٧٧١هـ)، دار الكتب العلمية ط.٢ ١٤٢٤هـ، ت عبد المنعم خليل إبراهيم (١٤٢ صفحة)', tpdf:'/books/m/u_jawami_text.pdf?v=19', tpages:47, tr:1.4142 , parts:['/books/m/u_jawami_c1.pdf?v=1','/books/m/u_jawami_c2.pdf?v=1','/books/m/u_jawami_c3.pdf?v=1','/books/m/u_jawami_c4.pdf?v=1']},
+  sullam:    { url:'/books/m/aq_sullam.pdf',      pages:19,  r:1.4426, tpdf:'/books/m/aq_sullam_text.pdf?v=4', tpages:18, tr:1.4142, src:'العقيدة — سلم الوصول للحكمي' },
+  riyad:     { url:'/books/m/w_riyad1.pdf',     pages:607, r:1.5171, src:'دار المنهاج — جدة، ٦٠٧ صفحة',
+               tpdf:'/books/m/w_riyad_text.pdf?v=10', tpages:427, tr:1.4142 , parts:['/books/m/w_riyad1.pdf?v=1','/books/m/w_riyad2.pdf?v=1']},
+  kafiya:    { url:'/books/m/aq_kafiya.pdf',      pages:317, r:1.5,    tpdf:'/books/m/u_kafiya_text.pdf?v=3', tpages:338, tr:1.4142, src:'العقيدة — الكافية الشافية لابن القيم، دار التدمرية ١٤٣٨هـ' , parts:['/books/m/aq_kafiya_c1.pdf?v=1','/books/m/aq_kafiya_c2.pdf?v=1','/books/m/aq_kafiya_c3.pdf?v=1','/books/m/aq_kafiya_c4.pdf?v=1','/books/m/aq_kafiya_c5.pdf?v=1','/books/m/aq_kafiya_c6.pdf?v=1','/books/m/aq_kafiya_c7.pdf?v=1','/books/m/aq_kafiya_c8.pdf?v=1']},
+  ura:       { url:'/books/m/aq_ura.pdf',          pages:18,  r:1.4142, src:'العقيدة — عرى الإيمان وذرى الجنان، نسخة مطبوعة من موقع المؤلف', tpdf:'/books/m/aq_ura_text.pdf?v=5', tpages:19, tr:1.4142 },
+  milh:      { url:'/books/m/f_milh.pdf',          pages:199, r:1.2941, tpdf:'/books/m/u_milh_text.pdf?v=19', tpages:187, tr:1.4142, src:'الفقه — ملح الناد في نظم الزاد، نسخة مطبوعة من موقع المؤلف' , parts:['/books/m/f_milh_c1.pdf?v=1','/books/m/f_milh_c2.pdf?v=1','/books/m/f_milh_c3.pdf?v=1','/books/m/f_milh_c4.pdf?v=1','/books/m/f_milh_c5.pdf?v=1','/books/m/f_milh_c6.pdf?v=1','/books/m/f_milh_c7.pdf?v=1','/books/m/f_milh_c8.pdf?v=1','/books/m/f_milh_c9.pdf?v=1','/books/m/f_milh_c10.pdf?v=1','/books/m/f_milh_c11.pdf?v=1','/books/m/f_milh_c12.pdf?v=1','/books/m/f_milh_c13.pdf?v=1','/books/m/f_milh_c14.pdf?v=1','/books/m/f_milh_c15.pdf?v=1','/books/m/f_milh_c16.pdf?v=1','/books/m/f_milh_c17.pdf?v=1']},
+  ashal:     { url:'/books/m/f_ashal.pdf?v=3',         pages:539, r:1.1315, tpdf:'/books/m/u_ashal_text.pdf?v=8', tpages:73, tr:1.4142, src:'الفقه — أسهل المسالك مع سراج السالك (المتن والشرح)، سكان ٢٠٠dpi' , parts:['/books/m/f_ashal_c1.pdf?v=1','/books/m/f_ashal_c2.pdf?v=1','/books/m/f_ashal_c3.pdf?v=1','/books/m/f_ashal_c4.pdf?v=1','/books/m/f_ashal_c5.pdf?v=1','/books/m/f_ashal_c6.pdf?v=1','/books/m/f_ashal_c7.pdf?v=1','/books/m/f_ashal_c8.pdf?v=1','/books/m/f_ashal_c9.pdf?v=1','/books/m/f_ashal_c10.pdf?v=1','/books/m/f_ashal_c11.pdf?v=1','/books/m/f_ashal_c12.pdf?v=1','/books/m/f_ashal_c13.pdf?v=1','/books/m/f_ashal_c14.pdf?v=1']},
+  sabaik:    { url:'/books/m/h_sabaik.pdf',        pages:419, r:1.5477, src:'الحديث — سبائك البخاري بشرح الحسيني (المتن والشرح)، سكان', tpdf:'/books/m/u_sabaik_text.pdf?v=8', tpages:70, tr:1.4142 , parts:['/books/m/h_sabaik_c1.pdf?v=1','/books/m/h_sabaik_c2.pdf?v=1','/books/m/h_sabaik_c3.pdf?v=1','/books/m/h_sabaik_c4.pdf?v=1','/books/m/h_sabaik_c5.pdf?v=1','/books/m/h_sabaik_c6.pdf?v=1','/books/m/h_sabaik_c7.pdf?v=1','/books/m/h_sabaik_c8.pdf?v=1','/books/m/h_sabaik_c9.pdf?v=1','/books/m/h_sabaik_c10.pdf?v=1','/books/m/h_sabaik_c11.pdf?v=1','/books/m/h_sabaik_c12.pdf?v=1']},
+  tawhid_iman:{ url:'/books/m/aq_tawhid_iman.pdf',  pages:2,   r:1.4142, tpdf:'/books/m/aq_tawhid_iman_text.pdf?v=3', tpages:3, tr:1.4142, src:'العقيدة — منظومة التوحيد والإيمان، إبرازة عامر بهجت الثانية ١٤٤١هـ' },
+  mala:      { url:'/books/m/f_mala.pdf',          pages:586, r:1.4200, tpdf:'/books/m/u_mala_text.pdf?v=15', tpages:296, tr:1.4142, src:'الفقه — ما لا يسع الحنبلي جهله ضمن معالم المذهب الحنبلي لدياب بن سعد آل حميد الغامدي، سكان واضح' , parts:['/books/m/f_mala_c1.pdf?v=1','/books/m/f_mala_c2.pdf?v=1','/books/m/f_mala_c3.pdf?v=1','/books/m/f_mala_c4.pdf?v=1','/books/m/f_mala_c5.pdf?v=1','/books/m/f_mala_c6.pdf?v=1','/books/m/f_mala_c7.pdf?v=1','/books/m/f_mala_c8.pdf?v=1','/books/m/f_mala_c9.pdf?v=1','/books/m/f_mala_c10.pdf?v=1','/books/m/f_mala_c11.pdf?v=1','/books/m/f_mala_c12.pdf?v=1','/books/m/f_mala_c13.pdf?v=1','/books/m/f_mala_c14.pdf?v=1','/books/m/f_mala_c15.pdf?v=1']},
+  kifaya:    { url:'/books/m/f_kifaya.pdf',        pages:323, r:1.4144, tpdf:'/books/m/u_kifaya_text.pdf?v=1', tpages:10, tr:1.4142, src:'الفقه — كفاية الغلام ضمن نيل المرام بشرحه، سكان ٦٠٠dpi' , parts:['/books/m/f_kifaya_c1.pdf?v=1','/books/m/f_kifaya_c2.pdf?v=1','/books/m/f_kifaya_c3.pdf?v=1','/books/m/f_kifaya_c4.pdf?v=1','/books/m/f_kifaya_c5.pdf?v=1','/books/m/f_kifaya_c6.pdf?v=1','/books/m/f_kifaya_c7.pdf?v=1','/books/m/f_kifaya_c8.pdf?v=1','/books/m/f_kifaya_c9.pdf?v=1','/books/m/f_kifaya_c10.pdf?v=1','/books/m/f_kifaya_c11.pdf?v=1','/books/m/f_kifaya_c12.pdf?v=1']},
+  jali:      { url:'/books/m/f_jali.pdf',          pages:113, r:1.4142, tpdf:'/books/m/f_jali_text.pdf?v=5', tpages:67, tr:1.4142, src:'الفقه — النظم الجلي في الفقه الحنبلي (نسخة مع الأحمرار مرتبة للحفظ)، أنور الفضفري' , parts:['/books/m/f_jali_c1.pdf?v=1','/books/m/f_jali_c2.pdf?v=1','/books/m/f_jali_c3.pdf?v=1','/books/m/f_jali_c4.pdf?v=1']},
+  bayn:      { url:'/books/m/f_bayn.pdf?v=2',          pages:5,   r:1.4142, tpdf:'/books/m/f_bayn_text.pdf?v=5', tpages:4, tr:1.4142, src:'الفقه — النظم البين في الفقه المتعين لبهجت، نسخة المؤلف، المدينة ١٤٣٩هـ' }
+};
+const PDFURL = { t_tuhfa:'tuhfa', w_tuhfa:'tuhfa', t_jaz:'jaz', w_jaz:'jaz', t_nukhba:'nukhba', t_kashf:'kashf', aq_kashf:'kashf', t_alfiyya:'alfiyya', t_zad:'zad', f_zad:'zad', t_bulugh:'bulugh', h_bulugh:'bulugh', t_adhkar:'adhkar',
+  t_usul3:'usul3', aq_usul3:'usul3', t_qawaid4:'qawaid4', aq_qawaid4:'qawaid4',
+  t_nawaqid:'nawaqid', aq_nawaqid:'nawaqid', t_arbain:'arbain', h_arbain:'arbain', h_rajabiyya:'rajabiyya',
+  h_umdah:'umdah', h_muharrar:'muharrar',
+  aq_wasitiyya:'wasitiyya', aq_tahawiyya:'tahawiyya', f_shurut:'shurut',
+  aq_nuniyya:'nooniyya', aq_saffariniyya:'safariniyya', aq_jawhara:'jawhara',
+  f_safina:'safina', f_abushuja:'abushuja', f_bidaya:'bidaya', f_zubad:'zabad',
+  f_umdah:'umdahfiqh', f_akhsar:'akhsar', f_dalil:'dalil', f_murshid:'murshid',
+  aq_alam:'alamat', aq_qayrawaniyya:'qayrawan', f_akhdari:'akhdari',
+  u_shashi:'shashi', u_manar:'manar', u_kawkab:'kawkab', u_tashil:'tashil', u_lubb:'lubb', u_waraqat:'waraqat', u_luma:'luma', u_manh:'manh', u_nazm_murtab:'nazm_murtab', u_jawami:'jawami', u_saghir:'saghir', u_rasm:'rasm', u_waraqat233:'waraqat233', u_bidayat:'bidayat', u_tahrir:'tahrir', u_bulghat:'bulghat', u_maasul:'maasul', u_maraqi:'maraqi', u_murtaka:'murtaka', u_hajib:'hajib', u_nzm_malik:'nzm_malik',
+  aq_haiyya:'haiya', aq_raazin:'raziayn', aq_lum3a:'lumaa', aq_lamiyya:'lam_m', aq_taaiyya:'taiyya', f_kanz:'kanz',
+  aq_raiyya:'raiya', aq_sullam:'sullam', aq_kafiyya:'kafiya', h_riyad:'riyad',
+  aq_ura:'ura', f_milh:'milh', f_ashal:'ashal', h_sabaik:'sabaik',
+  aq_tawhid_iman:'tawhid_iman', f_mala:'mala',
+  f_kifaya:'kifaya',
+  f_jali:'jali',
+  f_bayn:'bayn',
+  t_shurut:'shurut', t_tawhid:'tawhid', aq_tawhid:'tawhid', t_umdah:'umdah',
+  t_bayquniyya:'bayquniyya', t_tayyiat:'tayyiat', t_ajurrumiyya:'ajurrumiyya', t_wasitiyya:'wasitiyya',
+  t_waraqat:'waraqat_maton', t_unwan:'unwan', t_rahabiyya:'rahabiyya', t_tahawiyya:'tahawiyya',
+  t_adhkarm:'mukhtasar', t_lamiyya:'lamiyya', t_alfiyya_iraqi:'alfiya_iraqi', t_alfiyya_suyuti:'alfiya_suyuti', t_muharrar:'muharrar',
+  w_shatibiyya:'shatibiyya', w_durra:'durra', w_tayyiba:'tayyiba', w_salsabil:'salsabil', w_khaqaniyya:'khaqaniyya', w_naat:'naat', w_hidaya:'hidaya' };
+MATNS.forEach(function(m){
+  m.pages = PAGES[m.id] || [];
+  const bk = BOOKS[PDFURL[m.id]];
+  m.pdf = bk ? bk.url : '';
+  m.pdfCount = bk ? bk.pages : 0;
+  m.pdfParts = bk && bk.parts ? bk.parts : null;
+  m.pdfRatio = bk ? (bk.r || 1.45) : 1.45;
+  m.scanUrl = m.pdf; m.scanCount = m.pdfCount; m.scanParts = m.pdfParts; m.scanRatio = m.pdfRatio;
+  m.textParts = (bk && bk.tparts) ? bk.tparts : null;
+  m.textUrl = (bk && bk.tpdf) ? bk.tpdf : '';
+  m.txtUrl = (bk && bk.tpdf) ? '/books/t/'+m.id+'.txt' : '';
+  if(m.txtUrl){ const _B=(document.querySelector('meta[name=app-build]')||{}).content||'';
+    if(_B) m.txtUrl += (m.txtUrl.indexOf('?')>=0?'&':'?') + 'b=' + encodeURIComponent(_B); }
+  m.textCount = (bk && bk.tpages) ? bk.tpages : 0;
+  m.textRatio = (bk && bk.tr) ? bk.tr : 1.4142;
+});
+
+const LEVELS = [
+  {n:0, t:'المستوى التمهيدي'}, {n:1, t:'المستوى الأول'}, {n:2, t:'المستوى التاني'},
+  {n:3, t:'المستوى التالت'}, {n:4, t:'المستوى الرابع'}, {n:5, t:'المستوى الخامس'},
+  {n:'extra', t:'المتون الإضافية'}
+];
+
+/* نصوص المتون: أبيات كاملة + أبواب المطبوع */
+const TEXTS = {"tuhfa":{"chapters":[{"n":"المقدمة","from":1,"to":5},{"n":"أحكام النون الساكنة والتنوين","from":6,"to":16},{"n":"الميم والنون المشددتين","from":17,"to":17},{"n":"الميم الساكنة","from":18,"to":23},{"n":"لام «أل» ولام الفعل","from":24,"to":29},{"n":"المثلين والمتقاربين والمتجانسين","from":30,"to":34},{"n":"أقسام المد","from":35,"to":57},{"n":"الخاتمة","from":58,"to":61}],"verses":[{"n":1,"h":["يَقُــولُ رَاجِـي رَحمةِ الْغَـفُـورِ","دَوْمـاً سُلَـيْمَانُ هُـوَ الْجَمـْزُورِى"]},{"n":2,"h":["الْحَمْــدُ لِلَّــهِ مُصَـلّـِياً عَـلـى","مُـحَمَـــدٍ وآلِــهِ وَمَـنْ تَـلاَ"]},{"n":3,"h":["وَبَعْـدُ هـذَا النَّـظْـمُ لِلْـمُرِيــدِ","فــي النُـونِ والتَّـنْوِينِ وَالْمُدُودِ"]},{"n":4,"h":["سَــمَّيتُــهُ بِتُحفَـة الأَطْفَالِ","عَـنْ شَيْـخِنَا الْمَيْـهِىِّ ذِي الْكَمالِ"]},{"n":5,"h":["أَرْجُــو بِـه أَنْ يَنْـفَعَ الطُّـلاَّبَـا","وَالأَجْــرَ وَالْقَـبُـولَ وَالثَّـوَابـا"]},{"n":6,"h":["لِلـنُّــونِ إِنْ تَسْـكُنْ وَلِلتّـَنْوِينِ","أَرْبَـعُ أَحْكَـامٍ فَخُـذْ تَبْـيِـيـنِـي"]},{"n":7,"h":["فَـالأَوَّلُ الإظْـهَارُ قَـبْـلَ أَحْـرُفِ","لِلْحَـلْـقِ سِـتٌ رُتِّبَتْ فَلـتَـعْرِفِ"]},{"n":8,"h":["هَمْـزٌ فَـهَـاءٌ ثُـمَّ عَـيْـنٌ حَـاءُ","مُـهْمَلَـتَانِ ثُــمَّ غَيْـنٌ خَــاءُ"]},{"n":9,"h":["والـثّـَانِ إِدْغَـامٌ بِسـتَّةٍ أَتَـتْ","فِـي يَـرْمَـلُـونَ عِنْدَهُمْ قَدْ ثَبَتَتْ"]},{"n":10,"h":["لَـكِنَّهَا قِسْـمَانِ قِسْــمٌ يُـدْغَـمَا","فِـيهِ بِـغُـنّـَةٍ بِيَـنْـمُو عُلِـمَـا"]},{"n":11,"h":["إِلاَّ إِذَا كَـانَـا بِـكــِلْمَـةٍ فَــلاَ","تُـدْغِـمْ كَدُنْـيَا ثُمَّ صِـنْوَانٌ تَـلاَ"]},{"n":12,"h":["وَالثَّـانِ إِدْغَــامٌ بِغَيْــرِ غُـنَّةْ","فـي الـلاَّمِ وَالـرَّا ثُـمَّ كَـرّرَنَّـهْ"]},{"n":13,"h":["وَّالثَـالـثُ الإِقْـلاَبُ عِنْـدَ الْبَـاءِ","مِيــماً بِغُـنَــةٍ مَـعَ الإِخْـفَـاءِ"]},{"n":14,"h":["وَالرَّابِـعُ الإِخْـفَاءُ عِنْـدَ الْفاضِـلِ","مِـنَ الحُـرُوفِ وَاجِـبٌ لِلْفَاضِـلِ"]},{"n":15,"h":["فـي خَمْسَـةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا","فِـي كِلْمِ هذَا البَيْتِ قَـدْ ضَمَّنـْتُـهَا"]},{"n":16,"h":["صِفْ ذَا ثَـنَا كَمْ جَادَ شَخْصٌ قَدْ سمَا","دُمْ طَيّـَباً زِدْ فِي تُـقَىً ضَعْ ظَالِـمَا"]},{"n":17,"h":["وَغُـنَّ مِيـماً ثُـمَّ نُونـاً شُــدِّدَا","وَسَــمِّ كُـلاً حَـرْفَ غُـنَّةٍ بَـدَا"]},{"n":18,"h":["وَالِميـمُ إِنْ تَسْـكُنْ تَجِى قَبْلَ الْهِجَا","لاَ أَلِــفٍ لَيِّــنَةٍ لِــذِى الْحِـجَا"]},{"n":19,"h":["أَحْـكَامُـهَا ثَـلاَثَـةٌ لِمَـنْ ضَبَـطْ","إِخْـفَاءٌ ادْغَـامٌ وَإِظْـهَـارٌ فَقَــطْ"]},{"n":20,"h":["فَـالأَوَّلُ الإِخْـفَـاءُ عِنْـدَ الْبَــاءِ","وَسَـمِّـهِ الشَّفْــوِىَّ لِلْـقُــرَّاءِ"]},{"n":21,"h":["وَالثّـَانِ إِدْغَـامٌ بِمِـثْلِـهَا أَتَـى","وَسَـمِّ إدغـاماً صَـغـِيراً يَا فَـتَى"]},{"n":22,"h":["وَالثـَّالِـثُ الإِظْـهَارُ فِـى الْبَقِيَّـةْ","مِـنْ أَحْـرُفٍ وَسَـمِّـهَا شَفْوِيَّـهْ"]},{"n":23,"h":["وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي","لِقُرْبِهَا وَالِاتِّحَادِ فَاعْرِفِ"]},{"n":24,"h":["لِلاَمِ أَلْ حَـالاَنِ قَـبْـلَ الْأَحْــرُفِ","أُولاَهُــمَا إِظْـهَـارُهَا فَلْتَـعْـرِفِ"]},{"n":25,"h":["قَبْلَ ارْبَـعٍ مَعْ عَشْرَةٍ خُـذْ عِلْمَـهُ","مِنْ إِبْـغِ حَجَّـكَ وَخَـفْ عَقِيـمَـهُ"]},{"n":26,"h":["ثَانِيـهِـمَا إِدْغَـامُـهَا فـى أَرْبَـعِ","وَعَـشْـرَةٍ أَيْـضاً وَرَمْـزَهَا فَـعِ"]},{"n":27,"h":["طِبْ ثُمَّ صِلْ رَحِماً تَفُـزْ ضِفْ ذَا نِعَمْ","دَعْ سُـوءَ ظَنٍ زُرْ شَرِيـفَاً لِلْكَـرَم"]},{"n":28,"h":["وَاللاَّمَ الاُولَـى سَـمِّـهَا قَمْـرِيَّـهْ","وَالـلاَّمَ الاُخْـرىَ سَمِّـهَا شَمْسِـيَّهْ"]},{"n":29,"h":["وأظْـهِـرَنَّ لاَمَ فِـعْــلٍ مُطْلَــقاً","فـى نَحْـوِ قُلْ نَعَمْ وَقُلْـنَا وَالْتَقَـى"]},{"n":30,"h":["إِنْ فِي الصِّفَاتِ وَالمَخَـارِجِ اتَّفَـقْ","حَـرْفَانِ فَالْمِثْـلاَنِ فِـيهِـمَا أَحَـقْ"]},{"n":31,"h":["وَإِنْ يَكُـونَا مَخْـرَجـاً تَقَـارَبَـا","وَفـي الصِّـفَاتِ اخْتَـلَـفَا يُلَقَّــبَا"]},{"n":32,"h":["مُـتْـقَارِبَـيْنِ أَوْ يَكُــونَا اتَّفَـقَا","فِـي مَـخْرَجٍ دُونَ الصِّفَاتِ حُقِّـقَا"]},{"n":33,"h":["بِالْمُتَجَانِسَــيْنِ ثُــمَّ إِنْ سَـكَـنْ","أَوَّلُ كُـلٍّ فَالصَّـغِـيرَ سَـمِّـيَـنْ"]},{"n":34,"h":["أَوْ حُـرِّكَ الْحَـرْفَـانِ فى كُلٍّ","فَقُـلْ كُـلٌّ كَبِــيرٌ وافْهَمَـنْـهُ بِالْمُـثُلْ"]},{"n":35,"h":["وَالمَدُّ أَصْلِيُّ وَفَرْعِيٌّ لَهُ","وَسَمِّ أَوَّلاً طَبِيعِيّاً وَهُو"]},{"n":36,"h":["مَا لاَ تَوَقُّفٌ لَهُ عَلى سَبَبْ","وَلَا بِدُونِهِ الْحُروفُ تُجْتَلَبْ"]},{"n":37,"h":["بلْ أَىُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُـكُونْ","جَا بَعْـدَ مَـدٍّ فَالطَّبِــيِعىَّ يَكُـونْ"]},{"n":38,"h":["وَالآخَرُ الْفَرْعِـىُّ مَوْقُـوفٌ عَلـى","سَـبَبْ كَهَمْزٍ أَوْ سُكُونٍ مُسْـجَـلاً"]},{"n":39,"h":["حُـرُوفُــهُ ثَـــلاَثَـةٌ فَعِـيـهَا","مِنْ لَفْـظِ وَاىٍ وَهْىَ فى نُوحِـيـهَا"]},{"n":40,"h":["وَالكَسْرُ قَبْـلَ الْيَا وَقَبْلَ الْواوِ ضَـمْ","شَـرْطٌ وَفَـتْحٌ قَبْـلَ أَلْفٍ يُلْتَــزَمْ"]},{"n":41,"h":["وَاللِّـينُ مِنْـهَا الْيَا وَوَاوٌ سُـكِـنَا","إِنِ انْفِــتَاحٌ قَبْـلَ كُـلٍّ أُعْـلِـنَا"]},{"n":42,"h":["لِلْمَــدِّ أَحْـكَـامٌ ثَـلاَثَـةٌ تَـدُومْ","وَهْـيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّـزُومْ"]},{"n":43,"h":["فَـوَاجِبٌ إِنْ جَـاءَ هَمْـزٌ بَعْدَ مَـدْ","فِـي كِلْمَــةٍ وَذَا بِمُتَّصْــلْ يُعَـدْ"]},{"n":44,"h":["وَجَـائـزٌ مَـدٌ وَقَصْـرٌ إِنْ فُصِـل","كُـلٌّ بِكِلْمَــةٍ وَهَذَا المُـنْفَصِــلْ"]},{"n":45,"h":["وَمِثـْلُ ذَا إِنْ عَـرَضَ السُّـكُـونُ","وَقْـفَاً كَتَعْـلَـمُـونَ نَسْـتَعِــينُ"]},{"n":46,"h":["أَوْ قُـدِّمَ الْهَمْـزُ عَـلَـى المَـدِّ وَذَا","بَـدَلْ كَـآمَـنُوا وَإِيَـماناً خُــذَا"]},{"n":47,"h":["وَلاَزِمٌ إِنِ السُّـكُـونُ أُصِّــــلاَ","وَصْلاَ وَوَقْـفاً بَعْـدَ مَـدٍّ طُــوّلاَ"]},{"n":48,"h":["أَقْسَــامُ لاَزِمٍ لَـدَيْهِمْ أَرْبَـعَـةْ","وَتِـلْكَ كِـلْمِـيٌّ وَحَرْفِـيٌّ مَعَــهْ"]},{"n":49,"h":["كِـلاَهُـمَا مُـخَـفَّـفٌ مُـثَـقَّـلُ","فَـهَـــذِهِ أَرْبَـعَـةٌ تُـفَصَّــلُ"]},{"n":50,"h":["فَــــإِنْ بِـكِلْمَـةٍ سُـكُونٌ اجْـتَمَـعْ","مَـعْ حَرْفِ مَـدٍّ فَهْـــوَ كِلْمِـيٌّ وَقَـعْ"]},{"n":51,"h":["أَوْ فـي ثُـلاَثِـيِّ الْحُروفِ وُجِـدَا","وَالْمَـدُّ وَسْـطُـــهُ فَحَـرْفِــيٌّ بَـدَا"]},{"n":52,"h":["كِـلاَهُـمَا مُثَـــقَّـلٌ إِنْ أُدْغِـمَــا","مُخَفَفٌ كُــلُّ إِذَا لَـمْ يُـدْغَـمَـــــا"]},{"n":53,"h":["وَالـلاَّزِمُ الْحَـرْفِـيُّ أَوَّلَ السُّــوَرْ","وُجُـودُهُ وَفِـي ثَمَـانٍ انحَصَــرْ"]},{"n":54,"h":["يَـجْمَعُـهَا حُـرُوفُ كَمْ عَسَلْ نَقَصْ","وَعَيْنُ ذُو وَجْهَـيْـنِ والطُّولُ أَخَـصْ"]},{"n":55,"h":["وَمَا سِوَى الْحَرْفِ الثُّلاَثِي لاَ أَلِفْ","فَمُدَّهُ مَدًّا طَبِيعِيًّا أَلِفْ"]},{"n":56,"h":["وَذَاكَ أَيْضـاً فِـي فَـوَاتِحِ السُّـوَرْ","فِي لَفْظِ حَيٌّ طَـاهِرٌ قَـدِ انْحَصَـرْ"]},{"n":57,"h":["وَيَجْمَـعُ الْفَوَاتِـحَ الأَرْبَـعْ عَشَـرْ","صِلْهُ سُحَيْراً مَنْ قَطَعْكَ ذَا اشْـتَهَرْ"]},{"n":58,"h":["وَتَــمَّ ذَا النَّـظْمُ بِحَـمْدِ اللَّـــهِ","عَـلَـى تَمَامِـهِ بِـلاَ تَــنَاهِـى"]},{"n":59,"h":["ثُـمَّ الصَّـلاَةُ وَالسَّــلاَمُ أَبَـــداَ","عِـلـى خِـتَامِ الأَنْبِـيَاءِ أَحْـمَـدَا"]},{"n":60,"h":["وَالآلِ وَالصَّــحْبِ وَكُـلِّ تَـابِـعِ","وَكُــلِّ قَـارِئٍ وكُـلِّ سَــامِـعِ"]},{"n":61,"h":["أَبْيَاتُهَا نَدٌّ بَدَا لِذِي النُّهَى","تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا"]}]},"jaz":{"chapters":[{"n":"المقدمة","from":1,"to":8},{"n":"باب مَخَارِجِ الحُرُوفِ","from":9,"to":19},{"n":"باب صِفَاتِ الحُرُوفِ","from":20,"to":26},{"n":"باب التَّجْوِيدِ","from":27,"to":33},{"n":"باب التَّرْقِيقَاتِ","from":34,"to":40},{"n":"باب الرَّاءَاتِ","from":41,"to":43},{"n":"باب فِي اللَّامَاتِ","from":44,"to":44},{"n":"باب أحكام متفرقة","from":45,"to":51},{"n":"باب الضاد والظَّاء","from":52,"to":59},{"n":"باب التَّحْذِيرَاتِ","from":60,"to":61},{"n":"باب النون والميم المشددتين والميم الساكنة","from":62,"to":64},{"n":"باب أحكام النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ","from":65,"to":68},{"n":"باب المَدّ","from":69,"to":72},{"n":"باب معرفة الوقف والابتداء","from":73,"to":78},{"n":"باب المَقْطُوعِ وَالمَوْصُولِ","from":79,"to":93},{"n":"باب التَّاءَاتِ","from":94,"to":100},{"n":"باب هَمز الوَصْلِ","from":101,"to":103},{"n":"باب الوَقْفِ عَلَى أَوَاخِرِ الكَلِمِ","from":104,"to":107}],"verses":[{"n":1,"h":["يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ","مُحَمَّدُ بْنُ ٱلْجَزَرِيِّ ٱلشَّافِعِي"]},{"n":2,"h":["ٱلْحَمْدُ لِلَّهِ وَصَلَّى ٱللَّهُ","عَلَى نَبِيِّهِ وَمُصْطَفَاهُ"]},{"n":3,"h":["مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ","وَمُقْرِئِ ٱلْقُرْآنِ مَعْ مُحِبِّهِ"]},{"n":4,"h":["وَبَعْدُ إِنَّ هٰذِهِ مُقَدِّمَهْ","فِي مَا عَلَى قَارِئِهِ أَنْ يَعْلَمَهْ"]},{"n":5,"h":["إِذْ وَاجِبٌ عَلَيْهِمُ مُحَتَّمُ","قَبْلَ ٱلشُّرُوعِ أَوَّلاً أَنْ يَعْلَمُوا"]},{"n":6,"h":["مَخَارِجَ ٱلْحُرُوفِ وَٱلصِّفَاتِ","لِيَلْفِظُوا بِأَفْصَحِ ٱللُّغَاتِ"]},{"n":7,"h":["مُحَرِّرِي ٱلتَّجْوِيدِ وَٱلْمَوَاقِفِ","وَمَا ٱلَّذِي رُسِمَ فِي ٱلمَصَاحِفِ"]},{"n":8,"h":["مِنْ كُلِّ مَقْطُوعٍ وَمَوْصُولٍ بِهَا","وَتَاءِ أُنْثَى لَمْ تَكُنْ تُكْتَبْ بِـ: هَا"]},{"n":9,"h":["مَخَارِجُ ٱلْحُرُوفِ سَبْعَةَ عَشَرْ","عَلَى ٱلَّذِي يَخْتَارُهُ مَنِ ٱخْتَبَرْ"]},{"n":10,"h":["فَأَلِفُ ٱلْجَوْفِ وأُخْتَاهَا وَهِي","حُرُوفُ مَدٍّ لِلْهَوَاءِ تَنْتَهِي"]},{"n":11,"h":["ثُمَّ لأَقْصَى ٱلْحَلْقِ هَمْزٌ هَاءُ","ثُمَّ لِوَسْطِهِ فَعَيْنٌ حَاءُ"]},{"n":12,"h":["أَدْنَاهُ غَيْنٌ خَاؤُهَا، وَٱلْقَافُ","أَقْصَى ٱللِّسَانِ فَوْقُ، ثُمَّ ٱلْكَافُ"]},{"n":13,"h":["أَسْفَلُ، وَٱلْوَسْطُ فَجِيمُ ٱلشِّينُ يَا","وَٱلضَّادُ مِنْ حَافَتِهِ إِذْ وَلِيَا"]},{"n":14,"h":["لَأَضْرَاسِ مِنْ أَيْسَرَ أَوْ يُمْنَاهَا","وَٱللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا"]},{"n":15,"h":["وَٱلنُّونُ مِنْ طَرَفِهِ تَحْتُ ٱجْعَلُوا","وَٱلرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ"]},{"n":16,"h":["وَٱلطَّاءُ وَٱلدَّالُ وَتَا مِنْهُ وَمِنْ","عُلْيَا ٱلثَّنَايَا، وٱلصَّفِيرُ مُسْتَكِنّ"]},{"n":17,"h":["مِنْهُ وَمِنْ فَوْقِ ٱلثَّنَايَا ٱلسُّفْلَى","وَٱلظَّاءُ وَٱلذَّالُ وَثَا لِلْعُلْيَا"]},{"n":18,"h":["مِنْ طَرَفَيْهِمَا، وَمِنْ بَطْنِ ٱلشَّفَهْ","فَٱلْفَا مَعَ ٱطْرَافِ ٱلثَّنَايَا ٱلْمُشْرِفَهْ"]},{"n":19,"h":["لِلشَّفَتَيْنِ ٱلْوَاوُ بَاءٌ مِيمُ","وَغُنَّةٌ مَخْرَجُهَا ٱلْخَيْشُومُ"]},{"n":20,"h":["صِفَاتُهَا: جَهْرٌ، وَرِخْوٌ، مُسْتَفِلْ","مُنْفَتِحٌ، مُصْمَتَةٌ، وَٱلضِّدَّ قُلْ"]},{"n":21,"h":["مَهْمُوسُهَا: (فَحَثَّهُ شَخْصٌ سَكَتْ)","شَدِيدُهَا لَفْظُ: (أَجِدْ قَطٍ بَكَتْ)"]},{"n":22,"h":["وَبَيْنَ رِخْوٍ وَٱلشَّدِيدِ: (لِنْ عُمَرْ)","وَسَبْعُ عُلْوٍ: (خُصَّ ضَغْطٍ قِظْ) حَصَرْ"]},{"n":23,"h":["وَصَادُ ضَادٌ طَاءُ ظَاءٌ: مُطْبَقَهْ","وَ(فَرَّ مِنْ لُبِّ): ٱلْحُرُوفُ ٱلْمُذْلَقَهْ"]},{"n":24,"h":["صَفِيرُهَا: صَادٌ وَزَايٌ سِينُ","قَلْقَلَةٌ: (قُطْبُ جَدٍ)، وَٱللِّينُ"]},{"n":25,"h":["وَاوٌ وَيَاءٌ سَكَنَا وَٱنْفَتَحَا","قَبْلَهُمَا، وَٱلِٱنْحِرَافُ صُحِّحَا"]},{"n":26,"h":["فِي ٱللَّامِ وَٱلرَّا، وَبِتَكْرِيرٍ جُعِلْ","وَلِلتَّفَشِّي ٱلشِّيْنُ، ضَاداً ٱسْتَطِلْ"]},{"n":27,"h":["وَٱلأَخْذُ بِالتَّجْوِيدِ حَتْمٌ لَازِمُ","مَنْ لَمْ يُصَحِّحِ ٱلْقُرَانَ آثِمُ"]},{"n":28,"h":["لأَنَّهُ بِهِ ٱلإِلٰهُ أَنْزَلَا","وَهٰكَذَا مِنْهُ إِلَيْنَا وَصَلَا"]},{"n":29,"h":["وَهُوَ أَيْضًا حِلْيَةُ ٱلتِّلَاوَةِ","وَزِينَةُ ٱلأَدَاءِ وَٱلْقِرَاءَةِ"]},{"n":30,"h":["وَهُوَ إِعْطَاءُ ٱلْحُرُوفِ حَقَّهَا","مِنْ صِفَةٍ لَهَا، وَمُسْتَحَقَّهَا"]},{"n":31,"h":["وَرَدُّ كُلِّ وَاحِدٍ لأَصْلِهِ","وَٱللَّفْظُ فِي نَظِيرِهِ كَمِثْلِهِ"]},{"n":32,"h":["مُكَمَّلاً مِنْ غَيْرِ مَا تَكَلُّفِ","بِاللُّطْفِ فِي ٱلنُّطْقِ بِلَا تَعَسُّفِ"]},{"n":33,"h":["وَلَيْسَ بَيْنَهُ وَبَيْنَ تَرْكِهِ","إِلَّا رِيَاضَةُ ٱمْرِئٍ بِفَكِّهِ"]},{"n":34,"h":["فَرَقِّقَنْ مُسْتَفِلاً مِنْ أَحْرُفِ","وَحَاذِرَنْ تَفْخِيمَ لَفْظِ ٱلأَلِفِ"]},{"n":35,"h":["وَهَمْزَ أَلْحَمْدُ، أَعُوذُ، إِهْدِنَا","أَللَّهُ، ثُمَّ لَامَ لِلَّهِ، لَنَا"]},{"n":36,"h":["وَلْيَتَلَطَّفْ، وَعَلَى ٱللَّهِ، وَلَا ٱلضـ","وَٱلْمِيمَ مِنْ مَخْمَصَةٍ وَمِنْ مَرَضْ"]},{"n":37,"h":["وَبَاءَ بَرْقٍ، بَاطِلٍ، بِهِمْ، بِذِي","وَٱحْرِصْ عَلَى ٱلشِّدَّةِ وَٱلْجَهْرِ ٱلَّذِي"]},{"n":38,"h":["فِيهَا وَفِي ٱلْجِيمِ كَـ: حُبِّ، ٱلصَّبْرِ","رَبْوَةٍ، ٱجْتُثَّتْ، وَحَجِّ، ٱلْفَجْرِ"]},{"n":39,"h":["وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا","وَإِنْ يَكُنْ فِي ٱلْوَقْفِ كَانَ أَبْيَنَا"]},{"n":40,"h":["وَحَاءَ حَصْحَصَ، أَحَطتُ، ٱلْحَقُّ","وَسِينَ مُسْتَقِيمَ، يَسْطُو، يَسْقُو"]},{"n":41,"h":["وَرَقِّقِ ٱلرَّاءَ إِذَا مَا كُسِرَتْ","كَذَاكَ بَعْدَ ٱلْكَسْرِ حَيْثُ سَكَنَتْ"]},{"n":42,"h":["إِنْ لَمْ تَكُنْ مِنْ قَبْلِ حَرْفِ ٱسْتِعْلَا","أَوْ كَانَتِ ٱلكَسْرَةُ لَيْسَتْ أَصْلَا"]},{"n":43,"h":["وَٱلْخُلْفُ فِي فِرْقٍ لِكَسْرٍ يُوجَدُ","وَأَخْفِ تَكْرِيراً إِذَا تُشَدَّدُ"]},{"n":44,"h":["وَفَخِّمِ ٱللَّامَ مِنِ ٱسْمِ ٱللَّهِ","عَنْ فَتْحٍ أَوْ ضَمٍّ كَـ: عَبْدُ ٱللَّهِ"]},{"n":45,"h":["وَحَرْفَ ٱلِٱسْتِعْلَاءِ فَخِّمْ، وَأَخْصُصَا","لِأَطْبَاقٍ أَقْوَى نَحْوُ: قَالَ، وَٱلْعَصَا"]},{"n":46,"h":["وَبَيِّنِ ٱلإِطْبَاقَ مِنْ أَحَطتُ، مَعْ","بَسَطتَ، وَٱلْخُلْفُ بِـ: نَخْلُقْكُمْ وَقَعْ"]},{"n":47,"h":["وَٱحْرِصْ عَلَى ٱلسُّكُونِ فِي جَعَلْنَا","أَنْعَمْتَ، وَٱلْمَغْضُوبِ، مَعْ ضَلَلْنَا"]},{"n":48,"h":["وَخَلِّصِ ٱنْفِتَاحَ: مَحْذُوراً، عَسَى","خَوْفَ ٱشْتِبَاهِهِ بِـ: مَحْظُوراً، عَصَى"]},{"n":49,"h":["وَرَاعِ شِدَّةً بِكَافٍ وَبِتَا","كَـ: شِرْكِكُمْ وَتَتَوَفَّى فِتْنَتَا"]},{"n":50,"h":["وَأَوَّلَيْ مِثْلٍ وَجِنْسٍ إِنْ سَكَنْ","أَدْغِمْ كَـ: قُل رَّبِّ، وَبَل لَّا، وَأَبِنْ"]},{"n":51,"h":["فِي يَوْمٍ، مَعْ: قَالُوا وَهُمْ، وَقُلْ نَعَمْ","سَبِّحْهُ، لَا تُزِغْ قُلُوبَ، فَٱلْتَقَمْ"]},{"n":52,"h":["وَٱلضَّادَ بِٱسْتِطَالَةٍ وَمَخْرَجِ","مَيِّزْ مِنَ ٱلظَّاءِ، وَكُلُّهَا تَجِي"]},{"n":53,"h":["فِي ٱلظَّعْنِ ظِلُّ ٱلظُّهْرِ عُظْمُ ٱلْحِفْظِ","أَيْقِظْ وَأَنْظِرْ عَظْمَ ظَهْرِ ٱللَّفْظِ"]},{"n":54,"h":["ظَاهِرْ لَظَى شُوَاظُ كَظْمٍ ظَلَمَا","أُغْلُظْ ظَلَامَ ظُفْرٍ ٱنْتَظِرْ ظَمَا"]},{"n":55,"h":["أَظْفَرَ، ظَنّاً كَيْفَ جَا، وَعِظْ سِوَى","عِضِينَ، ظَلَّ ٱلنَّحْلِ زُخْرُفٍ سَوَا"]},{"n":56,"h":["وَظَلْتَ، ظَلْتُمْ، وَبِرُومٍ ظَلُّوا","كَٱلْحِجْرِ، ظَلَّتْ شُعَرَا نَظَلُّ"]},{"n":57,"h":["يَظْلَلْنَ، مَحْظُوراً مَعَ ٱلْمُحْتَظِرِ","وَكُنْتَ فَظًّا، وَجَمِيعَ ٱلنَّظَرِ"]},{"n":58,"h":["إِلَّا بِـ: وَيْلٍ، هَلْ، وَأُولَى نَاضِرَهْ","وَٱلْغَيْظُ لَا ٱلرَّعْدُ وَهُودٌ قَاصِرَهْ"]},{"n":59,"h":["وَٱلْحَظُّ لَا ٱلْحَضُّ عَلَى ٱلطَّعَامِ","وَفِي ظَنِينٍ ٱلْخِلَافُ سَامِي"]},{"n":60,"h":["وَإِنْ تَلَاقَيَا ٱلْبَيَانُ لَازِمُ:","أَنْقَضَ ظَهْرَكَ، يَعَضُّ ٱلظَّالِمُ"]},{"n":61,"h":["وَأَضْطُرُّ مَعْ وَعَظْتَ مَعْ أَفَضْتُمُ","وَصَفِّ هَا: جِبَاهُهُم، عَلَيْهِمُ"]},{"n":62,"h":["وأَظْهِرِ الغُنَّةَ مِنْ نُونٍ وَمِنْ","مِيْمٍ إِذَا مَا شُدِّدَا وَأَخْفِيَنْ"]},{"n":63,"h":["أَلْمِيمَ إِنْ تَسْكُنْ بِغُنَّةٍ لَدَى","بَاءٍ عَلَى ٱلْمُخْتَارِ مِنْ أَهْلِ ٱلأَدَا"]},{"n":64,"h":["وَأَظْهِرَنْهَا عِنْدَ بَاقِي ٱلأَحْرُفِ","وَٱحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي"]},{"n":65,"h":["وَحُكْمُ تَنْوِينٍ وَنُونٍ يُلْفَى","إِظْهَارٌ، ٱدْغَامٌ، وَقَلْبٌ، إِخْفَا"]},{"n":66,"h":["فَعِنْدَ حَرْفِ ٱلْحَلْقِ أَظْهِرْ وَٱدَّغِمْ","فِي ٱللَّامِ وَٱلرَّا لَا بِغُنَّةٍ لَزِمْ"]},{"n":67,"h":["وَأَدْغِمَنْ بِغُنَّةٍ فِي (يُومِنُ)","إِلَّا بِكِلْمَةٍ كَـ: دُنْيَا عَنْوَنُوا"]},{"n":68,"h":["وَٱلْقَلْبُ عِنْدَ ٱلْبَا بِغُنَّةٍ، كَذَا","لِاخْفَا لَدَى بَاقِي ٱلْحُرُوفِ أُخِذَا"]},{"n":69,"h":["وَٱلْمَدُّ لَازِمٌ وَوَاجِبٌ أَتَى","وَجَائِزٌ، وَهْوَ وَقَصْرٌ ثَبَتَا"]},{"n":70,"h":["فَلَازِمٌ: إِنْ جَاءَ بَعْدَ حَرْفِ مَدْ","سَاكِنُ حَالَيْنِ، وَبِٱلطُّولِ يُمَدْ"]},{"n":71,"h":["وَوَاجِبٌ: إِنْ جَاءَ قَبْلَ هَمْزَةِ","مُتَّصِلاً إِنْ جُمِعَا بِكِلْمَةِ"]},{"n":72,"h":["وَجَائِزٌ: إِذَا أَتَى مُنْفَصِلَا","أَوْ عَرَضَ ٱلسُّكُونُ وَقْفاً مُسْجَلَا"]},{"n":73,"h":["وَبَعْدَ تَجْوِيدِكَ لِلْحُرُوفِ","لَا بُدَّ مِنْ مَعْرِفَةِ ٱلْوُقُوفِ"]},{"n":74,"h":["وَٱلِٱبْتِدَاءِ، وَهْيَ تُقْسَمُ إِذَنْ","ثَلَاثَةً: تَامٌّ، وَكَافٍ، وَحَسَنْ"]},{"n":75,"h":["وَهْيَ لِمَا تَمَّ، فَإِنْ لَمْ يُوجَدِ","تَعَلُّقٌ، أَوْ كَانَ مَعْنىً، فَٱبْتَدِي"]},{"n":76,"h":["فَٱلتَّامُ، فَٱلْكَافِي، وَلَفْظاً: فَٱمْنَعَنْ","إِلَّا رُؤُوسَ ٱلآيِ جَوِّزْ، فَٱلْحَسَنْ"]},{"n":77,"h":["وَغَيْرُ مَا تَمَّ قَبِيحٌ، وَلَهُ","ٱلْوَقْفُ مُضْطَرّاً، وَيَبْدَأُ قَبْلَهُ"]},{"n":78,"h":["وَلَيْسَ فِي ٱلْقُرْآنِ مِنْ وَقْفٍ وَجَبْ","وَلَا حَرَامٌ غَيْرُ مَا لَهُ سَبَبْ"]},{"n":79,"h":["وَٱعْرِفْ لِمَقْطُوعٍ وَمَوْصُولٍ وَتَا","فِي ٱلْمُصْحَفِ ٱلإِمَامِ فِي مَا قَدْ أَتَى"]},{"n":80,"h":["فَٱقْطَعْ بِعَشْرِ كَلِمَاتٍ: أَن لَّا","مَعْ: مَلْجَأَ، وَلَا إِلٰهَ إِلَّا"]},{"n":81,"h":["وَتَعْبُدُوا يَاسِينَ، ثَانِي هُودَ، لَا","يُشْرِكْنَ، تُشْرِكْ، يَدْخُلَنْ، تَعْلُوا عَلَى"]},{"n":82,"h":["أَن لَّا يَقُولُوا، لَا أَقُولَ، إِن مَّا:","بِٱلرَّعْدِ، وَٱلْمَفْتُوحَ صِلْ، وَعَن مَّا"]},{"n":83,"h":["نُهُوا ٱقْطَعُوا، مِن مَّا: بِرُومٍ وَٱلنِّسَا","خُلْفُ ٱلْمُنَافِقِينَ، أَم مَّنْ: أَسَّسَا"]},{"n":84,"h":["فُصِّلَتِ، ٱلنِّسَا، وَذِبْحٍ، حَيْثُ مَا","وَأَن لَّمِ ٱلْمَفْتُوحَ، كَسْرُ إِنَّ مَا"]},{"n":85,"h":["لَأَنْعَامَ، وَٱلْمَفْتُوحَ يَدْعُونَ مَعَا","وَخُلْفُ ٱلْأَنْفَالِ وَنَحْلٍ وَقَعَا"]},{"n":86,"h":["وَكُلِّ مَا سَأَلْتُمُوهُ، وَٱخْتُلِفْ","رُدُّوا، كَذَا قُلْ بِئْسَمَا، وَٱلْوَصْلَ صِفْ"]},{"n":87,"h":["خَلَفْتُمُونِي وَٱشْتَرَوْا، فِي مَا ٱقْطَعَا:","أُوحِي، أَفَضْتُمُ، ٱشْتَهَتْ، يَبْلُو مَعَا"]},{"n":88,"h":["ثَانِي فَعَلْنَ، وَقَعَتْ، رُومٌ، كِلَا","تَنْزِيلُ، ظُلَّةً، وَغَيْرَهَا صِلَا"]},{"n":89,"h":["فَأَيْنَمَا كَٱلنَّحْلِ: صِلْ، وَمُخْتَلَفْ","فِي ٱلشُّعَرَا ٱلأَحْزَابِ وَٱلنِّسَا وُصِفْ"]},{"n":90,"h":["وَصِلْ: فَإِلَّمْ هُودَ، أَلَّن نَّجْعَلَا","نَجْمَعَ، كَيْلَا تَحْزَنُوا، تَأْسَوْا عَلَى"]},{"n":91,"h":["حَجٌّ عَلَيْكَ حَرَجٌ، وَقَطْعُهُمْ","عَن مَّنْ يَشَاءُ، مَن تَوَلَّى، يَوْمَ هُمْ"]},{"n":92,"h":["ومَالِ هَذَا، وَٱلَّذِينَ، هٰؤُلَا","تَحِينَ: فِي ٱلإِمَامِ صِلْ، وَوُهِّلَا"]},{"n":93,"h":["وَوَزَنُوهُمُ وَكَالُوهُمْ صِلِ","كَذَا مِنَ: ٱلْ، وَهَا، وَيَا لَا تَفْصِلِ"]},{"n":94,"h":["وَرَحْمَتُ: ٱلزُّخْرُفِ بِٱلتَّا زَبَرَهْ","لَأَعْرَافِ رُومٍ هُودَ كَافِ ٱلْبَقَرَهْ"]},{"n":95,"h":["نِعْمَتُهَا: ثَلَاثُ نَحْلٍ، إِبْرَهَمْ","مَعاً أَخِيرَاتٌ، عُقُودُ ٱلثَّانِ هَمْ"]},{"n":96,"h":["لُقْمَانُ، ثُمَّ فَاطِرٌ، كَٱلطُّورِ","عِمْرَانَ، لَعْنَتَ بِهَا، وَٱلنُّورِ"]},{"n":97,"h":["وَٱمْرَأَتٌ: يُوسُفَ، عِمْرَانَ، ٱلْقَصَصْ","تَحْرِيمُ، مَعْصِيَتْ: بِقَدْ سَمِعْ يُخَصْ"]},{"n":98,"h":["شَجَرَتُ: ٱلدُّخَانِ، سُنَّتْ: فَاطِرِ","كُلّاً، وَٱلْأَنْفَالِ، وَأُخْرَى غَافِرِ"]},{"n":99,"h":["قُرَّتُ عَيْنٍ، جَنَّتٌ: فِي وَقَعَتْ","فِطْرَتْ، بَقِيَّتْ، وَٱبْنَتٌ، وَكَلِمَتْ"]},{"n":100,"h":["أَوْسَطَ ٱلْأَعْرَافِ، وَكُلُّ مَا ٱخْتُلِفْ","جَمْعاً وَفَرْداً فِيهِ بِٱلتَّاءِ عُرِفْ"]},{"n":101,"h":["وَٱبْدَأْ بِهَمْزِ ٱلْوَصْلِ مِنْ فِعْلٍ بِضَمْ","إِنْ كَانَ ثَالِثٌ مِنَ ٱلفِعْلِ يُضَمْ"]},{"n":102,"h":["وَٱكْسِرْهُ حَالَ ٱلْكَسْرِ وَٱلْفَتْحِ، وَفِي","لَأَسْمَاءِ غَيْرِ ٱللَّامِ كَسْرُهَا وَفِي"]},{"n":103,"h":["ٱبْنٍ، مَعَ ٱبْنَتِ، ٱمْرِئٍ، وَٱثْنَيْنِ","وَٱمْرَأَةٍ، وَٱسْمٍ، مَعَ ٱثْنَتَيْنِ"]},{"n":104,"h":["وَحَاذِرِ ٱلْوَقْفَ بِكُلِّ ٱلحَرَكَهْ","إِلَّا إِذَا رُمْتَ فَبَعْضُ ٱلحَرَكَهْ"]},{"n":105,"h":["إِلَّا بِفَتْحٍ أَوْ بِنَصْبٍ، وَأَشِمْ","إِشَارَةً بِٱلضَّمِّ فِي رَفْعٍ وَضَمْ"]},{"n":106,"h":["وَقَدْ تَقَضَّى نَظْمِيَ ٱلْمُقَدِّمَهْ","مِنِّي لِقَارِئِ ٱلْقُرَانِ تَقْدِمَهْ"]},{"n":107,"h":["وَٱلْحَمْدُ لِلَّهِ لَهَا خِتَامُ","ثُمَّ ٱلصَّلَاةُ بَعْدُ وَٱلسَّلَامُ"]}]}};
+
+/* ================= التخزين ================= */
+const LS = {
+  get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let PLAN = LS.get('mt_plan',null);
+if(PLAN){ const pm=null; }
+let DRAFT = null;    /* {days,amount,unit,time,offline,log:{}} */
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+/* ================= أدوات ================= */
+const $ = s => document.querySelector(s);
+const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const matnById = id => MATNS.find(m => m.id === id);
+const catById  = id => CATS.find(c => c.id === id);
+const catMatns = id => MATNS.filter(m => !m.hidden && (m.cat === id || (m.cats||[]).includes(id)));
+const usulMatns = id => MATNS.filter(m => !m.hidden && m.usul === id);
+const pl = n => (n>=3 && n<=10) ? 'متون' : 'متن';
+const usulName = M => 'أصول ' + M.n;
+const planMatn = () => PLAN ? (matnById(PLAN.matnId || 'w_tuhfa') || matnById('w_tuhfa')) : null;
+const doneDays = () => PLAN ? Object.keys(PLAN.log||{}).filter(k => (PLAN.log[k]||{}).h).length : 0;
+const covered  = m => {
+  const pm = planMatn();
+  if(!m || !pm || pm.id !== m.id || !m.size) return 0;
+  return Math.min(m.size, doneDays() * (PLAN.amount || 0));
+};
+const unitPl = u => u==='بيت' ? 'الأبيات' : (u==='حديث' ? 'الأحاديث' : 'السطور');
+const pctH = m => (m && m.size) ? Math.max(0, Math.min(100, Math.round(covered(m) / m.size * 100))) : 0;
+const keyOf    = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey = () => keyOf(new Date());
+const todayLine = () => { try{ return new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}); }catch(e){ return ''; } };
+function greeting(){
+  const h = new Date().getHours();
+  if(h>=5&&h<12) return 'صباح الخير';
+  if(h>=12&&h<17) return 'نهارك سعيد';
+  if(h>=17&&h<22) return 'مساء الخير';
+  return 'ليلة طيبة';
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+
+/* ================= الرئيسية ================= */
+function vHome(){
+  const cats = CATS.map(cat => {
+    const n = catMatns(cat.id).length;
+    return `<a class="cat ${cat.id==='talib'?'wide':''}" href="#/${cat.id==='talib'?'talib':'cat/'+cat.id}">
+      <span class="go">‹</span>
+      <span class="ic"><svg viewBox="0 0 24 24">${ICONS[cat.icon]}</svg></span>
+      <div class="n">${esc(cat.n)}</div>
+      <div class="c">${n? AR(n)+' '+pl(n) : 'فاضي'}${cat.id==='talib'?' · '+AR(LEVELS.length)+' مستويات':''}</div></a>`;
+  }).join('');
+  const anyProg = MATNS.some(m => pctH(m) > 0);
+  const recent = MATNS.filter(m => !m.hidden).slice().sort((a,b)=>pctH(b)-pctH(a)).slice(0,3).map(mRow).join('');
+  return `<div class="hero">
+      <a href="https://mehrabalilm.github.io/" style="display:inline-flex;align-items:center;gap:4px;color:#e8c766;font-size:12px;text-decoration:none;border:1px solid rgba(232,199,102,.4);border-radius:999px;padding:2px 9px;margin-bottom:10px">‹ محراب العلم</a>
+      <div class="brand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="0.1 4.1" stroke-width="3.2"/></svg><b>محراب العلم</b></div>
+      <div class="hi">${greeting()}</div>
+      <div class="sub">${esc(todayLine())}</div>
+    </div>
+    ${planCard()}
+    <div class="sec-h"><b>المصحف</b></div>
+    <a class="cat wide" href="/mushaf/">
+      <span class="go">‹</span>
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5.5C9.8 4 7.4 3.5 4.5 3.5v14c2.9 0 5.3.5 7.5 2"/><path d="M12 5.5c2.2-1.5 4.6-2 7.5-2v14c-2.9 0-5.3.5-7.5 2"/><path d="M12 5.5v14"/></svg></span>
+      <div class="n">المصحف</div>
+      <div class="c">مصحف المدينة · ٦٠٤ صفحة · بحث في الآيات</div></a>
+    <div class="sec-h"><b>الأقسام</b><a href="#/mutun">كل المتون ‹</a></div>
+    <div class="grid2">${cats}</div>
+    ${anyProg ? `<div class="sec-h"><b>كمّل اللي بدأته</b></div><div class="list">${recent}</div>` : ''}
+    <div class="foot">نموذج تجريبي — الأسماء والمتون مؤقتة</div>`;
+}
+
+function planCard(){
+  if(!PLAN){
+    return `<div class="card plan empty">
+      <div class="e1">لا يوجد خطط حالية</div>
+      <div class="e2">اعمل خطة حفظ أو مراجعة، وتحدد أيام الأسبوع ووقت وردك اليومي.</div>
+      <div class="row"><a class="btn pri" href="#/plan">أنشئ خطة جديدة</a></div>
+    </div>`;
+  }
+  const dow = new Date().getDay();
+  const inPlan = (PLAN.days||[]).includes(dow);
+  const rec = (PLAN.log && PLAN.log[todayKey()]) || {};
+  return `<div class="card plan">
+    <div class="t">خطتك الحالية</div>
+    <div class="big">${inPlan ? `حفظ ${AR(PLAN.amount)} ${esc(PLAN.unit)}${rec.h?' ✓':''}` : 'يوم راحة — مفيش ورد النهارده'}</div>
+    <div class="d">أيام الحفظ: ${(PLAN.days||[]).map(d=>DAYS[d]).join('، ')||'—'}<br>
+      وقت الورد: ${PLAN.time? AR(PLAN.time):'—'}${PLAN.offline?' · بدون إنترنت':''}</div>
+    <div class="row"><a class="btn pri" href="#/memorize">الحفظ والمراجعة</a><a class="btn" href="#/plan">افتح الخطة</a></div>
+  </div>`;
+}
+
+function mRow(m, noLv){
+  const p = pctH(m);
+  return `<a class="m" href="#/matn/${m.id}">
+    <div class="top"><div class="n">${esc(m.n)}</div><div class="pct">${AR(p)}٪</div></div>
+    <div class="meta">${m.size>1 ? AR(m.size)+' '+esc(m.unit) : (m.size?'':'العدد لسه')}${(!noLv&&m.level)?' · '+(m.level==='extra'?'متون إضافية':'مستوى '+AR(m.level)):''}${m.madhhab?' · '+esc((MADHHAB.find(x=>x.id===m.madhhab)||{}).n||''):''}</div>
+    <div class="bar"><i style="width:${p}%"></i></div></a>`;
+}
+
+/* ================= المتون ================= */
+/* ===== بحث باسم المتن ===== */
+/* نسخة نصية — للبحث */
+function normAr(x){return String(x||'')
+ .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+ .replace(/[\u0623\u0625\u0622\u0671\u0627]/g,'\u0627')
+ .replace(/[\u0649\u064A]/g,'\u064A').replace(/\u0629/g,'\u0647')
+ .replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+ .replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();}
+function nStripAl(t){return t.split(' ').map(function(w){return w.replace(/^\u0627\u0644/,'');}).join(' ');}
+/* صيغ الكلمة بتختلف في العربي: الأربعين/الأربعون، الجزري/الجزرية — نقارن الكلمتين بعد نزع لاحقة الجمع أو التأنيث من الاتنين */
+function stemAr(w){
+ const m=w.match(/^(.*?)(ين|ون|ان|ات|ه)$/);
+ return m ? [m[1], m[2]] : null;
+}
+function nearWord(a,b){
+ if(a===b) return true;
+ const A=stemAr(a), B=stemAr(b);
+ if(!A || !B) return false;
+ return A[0]===B[0] && A[0].length>=4;
+}
+function nearName(nq,nm){
+ const qw=nq.split(' '), nw=nm.split(' ');
+ return qw.every(function(q){ return nw.some(function(w){ return nearWord(q,w); }); });
+}
+function searchMatns(q){
+ const nq=nStripAl(normAr(q)); if(!nq) return [];
+ const out=[];
+ for(const m of MATNS){ if(m.hidden) continue;
+   const nm=nStripAl(normAr(m.n));
+   const au=nStripAl(normAr(m.au||m.author||''));
+   let sc=0;
+   if(nm.indexOf(nq)===0) sc=4;
+   else if(nm.split(' ').some(function(w){return w.indexOf(nq)===0;})) sc=3;
+   else if(nm.indexOf(nq)>-1) sc=2;
+   else if(au && au.indexOf(nq)>-1) sc=1;
+   else if(nearName(nq,nm)) sc=1;
+   if(sc) out.push([sc,m]);
+ }
+ return out.sort(function(a,b){return b[0]-a[0]||a[1].n.length-b[1].n.length;}).map(function(x){return x[1];});
+}
+/* الكتاب المتكرر (نفس المتن في قسمين) يطلع مرة واحدة في نتايج البحث — المكتبة نفسها ما بتتغيّرش */
+function dedupeByName(list){
+ const byKey=new Map(), order=[];
+ for(const m of list){
+   const k=nStripAl(normAr(m.n));
+   if(!byKey.has(k)){ byKey.set(k,m); order.push(k); }
+   else if(pctH(m)>pctH(byKey.get(k))) byKey.set(k,m);
+ }
+ return order.map(function(k){ return byKey.get(k); });
+}
+function mSearch(v){
+ const box=document.getElementById('mres'); if(!box) return;
+ const cat=document.getElementById('mcat');
+ const q=String(v||'').trim();
+ if(!q){box.innerHTML='';box.dataset.on='0';if(cat)cat.style.display='';return;}
+ const rs=dedupeByName(searchMatns(q)).slice(0,12);
+ box.dataset.on='1';if(cat)cat.style.display='none';
+ box.innerHTML = rs.length
+   ? rs.map(function(m){const p=pctH(m);return '<a class="m" href="#/matn/'+m.id+'"><div class="top"><div class="n">'+esc(m.n)+'</div><div class="pct">'+AR(p)+'٪</div></div><div class="meta">'+(m.size>1?AR(m.size)+' '+esc(m.unit):(m.size?'':'العدد لسه'))+'</div><div class="bar"><i style="width:'+p+'%"></i></div></a>';}).join('')
+   : '<div class="card">مفيش متن بالاسم ده. جرّب جزء من الاسم بدون «ال».</div>';
+}
+
+function vMutun(){
+  const cats = CATS.map(cat => {
+    const ms = catMatns(cat.id);
+    const avg = Math.round(ms.reduce((s,m)=>s+pctH(m),0)/Math.max(1,ms.length));
+    return `<a class="m" href="#/${cat.id==='talib'?'talib':'cat/'+cat.id}">
+      <div class="top"><div class="n">${esc(cat.n)}</div><div class="pct">${ms.length? AR(ms.length)+' '+pl(ms.length) : 'فاضي'}</div></div>
+      <div class="meta">${esc(cat.d)} · خلّصت ${AR(avg)}٪</div>
+      <div class="bar"><i style="width:${avg}%"></i></div></a>`;
+  }).join('');
+  return `<div class="back" onclick="location.hash='#/'">→ الرئيسية</div>
+    <div class="sec-h"><b>المتون</b></div>
+    <div style="margin:0 0 12px"><input id="mq" type="search" inputmode="search" placeholder="دوّر باسم المتن… مثال: البيقونيه" oninput="mSearch(this.value)" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,.35);background:#151a17;color:#f2ede0;font-family:inherit;font-size:15px;outline:none"></div>
+    <div id="mres" data-on="0"></div>
+    <div class="list" id="mcat">${cats}</div>
+    <div class="foot">ستة أقسام — والباقي بيتضاف بعد قايمة محمد</div>`;
+}
+
+/* متون طالب العلم: شاشة مستويات */
+function vTalib(){
+  const rows = LEVELS.map(L => {
+    const ms = MATNS.filter(m => !m.hidden && m.level === L.n);
+    const avg = Math.round(ms.reduce((s,m)=>s+pctH(m),0)/Math.max(1,ms.length));
+    return `<a class="lvrow" href="#/level/${L.n}">
+      <span class="num">${L.n==='extra'?'+':AR(L.n)}</span>
+      <span class="tx"><b>${esc(L.t)}</b><small>${AR(ms.length)} متون · خلّصت ${AR(avg)}٪</small></span>
+      <span class="chev">‹</span></a>`;
+  }).join('');
+  return `<div class="back" onclick="location.hash='#/mutun'">→ المتون</div>
+    <div class="sec-h"><b>متون طالب العلم</b></div>
+    <div class="note">مسار مرقّم: التمهيدي، ثم المستوى الأول لحد الخامس، وبعده المتون الإضافية — على ترتيب سلسلة متون طالب العلم.</div>
+    <div style="margin-top:12px">${rows}</div>`;
+}
+
+function vLevel(lv){
+  const L = LEVELS.find(x => String(x.n) === String(lv));
+  const ms = MATNS.filter(m => !m.hidden && String(m.level) === String(lv));
+  const avg = ms.length ? Math.round(ms.reduce((s,m)=>s+pctH(m),0)/ms.length) : 0;
+  return `<div class="back" onclick="location.hash='#/talib'">→ المستويات</div>
+    <div class="sec-h"><b>${esc(L?L.t:'المستوى')}</b><span style="color:var(--gold2);font-size:13px">${AR(avg)}٪</span></div>
+    <div class="list">${ms.map(mRow).join('')||'<div class="card">مفيش متون في المستوى ده لسه.</div>'}</div>
+    <div class="foot">${AR(ms.length)} متون · ترتيب السلسلة الرسمية</div>`;
+}
+
+/* الفقه: مذاهب */
+function vCat(id){
+  const cat = catById(id);
+  if(!cat) return vMutun();
+  if(id === 'fiqh'){
+    const rows = MADHHAB.map((M,i) => {
+      const ms = MATNS.filter(m => !m.hidden && (m.cat === 'fiqh' || (m.cats||[]).includes('fiqh')) && m.madhhab === M.id);
+      return `<a class="lvrow" href="#/madhhab/${M.id}">
+        <span class="num">${AR(i+1)}</span>
+        <span class="tx"><b>${esc(M.n)}</b><small>${AR(ms.length)} ${ms.length===1?'متن':'متون'}${M.open?' · مفتوح':''}</small></span>
+        <span class="chev">‹</span></a>`;
+    }).join('');
+    return `<div class="back" onclick="location.hash='#/mutun'">→ المتون</div>
+      <div class="sec-h"><b>الفقه</b></div>
+      <div class="note">الفقه مقسوم على المذاهب الأربعة.</div>
+      <div style="margin-top:12px">${rows}</div>`;
+  }
+  if(id === 'usul'){
+    const rows = MADHHAB.map((M,i) => {
+      const n = usulMatns(M.id).length;
+      return `<a class="lvrow" href="#/usul/${M.id}">
+        <span class="num">${AR(i+1)}</span>
+        <span class="tx"><b>${esc(usulName(M))}</b><small>${n? AR(n)+' '+pl(n) : 'فاضي'}</small></span>
+        <span class="chev">‹</span></a>`;
+    }).join('');
+    return `<div class="back" onclick="location.hash='#/mutun'">→ المتون</div>
+      <div class="sec-h"><b>أصول الفقه</b></div>
+      <div class="note">أصول الفقه مقسوم على المذاهب الأربعة.</div>
+      <div style="margin-top:12px">${rows}</div>`;
+  }
+  const ms = catMatns(id);
+  return `<div class="back" onclick="location.hash='#/mutun'">→ المتون</div>
+    <div class="sec-h"><b>${esc(cat.n)}</b></div>
+    <div class="list">${ms.map(mRow).join('')}</div>
+    <div class="foot">${ms.length? AR(ms.length)+' '+pl(ms.length)+' في القسم' : 'القسم فاضي — مستني قايمة محمد'}</div>`;
+}
+
+function vUsul(id){
+  const M = MADHHAB.find(x => x.id === id);
+  const ms = usulMatns(id);
+  return `<div class="back" onclick="location.hash='#/cat/usul'">→ المذاهب</div>
+    <div class="sec-h"><b>${esc(M?usulName(M):'أصول الفقه')}</b></div>
+    <div class="list">${ms.map(m=>mRow(m,true)).join('')||'<div class="card">مفيش متون هنا لسه.</div>'}</div>
+    <div class="foot">${ms.length? AR(ms.length)+' '+pl(ms.length)+' في القسم' : 'القسم فاضي — مستني قايمة محمد'}</div>`;
+}
+
+function vMadhhab(id){
+  const M = MADHHAB.find(x => x.id === id);
+  const ms = MATNS.filter(m => !m.hidden && (m.cat === 'fiqh' || (m.cats||[]).includes('fiqh')) && m.madhhab === id);
+  return `<div class="back" onclick="location.hash='#/cat/fiqh'">→ المذاهب</div>
+    <div class="sec-h"><b>${esc(M?M.n:'الفقه')}</b></div>
+    <div class="list">${ms.map(mRow).join('')||'<div class="card">مفيش متون هنا لسه.</div>'}</div>
+    <div class="foot">الأسماء مؤقتة</div>`;
+}
+
+/* ================= صفحة المتن (قراءة فقط) ================= */
+/* ================= صفحة المتن ================= */
+function bmList(){ return LS.get('mt_bm', []) || []; }
+function toggleBm(id){
+  const a = bmList(); const i = a.indexOf(id);
+  if(i >= 0) a.splice(i,1); else a.push(id);
+  LS.set('mt_bm', a); route();
+  toast(i >= 0 ? 'اتشال من المحفوظات' : 'اتحفظ في المحفوظات');
+}
+function dlMap(){ return LS.get('mt_dl', {}) || {}; }
+function isDl(id){ return !!dlMap()[id]; }
+function txOf(m){
+  if(!m || !m.text) return null;
+  const saved = LS.get('mt_tx_' + m.id, null);
+  if(saved && saved.verses) return saved;
+  return TEXTS[m.text] || null;
+}
+async function cacheBook(m){
+  if(!('caches' in window)) return false;
+  const c = await caches.open('mehrab-matn-pdf-v7');
+  const hit = await c.match(m.pdf);
+  if(hit) return true;
+  const res = await fetch(m.pdf, {cache:'reload'});
+  if(!res.ok) throw new Error('pdf');
+  await c.put(m.pdf, res.clone());
+  return true;
+}
+function downloadMatn(id){
+  const m = matnById(id); if(!m) return;
+  const d = dlMap();
+  if(d[id]){
+    delete d[id]; LS.set('mt_dl', d); LS.set('mt_tx_' + id, null);
+    route(); toast('اتمسح من الجهاز'); return;
+  }
+  const tx = TEXTS[m.text];
+  if(!tx && !m.pdf && !(m.pages||[]).length){ toast('لسه مفيش نص ولا كتاب، مش هينفع يتحمّل'); return; }
+  if(tx) LS.set('mt_tx_' + id, {chapters: tx.chapters, verses: tx.verses, at: Date.now()});
+  d[id] = {at: Date.now()}; LS.set('mt_dl', d);
+  route();
+  if(m.pdf){
+    toast('بينزّل الـPDF…');
+    cacheBook(m).then(function(){ toast('الـPDF اتحمّل — شغّال بدون نت'); })
+      .catch(function(){ toast('التحميل فشل، جرّب تاني'); });
+  } else {
+    toast('اتحمّل على الجهاز — شغّال بدون نت');
+  }
+}
+function copyMatn(id){
+  const m = matnById(id); if(!m) return;
+  const tx = txOf(m);
+  if(!tx){ toast('النص لسه مش جاهز'); return; }
+  const t = tx.verses.map(v => v.h.join(' ')).join('\n');
+  const done = () => toast('اتنسخ النص');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => toast('مش عارف أنسخ'));
+  else {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('مش عارف أنسخ'); }
+    document.body.removeChild(ta);
+  }
+}
+function refreshContent(){
+  toast('بينضّف الكاش…');
+  (async function(){
+    try{
+      if('caches' in window){ const ks = await caches.keys(); await Promise.all(ks.map(function(k){ return caches.delete(k); })); }
+      addEventListener('pdfjs-ready', function(){ if((location.hash || '').indexOf('#/view/') === 0) route(); });
+/* الأوفلاين: مابقاش يلغي تسجيل الـSW */
+    }catch(e){}
+    location.replace(location.pathname + '?fresh=' + Date.now() + (location.hash || ''));
+  })();
+}
+function isKitab(m){ return !!(m && m.kind === 'كتاب'); }
+function dlText(m, dl){
+  const kitab = isKitab(m);
+  if(dl) return kitab ? '✓ الكتاب متحمّل — شغّال بدون نت' : '✓ المتن متحمّل — شغّال بدون نت';
+  return kitab ? 'تحميل الكتاب بدون نت' : 'تحميل المتن بدون نت';
+}
+function vDownloads(){
+  const d = dlMap();
+  const ids = Object.keys(d).filter(function(id){ return !!matnById(id); });
+  const head = '<div class="sec-h"><b>التحميلات</b></div>' + (typeof offlineCard === 'function' ? offlineCard() : '');
+  if(!ids.length){
+    return '<div class="back" onclick="location.hash=\'#/\'">→ الرئيسية</div>' + head +
+      '<div class="card" style="text-align:center">' +
+      '<div style="font-size:15px;font-weight:700;margin-bottom:6px">مفيش كتب محمّلة لسه</div>' +
+      '<div style="color:var(--dim);font-size:13px;line-height:1.9">افتح أي متن واضغط «تحميل المتن بدون نت»، وهتلاقيه هنا ويفتح من غير نت.</div>' +
+      '<div class="row"><a class="btn pri" href="#/mutun">اختار متن</a></div></div>';
+  }
+  ids.sort(function(a,b){ return ((d[b]&&d[b].at)||0) - ((d[a]&&d[a].at)||0); });
+  const rows = ids.map(function(id){
+    const m = matnById(id);
+    const chips = [];
+    if(m.textUrl) chips.push('نص');
+    if(m.pdf) chips.push('نسخة مصورة');
+    const cat = (CATS.find(function(c){ return c.id === m.cat; })||{}).n || '';
+    const md = m.madhhab ? ((MADHHAB.find(function(x){ return x.id === m.madhhab; })||{}).n || '') : '';
+    const meta = [cat, md].filter(Boolean).join(' · ') + (chips.length ? ((cat||md) ? ' · ' : '') + chips.join(' + ') : '');
+    return '<div class="m" style="display:flex;align-items:center;gap:10px">' +
+      '<a href="#/view/' + m.id + '" style="flex:1;min-width:0;color:inherit;text-decoration:none">' +
+      '<div class="n">' + esc(m.n) + '</div>' +
+      '<div class="meta">' + esc(meta) + '</div></a>' +
+      '<button class="icb" onclick="unDl(\'' + m.id + '\')" aria-label="شيل من التحميلات" style="width:32px;height:32px;font-size:14px">✕</button></div>';
+  }).join('');
+  return '<div class="back" onclick="location.hash=\'#/\'">→ الرئيسية</div>' + head +
+    '<div class="list">' + rows + '</div>' +
+    '<div class="foot">' + AR(ids.length) + ' متحمّل — بيفتحوا بدون نت</div>';
+}
+function unDl(id){
+  const d = dlMap(); delete d[id]; LS.set('mt_dl', d); LS.set('mt_tx_' + id, null);
+  toast('اتشال من التحميلات'); route();
+}
+function vMatn(id){
+  const m = matnById(id);
+  if(!m) return vMutun();
+  const bm = bmList().indexOf(id) >= 0;
+  const dl = isDl(id);
+  const hasTx = !!txOf(m);
+  const unitWord = m.unit === 'بيت' ? 'عدد الأبيات' : (m.unit === 'حديث' ? 'عدد الأحاديث' : 'عدد الأسطر');
+  const pgs = m.pages || [];
+  const hasImg = !!(pgs.length || (m.pdf && !m.pdfFailed));
+  const hasTextPdf = !!m.textUrl;
+  const imgBtn = hasImg
+    ? `<a class="btn" href="#/view/${m.id}${hasTextPdf ? '/s' : ''}">النسخة المصورة: عرض</a>`
+    : `<button class="btn" style="opacity:.6" onclick="toast('النسخة المصورة بتتجهز — محتاجين صور صفحات الطبعة')">النسخة المصورة: بتتجهز</button>`;
+  const browseHref = hasTextPdf ? `#/view/${m.id}` : (hasImg ? `#/view/${m.id}` : `#/read/${m.id}`);
+  return `<div class="mtbar">
+      <button class="icb" onclick="history.back()" aria-label="رجوع">→</button>
+      <div class="mttl">${esc(m.n)}</div>
+      <button class="icb ${bm?'on':''}" onclick="toggleBm('${m.id}')" aria-label="علامة مرجعية"><svg viewBox="0 0 24 24">${ICONS.bm}</svg></button>
+    </div>
+    <div class="intro">
+      <div class="in-t">${m.intro ? esc(m.intro) : 'النبذة لسه ما وصلتش — هتتكتب من الطبعة المعتمدة.'}</div>
+      <div class="in-s">${m.src ? esc(m.src) : 'وقد اعتمدنا في إثبات النص على الطبعة المعتمدة (لسه ما وصلتش).'}</div>
+      <a class="in-link" href="${browseHref}">تصفح المتن كاملًا ›</a>
+    </div>
+    <div class="cnt">${unitWord}: <b>${m.size ? AR(m.size) : '—'}</b></div>
+    <div class="row">${hasTextPdf ? `<a class="btn" href="#/view/${m.id}">نص</a>` : ''}${imgBtn}</div>
+    <div class="row"><button class="btn ${dl?'pri':''}" style="${hasTx?'':'opacity:.55'}" onclick="downloadMatn('${m.id}')">${dlText(m, dl)}</button></div>
+    ${(hasTx || hasImg) ? '' : '<div class="note">لسه مفيش نص ولا صور للمتن ده، فزرار التحميل بيتفعّل أول ما يوصلوا.</div>'}
+    <div class="row act2">
+      <button class="btn pri" onclick="startPlan('${m.id}')">حفظ جديد</button>
+      <a class="btn" href="#/review">مراجعة</a>
+    </div>`;
+}
+
+/* ================= عارض النسخة المصورة (PDF) ================= */
+const VP = {};
+const PDFDOCS = {};
+function pageIdx(id, n){
+  let i = VP[id];
+  if(i == null){ i = LS.get('mt_vp_' + id, 0) || 0; }
+  if(i > n - 1) i = n - 1;
+  if(i < 0) i = 0;
+  VP[id] = i;
+  return i;
+}
+let VDIR = 0;
+function pageCount(m){
+  if(!m) return 0;
+  if(m.pdf && !m.pdfFailed) return m.pdfCount || 1;
+  return (m.pages || []).length;
+}
+function vGo(d){
+  const parts = (location.hash || '').replace(/^#\//, '').split('/');
+  const m = matnById(parts[1]); if(!m) return;
+  const n = pageCount(m); if(!n) return;
+  const cur = pageIdx(m.id, n);
+  const next = Math.max(0, Math.min(n - 1, cur + d));
+  if(next === cur) return;
+  VDIR = d > 0 ? 1 : -1;
+  VP[m.id] = next;
+  LS.set('mt_vp_' + m.id, VP[m.id]);
+  route();
+}
+let ZW = 240;
+function zoomApply(){
+  const zi = document.getElementById('zimg'); if(!zi) return;
+  zi.style.width = ZW + '%';
+  const l = document.getElementById('zlbl'); if(l) l.textContent = 'تكبير ' + AR(ZW) + '٪';
+}
+function zoomStep(d){ ZW = Math.max(120, Math.min(400, ZW + d * 40)); zoomApply(); }
+function zoomOpen(src){
+  const z = document.getElementById('zoom'); if(!z) return;
+  const zi = document.getElementById('zimg');
+  zi.src = src;
+  ZW = 240; zoomApply();
+  z.classList.add('on');
+  z.scrollTop = 0; z.scrollLeft = 0;
+}
+function zoomClose(){
+  const z = document.getElementById('zoom'); if(!z) return;
+  z.classList.remove('on');
+  const zi = document.getElementById('zimg'); if(zi) zi.src = '';
+}
+/* زرار «تكبير»: بيفتح الصفحة اللي المستخدم واقف عندها بدقة السكان الأصلية */
+function zoomCurrent(){
+  const sc = document.getElementById('vscroll'); if(!sc) return;
+  const k = (window.__curPg || 0);
+  const pg = sc.querySelector('.vpg[data-i="' + k + '"]');
+  const cv = pg ? pg.querySelector('canvas') : null;
+  const im = pg ? pg.querySelector('img') : null;
+  if(cv){ zoomOpen(cv.toDataURL('image/jpeg', 0.9)); zoomHiRes(sc, pg); }
+  else if(im){ zoomOpen(im.currentSrc || im.src); zoomHiRes(sc, pg); }
+  else { toast('الصفحة لسه بتترسم — جرّب بعد لحظة'); }
+}
+/* التكبير بيرسم الصفحة تاني بدقة السكان الأصلية بدل ما يكبّر صورة صغيرة */
+function zoomHiRes(sc, pg){
+  try{
+    if(!pg || !sc) return;
+    const m = matnById(sc.dataset.book || '');
+    const k = parseInt(pg.getAttribute('data-i'), 10);
+    if(!m || !m.pdf || isNaN(k)) return;
+    if(m.textUrl && m.pdf === m.textUrl) return;
+    zoomHiResDo(m, k);
+  }catch(e){}
+}
+async function zoomHiResDo(m, k){
+  try{
+    const doc = await getPdfDoc(m, null);
+    const page = await doc.getPage(k + 1);
+    const v1 = page.getViewport({scale:1});
+    const cssW = Math.round((window.innerWidth || 390) * 2.2);
+    const W = Math.min(2600, Math.max(1400, Math.round(cssW * (window.devicePixelRatio || 1))));
+    const vp = page.getViewport({scale: W / v1.width});
+    const c = document.createElement('canvas');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const cx = c.getContext('2d');
+    cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+    await page.render({canvasContext: cx, viewport: vp, intent: 'display'}).promise;
+    const src = c.toDataURL('image/jpeg', 0.92);
+    const z = document.getElementById('zoom'), zi = document.getElementById('zimg');
+    if(z && zi && z.classList.contains('on')) zi.src = src;
+  }catch(e){}
+}
+
+const BOOKCACHE = {};
+let VPROG = null;
+function vProgShow(){
+  if(VPROG) return;
+  const d = document.createElement('div'); d.id = 'vprog';
+  d.innerHTML = '<div class="vbox"><div class="vt">بنجهّز الكتاب…</div><div class="vp">٠٪</div><div class="vbar"><i></i></div></div>';
+  document.body.appendChild(d); VPROG = d;
+  requestAnimationFrame(function(){ d.classList.add('on'); });
+}
+function vProgSet(p, label){
+  if(!VPROG) return;
+  const pct = Math.max(0, Math.min(100, Math.round(p * 100)));
+  const el = VPROG.querySelector('.vp');
+  if(el) el.textContent = AR(pct) + '٪' + (label ? ' · ' + label : '');
+  const b = VPROG.querySelector('.vbar i');
+  if(b) b.style.width = pct + '%';
+}
+function vProgHide(){ if(VPROG){ VPROG.remove(); VPROG = null; } }
+
+async function pdfBytes(url, onProg){
+  try{
+    if('caches' in window){
+      const c = await caches.open('mehrab-matn-pdf-v7');
+      const hit = await c.match(url);
+      if(hit){ const b = new Uint8Array(await hit.arrayBuffer()); if(onProg) onProg(1); return b; }
+    }
+  }catch(e){}
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('pdf');
+  const total = +res.headers.get('content-length') || 0;
+  if(!res.body || !total){
+    const b = new Uint8Array(await res.arrayBuffer());
+    if(onProg) onProg(1);
+    return b;
+  }
+  const reader = res.body.getReader();
+  const chunks = []; let got = 0;
+  for(;;){
+    const r = await reader.read();
+    if(r.done) break;
+    chunks.push(r.value); got += r.value.length;
+    if(onProg) onProg(Math.min(1, got / total), got, total);
+  }
+  const out = new Uint8Array(got); let off = 0;
+  for(let i = 0; i < chunks.length; i++){ out.set(chunks[i], off); off += chunks[i].length; }
+  return out;
+}
+async function getPdfDoc(m, onProg){
+  const dkey = m.id + '|' + (m.pdf || '');
+  if(PDFDOCS[dkey]) return PDFDOCS[dkey];
+  let parts = (m.pdfParts && m.pdfParts.length) ? m.pdfParts : [m.pdf];
+  const docs = new Array(parts.length).fill(null);
+  const pend = new Array(parts.length).fill(null);
+  const counts = new Array(parts.length).fill(0);
+  function loadPart(i, prog){
+    if(docs[i]) return Promise.resolve(docs[i]);
+    if(pend[i]) return pend[i];
+    pend[i] = pdfBytes(parts[i], prog).then(function(b){
+      return window.PDFJS.getDocument({data: b}).promise;
+    }).then(function(d){
+      docs[i] = d; counts[i] = d.numPages; pend[i] = null; return d;
+    }).catch(function(e){
+      pend[i] = null; docs[i] = null; throw e;
+    });
+    return pend[i];
+  }
+  let first;
+  try{ first = await loadPart(0, onProg); }
+  catch(err){
+    /* لو أجزاء الـPDF مش موجودة على السيرفر، ارجع للملف الواحد بدل ما الصفحات تفضل فاضية */
+    if(parts.length > 1){
+      parts = [m.pdf]; docs.length = 1; pend.length = 1; counts.length = 1;
+      pend[0] = null; docs[0] = null; counts[0] = 0;
+      first = await loadPart(0, onProg);
+    } else throw err;
+  }
+  if(parts.length === 1){ PDFDOCS[dkey] = first; return first; }
+  const shim = {
+    numPages: m.pdfCount || counts[0] || 1,
+    getPage: async function(n){
+      let i = 0, k = n;
+      for(;;){
+        if(!docs[i]) await loadPart(i, null);
+        if(k <= counts[i]) return docs[i].getPage(k);
+        k -= counts[i]; i++;
+        if(i >= parts.length) throw new Error('page out of range');
+      }
+    }
+  };
+  PDFDOCS[dkey] = shim;
+  (async function(){
+    for(let i = 1; i < parts.length; i++){
+      try{ await loadPart(i, null); }catch(e){ break; }
+    }
+  })();
+  return shim;
+}
+function fillSlots(sc, urls){
+  const slots = sc.querySelectorAll('.vpg');
+  for(let k = 0; k < urls.length; k++){
+    const sl = slots[k]; if(!sl) continue;
+    const im = new Image();
+    im.src = urls[k]; im.alt = 'صفحة ' + AR(k + 1);
+    im.style.cssText = 'display:block;width:100%;height:auto';
+    sl.innerHTML = ''; sl.appendChild(im); sl.style.aspectRatio = 'auto';
+  }
+}
+async function paintOverNums(g, page, expand){
+  const tc = await page.getTextContent();
+  const cx = g.cx;
+  let px = [253, 251, 243, 255];
+  try{ px = cx.getImageData(3, 3, 1, 1).data; }catch(e){}
+  const bg = 'rgb(' + px[0] + ',' + px[1] + ',' + px[2] + ')';
+  const vp = g.vp, off = vp.width * (expand || 0);
+  const items = tc.items || [];
+  let painted = 0;
+  cx.save();
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.fillStyle = bg;
+  for(let i = 0; i < items.length; i++){
+    const it = items[i];
+    const str = (it.str || '').trim();
+    if(!str || !/^[٠-٩]{1,4}$/.test(str)) continue;
+    const tr = window.PDFJS.Util.transform(vp.transform, it.transform);
+    const h = Math.hypot(tr[2], tr[3]) || 10;
+    const w = (it.width || 0) * vp.scale;
+    const PW = vp.width, PH = vp.height;
+    const xa = tr[4] + off, ya = tr[5];
+    if(xa < PW * 0.80) continue;
+    if(ya < PH * 0.11 || ya > PH * 0.95) continue;
+    cx.fillRect(xa - Math.max(w, 6) - 9, ya - h * 1.02, Math.max(w, 6) + 20, h * 1.55);
+    painted++;
+  }
+  cx.restore();
+  return painted;
+}
+const TXTBOOKS = ["aq_jawhara", "aq_sullam", "aq_taaiyya", "aq_tawhid_iman", "aq_ura", "f_akhdari", "f_akhsar", "f_bayn", "f_dalil", "f_jali", "f_mala", "u_bidayat", "u_hajib", "u_jawami", "u_kawkab", "u_lubb", "u_luma", "u_maasul", "u_manar", "u_manh", "u_maraqi", "u_murtaka", "u_nazm_murtab", "u_nzm_malik", "u_rasm", "u_saghir", "u_shashi", "u_tahrir", "u_tashil", "u_waraqat", "u_waraqat233", "w_durra", "w_hidaya", "w_salsabil", "w_shatibiyya"];
+// ===== حراسة: أي كتاب ملفه JSON مش موجود مايكسرش التطبيق =====
+var HAVEJSON = {}; var HAVEJSON_READY = false;
+function jsonOk(id){
+  if(HAVEJSON_READY) return HAVEJSON[id] !== false;
+  return TXTBOOKS.indexOf(id) >= 0;
+}
+function noJsonCard(m){
+  return `<div class="mtbar">
+      <button class="icb" onclick="location.hash='#/matn/${m.id}'" aria-label="رجوع">→</button>
+      <div class="mttl">${esc(m.n)}</div>
+      <span style="width:34px"></span>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px">النص لسه مش متاح للكتاب ده</div>
+      <div style="color:var(--dim);font-size:13px;line-height:1.9">النسخة المصورة موجودة وتقدر تقراها من هنا.</div>
+      <div class="row"><a class="btn" href="#/view/${m.id}">النسخة المصورة</a></div>
+    </div>`;
+}
+fetch('/books/t/index.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  var rows = (j && j.books) ? j.books : (j || []);
+  rows.forEach(function(r){ HAVEJSON[r.id] = !!(r.json && (r.json.md5 || r.json.path)); });
+  HAVEJSON_READY = true;
+  var h = location.hash || '';
+  if(/^#\/(view|text|read)\//.test(h)) route();
+}).catch(function(){});
+
+const PCACHE = 'mehrab-pages-v5951';
+function pkey(m, k){ return location.origin + '/__pg/' + encodeURIComponent(m.id) + '/' + encodeURIComponent(m.pdf || '') + '/' + k + '/' + (SET.nums?'n1':'n0') + '.jpg'; }
+async function pgCacheGet(m, k){
+  try{ const c = await caches.open(PCACHE); const r = await c.match(pkey(m, k)); return r ? await r.blob() : null; }catch(e){ return null; }
+}
+async function pgCachePut(m, k, blob){
+  try{ const c = await caches.open(PCACHE); await c.put(pkey(m, k), new Response(blob, {headers: {'Content-Type': 'image/jpeg'}})); }catch(e){}
+}
+async function renderAllPages(m, doc, sc){
+  const n = doc.numPages || pageCount(m);
+  const cssW = Math.min(window.innerWidth || 390, 560);
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const isText = !!(m.textUrl && m.pdf === m.textUrl);
+  /* دقة صفحة الطبع: لازم الصورة تكون بعرض الشاشة بالبكسل الفعلي على الأقل (٣٩٠×٣ = ١١٧٠)
+     عشان الخط يطلع حاد، مش صورة صغيرة بتتمدّ على الشاشة */
+  const screenPx = Math.round(cssW * dpr);
+  const cap = n > 400 ? 1400 : (n > 250 ? 1450 : (n > 120 ? 1500 : 1600));
+  const targetW = isText ? Math.min(Math.round(cssW * dpr * 2), 1700) : Math.min(Math.max(screenPx, 1170), cap);
+  const q = n > 400 ? 0.72 : (n > 250 ? 0.74 : (n > 120 ? 0.78 : 0.82));
+  const slots = sc.querySelectorAll('.vpg');
+  const urls = new Array(n);
+  let done = 0, next = 0;
+  async function one(k){
+    const slot = slots[k];
+    try{
+      let blob = await pgCacheGet(m, k);
+      if(!blob){
+      const page = await doc.getPage(k + 1);
+      const v1 = page.getViewport({scale: 1});
+      const MX = 0.05;
+      function draw(expand){
+        const sc = targetW / (v1.width * (1 + 2 * expand));
+        const vp = page.getViewport({scale: sc});
+        const c = document.createElement('canvas');
+        c.width = Math.round(vp.width * (1 + 2 * expand));
+        c.height = Math.round(vp.height * (1 + 2 * expand));
+        const cx = c.getContext('2d');
+        if(expand){ cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.translate(vp.width * expand, vp.height * expand); }
+        return {c: c, cx: cx, vp: vp};
+      }
+      let g = draw(0);
+      await page.render({canvasContext: g.cx, viewport: g.vp, intent: 'display'}).promise;
+      /* بعض السكانات محتواها بيطلع بره صندوق الصفحة، فبنكشف الحافة ونوسّع لو لازم */
+      let cut = false;
+      try{
+        const W = g.c.width, H = g.c.height;
+        const strip = g.cx.getImageData(W - 2, 0, 2, H).data;
+        for(let i = 0; i < strip.length; i += 4){ if(strip[i] < 235 || strip[i+1] < 235 || strip[i+2] < 235){ cut = true; break; } }
+        if(!cut){
+          const strip2 = g.cx.getImageData(0, H - 2, W, 2).data;
+          for(let i = 0; i < strip2.length; i += 4){ if(strip2[i] < 235 || strip2[i+1] < 235 || strip2[i+2] < 235){ cut = true; break; } }
+        }
+      }catch(e){}
+      if(cut){ g.c.width = 0; g.c.height = 0; g = draw(MX); await page.render({canvasContext: g.cx, viewport: g.vp, intent: 'display'}).promise; }
+      if(!SET.nums && isText){ try{ await paintOverNums(g, page, cut ? MX : 0); }catch(e){} }
+      const cv = g.c;
+      blob = await new Promise(function(res){ cv.toBlob(res, 'image/jpeg', q); });
+      if(blob) pgCachePut(m, k, blob);
+      cv.width = 0; cv.height = 0;
+      }
+      if(blob && slot){
+        const url = URL.createObjectURL(blob);
+        urls[k] = url;
+        const im = new Image();
+        im.src = url; im.alt = 'صفحة ' + AR(k + 1);
+        im.style.cssText = 'display:block;width:100%;height:auto';
+        slot.innerHTML = ''; slot.appendChild(im); slot.style.aspectRatio = 'auto';
+      }
+    }catch(e){
+      if(slot) slot.innerHTML = '<div class="vload">مش عارف أعرض الصفحة دي</div>';
+    }
+    done++;
+    if(n > 12 && done === 6) vProgHide();
+    vProgSet(0.16 + 0.84 * (done / n), 'صفحة ' + AR(done) + ' من ' + AR(n));
+    if(done % 2 === 0) await new Promise(function(r){ setTimeout(r, 0); });
+  }
+  /* ترتيب الرسم حسب مكان المستخدم: الصفحات اللي قدامه الأول، الباقي في الخلفية */
+  const tops = new Array(n), bots = new Array(n);
+  for(let k = 0; k < n; k++){ const el = slots[k]; tops[k] = el ? el.offsetTop : k * 600; bots[k] = el ? (el.offsetTop + el.offsetHeight) : (k * 600 + 600); }
+  const state = new Array(n).fill(0);
+  function pickNext(){
+    const st = sc.scrollTop || 0;
+    const vh = sc.clientHeight || window.innerHeight || 700, lim = st + vh;
+    let best = -1, bestD = Infinity;
+    for(let k = 0; k < n; k++){
+      if(state[k]) continue;
+      let d = 0;
+      if(bots[k] < st) d = st - bots[k];
+      else if(tops[k] > lim) d = tops[k] - lim;
+      if(d < bestD){ bestD = d; best = k; if(d === 0) break; }
+    }
+    return best;
+  }
+  /* لو المستخدم نطّ لصفحة بعيدة، ارسم اللي قدامه فورًا بدل ما يستنى الدور */
+  let jumpTimer = null;
+  function renderVisibleNow(){
+    const st = sc.scrollTop || 0, vh = sc.clientHeight || window.innerHeight || 700;
+    let best = -1, bestD = Infinity;
+    for(let k = 0; k < n; k++){
+      if(state[k]) continue;
+      const d = Math.abs(tops[k] - st);
+      if(d < bestD){ bestD = d; best = k; }
+    }
+    if(best >= 0 && bestD < vh * 1.5){ state[best] = 1; one(best); }
+    if(best >= 0){ const nx = best + 1; if(nx < n && !state[nx]){ state[nx] = 1; one(nx); } }
+  }
+  sc.addEventListener('scroll', function(){ if(jumpTimer) clearTimeout(jumpTimer); jumpTimer = setTimeout(renderVisibleNow, 90); }, {passive:true});
+
+  const lanes = Math.max(1, Math.min(6, n));
+  const work = [];
+  for(let w = 0; w < lanes; w++){
+    work.push((async function(){
+      for(;;){ const k = pickNext(); if(k < 0) return; state[k] = 1; await one(k); }
+    })());
+  }
+  await Promise.all(work);
+  BOOKCACHE[m.id] = urls;
+  return urls;
+}
+async function initPdf(tries){
+  const parts = (location.hash || '').replace(/^#\//, '').split('/');
+  if(parts[0] !== 'view'){ vProgHide(); return; }
+  const m = matnById(parts[1]);
+  if(!m || !m.pdf) return;
+  const sc = document.getElementById('vscroll');
+  if(!sc) return;
+  if(!window.PDFJS){
+    tries = tries || 0;
+    if(tries < 60){ setTimeout(function(){ initPdf(tries + 1); }, 100); return; }
+    if(!sc.dataset.ready) sc.innerHTML = '<div class="card" style="text-align:center">'
+      + '<div style="font-size:15px;font-weight:700;margin-bottom:6px">عارض الصفحات مش محمّل</div>'
+      + '<div style="color:var(--dim);font-size:13px;line-height:1.9">اقفل التطبيق وافتحه تاني، أو اعمل تحديث للصفحة.</div></div>';
+    return;
+  }
+  const n = pageCount(m);
+  if(sc.dataset.book !== m.id || sc.querySelectorAll('.vpg').length !== n){
+    let html = '';
+    for(let k = 0; k < n; k++) html += `<div class="vpg" data-i="${k}" style="aspect-ratio:1/${m.pdfRatio || 1.45}"><div class="vload">صفحة ${AR(k+1)}</div></div>`;
+    sc.innerHTML = html; sc.dataset.book = m.id; sc.dataset.ready = '';
+  }
+  if(sc.dataset.ready === '1'){ updatePgBar(); return; }
+  const cached = BOOKCACHE[m.id];
+  if(cached && cached.length === n){
+    fillSlots(sc, cached); sc.dataset.ready = '1'; updatePgBar(); return;
+  }
+  vProgShow(); vProgSet(0.01, 'بنحمّل الملف');
+  let doc;
+  try{
+    doc = await getPdfDoc(m, function(p, got, total){
+      const mb = b => AR(String((b / 1048576).toFixed(1)).replace('.', '٫'));
+      vProgSet(0.01 + 0.15 * p, total ? ('بنحمّل الملف · ' + mb(got) + ' من ' + mb(total) + ' م.ب') : 'بنحمّل الملف');
+    });
+  }catch(e){
+    vProgHide();
+    if((m.pages || []).length){ m.pdfFailed = true; route(); }
+    return;
+  }
+  if(!document.getElementById('vscroll')){ vProgHide(); return; }
+  try{
+    await renderAllPages(m, doc, sc);
+    sc.dataset.ready = '1';
+  }finally{
+    vProgHide();
+  }
+  updatePgBar();
+}
+function pageLabel(pg, i, n){
+  const pos = AR(i + 1) + ' من ' + AR(n);
+  return pg && pg.p ? ('صفحة ' + AR(pg.p) + ' · ' + pos) : ('صفحة ' + pos);
+}
+function initViewer(){
+  const sc = document.getElementById('vscroll');
+  if(!sc) return;
+  let lp = null, sx = 0, sy = 0, longPressed = false;
+  sc.addEventListener('touchstart', e => {
+    if(e.touches.length !== 1){ if(lp){ clearTimeout(lp); lp = null; } return; }
+    longPressed = false;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    lp = setTimeout(function(){
+      lp = null; longPressed = true;
+      const el = document.elementFromPoint(sx, sy);
+      const pg = (el && el.closest) ? el.closest('.vpg') : null;
+      const cv = pg ? pg.querySelector('canvas') : null;
+      if(cv){ zoomOpen(cv.toDataURL('image/jpeg', 0.86)); zoomHiRes(sc, pg); }
+      else { const im = pg ? pg.querySelector('img') : null; if(im){ zoomOpen(im.currentSrc || im.src); zoomHiRes(sc, pg); } }
+    }, 520);
+  }, {passive:true});
+  sc.addEventListener('touchmove', e => {
+    if(!e.touches.length || !lp) return;
+    if(Math.abs(e.touches[0].clientX - sx) > 8 || Math.abs(e.touches[0].clientY - sy) > 8){ clearTimeout(lp); lp = null; }
+  }, {passive:true});
+  sc.addEventListener('touchend', () => { if(lp){ clearTimeout(lp); lp = null; } }, {passive:true});
+  if(!window.__pgbarBound){
+    window.__pgbarBound = true;
+    window.addEventListener('scroll', updatePgBar, {passive:true});
+    window.addEventListener('resize', updatePgBar);
+    const sv = document.getElementById('vscroll'); if(sv) sv.addEventListener('scroll', updatePgBar, {passive:true});
+  }
+  updatePgBar();
+}
+function updatePgBar(){
+  const bar = document.getElementById('pgbar'); if(!bar) return;
+  const sc = document.getElementById('vscroll'); if(!sc) return;
+  const vp = sc.querySelectorAll('.vpg');
+  if(!vp.length) return;
+  const scTop = sc.getBoundingClientRect().top;
+  const mid = scTop + sc.clientHeight * 0.4;
+  let cur = 0;
+  for(let k = 0; k < vp.length; k++){
+    const r = vp[k].getBoundingClientRect();
+    if(r.top <= mid) cur = k; else break;
+  }
+  window.__curPg = cur;
+  bar.textContent = 'صفحة ' + AR(cur + 1) + ' من ' + AR(vp.length);
+}
+function noTxtHtml(){
+  return '<div class="card" style="text-align:center"><div style="font-size:15px;font-weight:700;margin-bottom:6px">النص مش متاح</div><div style="color:var(--dim);font-size:13px;line-height:1.9">الكتاب ده لسه مفيش له نسخة نصية نضيفة.</div></div>';
+}
+let TXTLINES = [], TXTQ2 = '';
+/* نسخة بخريطة مواضع — لتظليل نتايج البحث جوّه النص */
+function normArMap(s){
+  const out = [], map = [];
+  for(let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/.test(ch)) continue;
+    let c = ch;
+    if(c === '\u0623' || c === '\u0625' || c === '\u0622' || c === '\u0671') c = '\u0627';
+    else if(c === '\u0649') c = '\u064A';
+    else if(c === '\u0629') c = '\u0647';
+    out.push(c); map.push(i);
+  }
+  return { t: out.join(''), map: map };
+}
+function markLine(line, qn){
+  if(!qn) return esc(line);
+  const n = normArMap(line);
+  if(!n.t || n.t.indexOf(qn) < 0) return esc(line);
+  let out = '', pos = 0, idx = 0;
+  while(true){
+    const k = n.t.indexOf(qn, idx);
+    if(k < 0) break;
+    const s0 = n.map[k], e0 = n.map[k + qn.length - 1] + 1;
+    out += esc(line.slice(pos, s0)) + '<mark>' + esc(line.slice(s0, e0)) + '</mark>';
+    pos = e0; idx = k + qn.length;
+  }
+  return out + esc(line.slice(pos));
+}
+function renderTxtBody(){
+  const box = document.getElementById('txtbody');
+  if(!box) return 0;
+  const qn = TXTQ2 ? normArMap(TXTQ2).t : '';
+  const out = [];
+  let hits = 0;
+  TXTLINES.forEach(function(q){
+    if(/^صفحة\s/.test(q)){
+      out.push('<div style="text-align:center;color:#8b9b92;font-size:12px;margin:14px 0 6px">' + esc(q) + '</div>');
+      return;
+    }
+    const h = markLine(q, qn);
+    hits += (h.match(/<mark>/g) || []).length;
+    out.push('<p style="margin:0 0 .5em">' + h + '</p>');
+  });
+  box.innerHTML = out.join('');
+  const c = document.getElementById('txcount2');
+  if(c) c.textContent = TXTQ2 ? (hits ? AR(hits) + ' موضع' : 'مفيش') : '';
+  if(qn){
+    const first = box.querySelector('mark');
+    if(first) first.scrollIntoView({ block: 'center' });
+  }
+  return hits;
+}
+function bindTxtSearch(){
+  const inp = document.getElementById('txq2');
+  if(!inp) return;
+  inp.addEventListener('input', function(){
+    TXTQ2 = inp.value.trim();
+    renderTxtBody();
+  });
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); renderTxtBody(); } });
+}
+async function loadBookTxt(m, el){
+  if(!el) return;
+  if(!m || !m.txtUrl){ el.innerHTML = noTxtHtml(); return; }
+  try{
+    const r = await fetch(m.txtUrl, {cache:'no-cache'});
+    const ct = (r.headers.get('content-type')||'').toLowerCase();
+    if(!r.ok || ct.indexOf('text/plain') < 0) throw new Error('no txt');
+    const t = await r.text();
+    if(!t || t.replace(/\s/g,'').length < 40) throw new Error('empty');
+    TXTLINES = t.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+    TXTQ2 = '';
+    if(!TXTLLINES_OK()) throw new Error('empty');
+    renderTxtBody();
+    bindTxtSearch();
+  }catch(e){ el.innerHTML = noTxtHtml(); }
+}
+function TXTLLINES_OK(){ return TXTLINES.length > 3; }
+function vView(id){
+  const m = matnById(id);
+  if(!m) return vMutun();
+  const bm = bmList().indexOf(id) >= 0;
+  const dl = isDl(id);
+  const pgs = m.pages || [];
+  const wantScan = /\/s(\?|$)/.test(location.hash || '');
+  const hasText = !!m.textUrl;
+  const useText = hasText && !wantScan;
+  if(hasText){
+    if(useText){ m.pdf = m.textUrl; m.pdfCount = m.textCount; m.pdfRatio = m.textRatio; m.pdfParts = m.textParts || null; }
+    else { m.pdf = m.scanUrl; m.pdfCount = m.scanCount; m.pdfRatio = m.scanRatio; m.pdfParts = m.scanParts; }
+  }
+  const usePdf = !!(m.pdf && !m.pdfFailed);
+  const tabs = hasText
+    ? `<div class="tabs2">
+      <a class="${useText ? 'on' : ''}" href="#/view/${m.id}">نص</a>
+      <a class="${useText ? '' : 'on'}" href="#/view/${m.id}/s">النسخة المصورة</a>
+      ${jsonOk(m.id) ? `<a href="#/text/${m.id}">نسخ وبحث</a>` : ''}
+    </div>`
+    : `<div class="tabs2">
+      <span class="on">النسخة المصورة</span>
+      <a href="#/read/${m.id}">نص</a>
+    </div>`;
+  const head = `<div class="mtbar">
+      <button class="icb" onclick="location.hash='#/matn/${m.id}'" aria-label="رجوع">→</button>
+      <div class="mttl">${esc(m.n)}</div>
+      <button class="icb ${bm?'on':''}" onclick="toggleBm('${m.id}')" aria-label="علامة مرجعية"><svg viewBox="0 0 24 24">${ICONS.bm}</svg></button>
+    </div>${tabs}`;
+  if(useText && m.txtUrl){
+    return head + `<div id="txtwrap" dir="rtl" style="max-width:760px;margin:0 auto;padding:14px 14px 90px">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;position:sticky;top:0;background:var(--bg,#0b1c16);padding:6px 0;z-index:6">
+        <input id="txq2" placeholder="ابحث في نص الكتاب…" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font-family:inherit;font-size:15px">
+        <span id="txcount2" style="font-size:12px;color:#8b9b92;min-width:56px;text-align:center"></span>
+      </div>
+      <div id="txtbody" style="font-size:17px;line-height:2.15;text-align:justify;text-align-last:right;word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none"><div class="vload">بنجهّز النص…</div></div></div>
+      <div class="vfoot"><div class="row"><button class="btn ${dl?'pri':''}" onclick="downloadMatn('${m.id}')">${dlText(m, dl)}</button></div>
+      <div class="row"><a class="btn" href="#/view/${m.id}/s">النسخة المصورة</a></div></div>`;
+  }
+  if(!usePdf && !pgs.length){
+    return head + `<div class="card" style="text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">النسخة المصورة بتتجهز</div>
+        <div style="color:var(--dim);font-size:13px;line-height:1.9">ملف الطبعة الأصلية هيتحط هنا أول ما يوصل.</div>
+        <div class="row"><a class="btn" href="#/read/${m.id}">اقرأ النص المنسوخ</a></div>
+      </div>`;
+  }
+  const n = pageCount(m);
+  const ratio = m.pdfRatio || 1.45;
+  let pages;
+  if(usePdf){
+    pages = '';
+    for(let k = 0; k < n; k++){
+      pages += `<div class="vpg" data-i="${k}" style="aspect-ratio:1/${ratio}"><div class="vload">صفحة ${AR(k+1)}</div></div>`;
+    }
+  }else{
+    pages = pgs.map(function(pg, k){
+      const src = (dl && !navigator.onLine) ? (pg.o || pg.s) : pg.s;
+      return `<div class="vpg" data-i="${k}"><img src="${src}" data-small="${pg.o || pg.s}" loading="${k < 2 ? 'eager' : 'lazy'}" alt="صفحة ${AR(k+1)}"
+        onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src=this.dataset.small;}"></div>`;
+    }).join('');
+  }
+  return head + `
+    <div class="vscroll" id="vscroll" dir="rtl">${pages}
+    <div class="vfoot">
+      <div class="vhint">اسحب لتحت لتكمّل القراءة · دوس «تكبير» أو اضغط مطوّل على الصفحة عشان تزوّمها</div>
+      <div class="row"><button class="btn ${dl?'pri':''}" onclick="downloadMatn('${m.id}')">${dlText(m, dl)}</button></div>
+      ${m.pdf ? `<div class="row"><a class="btn" href="${m.pdf}" target="_blank" rel="noopener">افتح ملف الـPDF الأصلي</a></div>` : ''}
+    </div></div>
+    <div class="pgstrip"><button class="zbtn" onclick="zoomCurrent()" aria-label="تكبير الصفحة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg> تكبير</button><div class="pgbar" id="pgbar">صفحة ١ من ${AR(n)}</div></div>
+    <div class="zoom" id="zoom"><div class="zbar"><button class="zb" onclick="zoomClose()" aria-label="إغلاق">✕</button><span class="zl" id="zlbl">تكبير</span><span class="zsp"></span><button class="zb" onclick="zoomStep(-1)" aria-label="أصغر">−</button><button class="zb" onclick="zoomStep(1)" aria-label="أكبر">+</button></div><img id="zimg" src="" alt=""></div>`;
+}
+
+/* ================= تصفح المتن كاملًا (الأبواب + النص) ================= */
+function vRead(id){
+  const m = matnById(id);
+  if(!m) return vMutun();
+  if(HAVEJSON_READY && HAVEJSON[id] === false) return noJsonCard(m);
+  if(m.textUrl && !txOf(m)) return vView(id);
+  const tx = txOf(m);
+  const bm = bmList().indexOf(id) >= 0;
+  let body;
+  if(tx){
+    body = `<div class="sec-h" style="margin-top:14px"><b>الأبواب</b><span style="color:var(--dim);font-size:12px">${AR(tx.chapters.length)} باب</span></div>
+      <div class="list">${tx.chapters.map((ch,i)=>{
+        const cnt = ch.to - ch.from + 1;
+        return `<a class="m" href="#/chap/${m.id}/${i}">
+          <div class="top"><div class="n">${esc(ch.n)}</div><div class="pct">${AR(cnt)} ${esc(m.unit)}</div></div>
+          <div class="meta">${ch.from===ch.to ? 'البيت '+AR(ch.from) : unitPl(m.unit)+' '+AR(ch.from)+'–'+AR(ch.to)}</div></a>`;
+      }).join('')}</div>
+      <div class="row"><a class="btn" href="#/chap/${m.id}/all">اقرأ المتن كامل</a><button class="btn sm" onclick="copyMatn('${m.id}')">نسخ المتن</button></div>
+      ${(m.text==='jaz')?'<div class="warn">العدد ١٠٧ على ما في التطبيق والنص المحقَّق. في بعض الطبعات بيتان زائدان في الخاتمة مش من أصل النظم.</div>':''}`;
+  } else {
+    body = `<div class="card" style="text-align:center">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">النص تحت المراجعة</div>
+        <div style="color:var(--dim);font-size:13px;line-height:1.9">نص المتن هييجي من طبعة موثوقة ويراجَع قبل النشر.</div>
+      </div>`;
+  }
+  return `<div class="mtbar">
+      <button class="icb" onclick="location.hash='#/matn/${m.id}'" aria-label="رجوع">→</button>
+      <div class="mttl">${esc(m.n)}</div>
+      <button class="icb ${bm?'on':''}" onclick="toggleBm('${m.id}')" aria-label="علامة مرجعية"><svg viewBox="0 0 24 24">${ICONS.bm}</svg></button>
+    </div>
+    <div class="tabs2">
+      <a href="#/view/${m.id}">النسخة المصورة</a>
+      <span class="on">نص</span>
+    </div>
+    <div class="chiprow"><span class="chip">${esc(catById(m.cat).n)}</span><span class="chip">${m.size>1 ? AR(m.size)+' '+esc(m.unit) : (m.size?'':'العدد لسه')}</span>${isDl(m.id)?'<span class="chip">متحمّل على الجهاز</span>':''}</div>
+    ${body}`;
+}
+
+function vChap(id, idx){
+  const m = matnById(id);
+  if(!m) return vMutun();
+  const tx = (m.text && TEXTS[m.text]) ? TEXTS[m.text] : null;
+  if(!tx) return vRead(id);
+  const all = idx === 'all';
+  const i = all ? 0 : parseInt(idx,10);
+  const ch = tx.chapters[i];
+  if(!ch) return vRead(id);
+  const from = all ? 1 : ch.from, to = all ? tx.verses.length : ch.to;
+  let rows = '';
+  let cur = -1;
+  for(let n = from; n <= to; n++){
+    const v = tx.verses[n-1]; if(!v) continue;
+    const ci = tx.chapters.findIndex(c => n >= c.from && n <= c.to);
+    if(all && ci !== cur){ cur = ci; rows += `<div class="chap">${esc(tx.chapters[ci].n)}</div>`; }
+    rows += `<div class="ln">
+      <span class="num">${AR(v.n)}</span>
+      <div class="h">${v.h.map(esc).join('<span class="sep">•</span>')}</div></div>`;
+  }
+  const prev = i>0 ? `<a class="btn" href="#/chap/${m.id}/${i-1}">‹ السابق</a>` : `<span class="btn" style="opacity:.35">‹ السابق</span>`;
+  const next = i<tx.chapters.length-1 ? `<a class="btn" href="#/chap/${m.id}/${i+1}">التالي ›</a>` : `<span class="btn" style="opacity:.35">التالي ›</span>`;
+  return `<div class="back" onclick="location.hash='#/read/${m.id}'">→ ${esc(m.n)}</div>
+    <div class="mt-h"><div style="flex:1"><h1>${all ? esc(m.n) : esc(ch.n)}</h1>
+      <span class="chip">${all ? 'المتن كامل' : (ch.from===ch.to ? 'البيت '+AR(ch.from) : unitPl(m.unit)+' '+AR(ch.from)+'–'+AR(ch.to))}</span>
+      <span class="chip">${AR(to-from+1)} ${esc(m.unit)}</span></div></div>
+    <div class="card"><div class="row" style="margin-top:0">
+      <button class="btn sm" onclick="copyMatn('${m.id}')">نسخ المتن</button>
+      <a class="btn" href="#/read/${m.id}">كل الأبواب</a>
+    </div></div>
+    <div class="txt">${rows}</div>
+    ${all ? '' : `<div class="row">${prev}${next}</div>`}
+    <div class="foot">النص من نسخة التطبيق الحالية${m.text==='jaz'?' — والعدد ١٠٧':''}</div>`;
+}
+
+/* ================= الإعدادات ================= */
+let SET = LS.get('mt_set', {fs:1, nums:true});
+function applySet(){
+  document.documentElement.style.setProperty('--fs', SET.fs);
+  document.body.classList.toggle('hidenum', !SET.nums);
+}
+function setFs(v){ SET.fs = v; LS.set('mt_set', SET); applySet(); route(); }
+function toggleNums(){ SET.nums = !SET.nums; LS.set('mt_set', SET); applySet(); try{ Object.keys(BOOKCACHE).forEach(function(k){ delete BOOKCACHE[k]; }); }catch(e){} route(); }
+let CLR_ARM = 0, CLR_T = null;
+function clearData(){
+  if(!CLR_ARM){
+    CLR_ARM = 1; route();
+    clearTimeout(CLR_T);
+    CLR_T = setTimeout(function(){ CLR_ARM = 0; if(location.hash.indexOf('#/settings')===0) route(); }, 6000);
+    return;
+  }
+  clearTimeout(CLR_T); CLR_ARM = 0;
+  try{
+    Object.keys(localStorage).filter(function(k){ return k.indexOf('mt_') === 0; }).forEach(function(k){ localStorage.removeItem(k); });
+  }catch(e){}
+  try{ Object.keys(VP).forEach(function(k){ delete VP[k]; }); }catch(e){}
+  try{ Object.keys(BOOKCACHE).forEach(function(k){ delete BOOKCACHE[k]; }); }catch(e){}
+  try{ Object.keys(PDFDOCS).forEach(function(k){ delete PDFDOCS[k]; }); }catch(e){}
+  PLAN = null; DRAFT = null; SET = {fs:1, nums:true}; applySet();
+  toast('اتمسحت الخطة والتقدم');
+  location.hash = '#/memorize'; route();
+}
+function vSettings(){
+  return `<div class="back" onclick="history.back()">→ رجوع</div>
+    <div class="sec-h"><b>الإعدادات</b></div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gold2);margin-bottom:2px">حجم خط المتن</div>
+      <div class="seg2">
+        ${[[0.88,'صغير'],[1,'متوسط'],[1.18,'كبير']].map(([v,t])=>`<button class="${Math.abs(SET.fs-v)<0.01?'on':''}" onclick="setFs(${v})">${t}</button>`).join('')}
+      </div>
+      <div style="font-size:13px;color:var(--gold2);margin:16px 0 2px">أرقام الأبيات/السطور في النص</div>
+      <div class="seg2">
+        <button class="${SET.nums?'on':''}" onclick="${SET.nums?'':'toggleNums()'}">ظاهرة</button>
+        <button class="${SET.nums?'':'on'}" onclick="${SET.nums?'toggleNums()':''}">مخفية</button>
+      </div>
+      <div class="note">الاختيارات دي محفوظة على الجهاز بس.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gold2);margin-bottom:6px">تحديث المحتوى</div>
+      <div class="note" style="margin-top:0">لو الصور أو الصفحات طالعة نسخة قديمة، دوس هنا: بيمسح الكاش ويحمّل كل حاجة من جديد.</div>
+      <div class="row"><button class="btn" onclick="refreshContent()">تحديث المحتوى</button></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--gold2);margin-bottom:8px">بيانات النموذج</div>
+      <div class="row" style="margin-top:0"><button class="btn" onclick="clearData()" style="${CLR_ARM?'background:#7a2020;border-color:#b33;color:#ffd9d9':''}">${CLR_ARM?'متأكد؟ دوس تاني للمسح':'امسح الخطة والتقدم'}</button></div>
+      <div class="note">ده نموذج تجريبي — المتون والنصوص لسه بتتراجع.</div>
+    </div>`;
+}
+
+/* ================= الحفظ والمراجعة ================= */
+function wirdRange(){
+  const pm = planMatn();
+  if(!PLAN || !pm || !pm.size) return null;
+  const amt = PLAN.amount || 0;
+  const done = doneDays();
+  const from = Math.min(pm.size, done*amt + 1);
+  const to = Math.min(pm.size, from + amt - 1);
+  const rTo = Math.max(0, from - 1);
+  const rFrom = Math.max(1, rTo - amt*2 + 1);
+  return {m:pm, from, to, rFrom, rTo, amt};
+}
+function vMemorize(){
+  const dow = new Date().getDay();
+  const rec = (PLAN && PLAN.log && PLAN.log[todayKey()]) || {};
+  if(!PLAN){
+    return `<div class="sec-h"><b>الحفظ والمراجعة</b></div>
+      <div class="card plan empty">
+        <div class="e1">مفيش خطة شغالة</div>
+        <div class="e2">اعمل خطة حفظ ومراجعة، وتحدد المتن والأيام ومقدار الورد اليومي.</div>
+        <div class="row"><a class="btn pri" href="#/plan">أنشئ خطة جديدة</a></div>
+      </div>`;
+  }
+  const w = wirdRange();
+  const inPlan = (PLAN.days||[]).includes(dow);
+  const pct = w ? pctH(w.m) : 0;
+  const newBtn = `<div class="sec-h" style="margin-top:0"><b>خططك الحالية</b><a href="#/plan">تعديل ‹</a></div>`;
+  const planRow = w ? `<div class="m" style="cursor:default">
+      <div class="top"><div class="n">${esc(w.m.n)}</div><div class="pct">${AR(pct)}٪</div></div>
+      <div class="meta">حفظ ${AR(PLAN.amount)} ${esc(w.m.unit||'بيت')} · ${(PLAN.days||[]).map(d=>DAYS[d]).join('، ')||'—'} · ${PLAN.time?AR(PLAN.time):'—'}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>` : '';
+  const todayCard = w ? `<div class="card plan">
+      <div class="t">ورد النهاردة${inPlan?'':' · يوم راحة'}</div>
+      ${inPlan ? `
+      <div class="wird"><div><b>حفظ</b><span>${esc(w.m.n)} · ${unitPl(w.m.unit)} ${AR(w.from)}–${AR(w.to)}</span></div>
+        <a class="btn sm" href="#/matn/${w.m.id}">افتح النص</a></div>
+      <div class="wird"><div><b>مراجعة</b><span>${w.rTo? unitPl(w.m.unit)+' '+AR(w.rFrom)+'–'+AR(w.rTo) : 'مفيش مراجعة لسه'}</span></div>
+        <a class="btn sm" href="#/matn/${w.m.id}">افتح النص</a></div>
+      <div class="row"><button class="btn pri" onclick="markDay()">${rec.h?'✓ خلصت ورد النهاردة':'خلصت ورد النهاردة'}</button></div>`
+      : `<div class="d">مفيش ورد النهاردة — يوم راحة في خطتك.</div>`}
+      <div class="note">وقت نزول الورد: ${PLAN.time?AR(PLAN.time):'—'}${PLAN.offline?' · الخطة بدون إنترنت':''}</div>
+    </div>` : '';
+  return `<div class="sec-h" style="margin-top:4px"><b>الحفظ والمراجعة</b></div>
+    ${todayCard}
+    <div class="card">
+      <div class="ringwrap">
+        <div class="ring" style="--p:${pct}"><i>${AR(pct)}٪</i></div>
+        <div style="font-size:13px;color:var(--dim);line-height:1.9">نسبة الإنجاز في ${w?esc(w.m.n):'الخطة'}<br>خلصت ${AR(doneDays())} ورد من الخطة.</div>
+      </div>
+    </div>
+    ${newBtn}
+    <div class="list">${planRow}</div>
+    ${w?`<div class="row"><a class="btn" href="#/matn/${w.m.id}">روح لصفحة المتن</a></div>`:''}`;
+}
+
+
+/* ================= المراجعة ================= */
+function vReview(){
+  if(!PLAN){
+    return `<div class="back" onclick="history.back()">→ رجوع</div>
+      <div class="sec-h"><b>المراجعة</b></div>
+      <div class="card plan empty">
+        <div class="e1">مفيش ورد تحفظه لسه</div>
+        <div class="e2">المراجعة بتمشي على الورد اللي حفظته. اعمل خطة حفظ الأول وبعدها المراجعة هتفتح لوحدها.</div>
+        <div class="row"><a class="btn pri" href="#/pick">اعمل خطة حفظ</a></div>
+      </div>`;
+  }
+  const w = wirdRange();
+  if(!w){
+    return `<div class="back" onclick="history.back()">→ رجوع</div>
+      <div class="sec-h"><b>المراجعة</b></div>
+      <div class="card plan empty">
+        <div class="e1">المراجعة لسه مفيهاش حاجة</div>
+        <div class="e2">خلّص ورد حفظ واحد على الأقل، وبعدها هتلاقي هنا الورد اللي فات تراجعه.</div>
+        <div class="row"><a class="btn pri" href="#/memorize">روح للورد النهاردة</a></div>
+      </div>`;
+  }
+  const rec = (PLAN.log && PLAN.log[todayKey()]) || {};
+  const done = !!rec.r;
+  const hasRev = w.rTo > 0;
+  return `<div class="back" onclick="history.back()">→ رجوع</div>
+    <div class="sec-h"><b>المراجعة</b></div>
+    <div class="card plan">
+      <div class="t">${esc(w.m.n)}</div>
+      <div class="wird"><div><b>مراجعة</b><span>${hasRev ? unitPl(w.m.unit)+' '+AR(w.rFrom)+'–'+AR(w.rTo) : 'مفيش ورد قديم تراجعه لسه'}</span></div>
+        <a class="btn sm" href="#/matn/${w.m.id}">افتح النص</a></div>
+      <div class="wird"><div><b>حفظ النهاردة</b><span>${unitPl(w.m.unit)} ${AR(w.from)}–${AR(w.to)}</span></div>
+        <a class="btn sm" href="#/matn/${w.m.id}">افتح النص</a></div>
+      <div class="row"><button class="btn ${done?'':'pri'}" onclick="markReview()">${done?'✓ راجعتها النهاردة':'خلصت المراجعة'}</button></div>
+      <div class="note">${hasRev ? 'راجع الورد القديم مرة قبل ما تبدأ حفظ الجديد.' : 'أول يوم في الخطة مفيهوش مراجعة — ابدأ بالحفظ.'}</div>
+    </div>
+    <div class="row"><a class="btn" href="#/memorize">روح لصفحة الحفظ</a></div>`;
+}
+function markReview(){
+  if(!PLAN) return;
+  const k = todayKey();
+  PLAN.log = PLAN.log || {};
+  const cur = PLAN.log[k] || {};
+  if(cur.r) delete cur.r; else cur.r = true;
+  if(!cur.h && !cur.r) delete PLAN.log[k]; else PLAN.log[k] = cur;
+  LS.set('mt_plan', PLAN); route();
+  toast(cur.r ? 'تسجّلت المراجعة' : 'اتشالت المراجعة');
+}
+
+/* ================= الخطة ================= */
+function vPlan(){
+  const p = ensurePlan();
+  const m = p.matnId ? matnById(p.matnId) : null;
+  const days = Math.ceil((m && m.size ? m.size : 0) / Math.max(1, p.amount)) || 0;
+  const allOn = (p.days||[]).length === 7;
+  const dayChips = [6,0,1,2,3,4,5].map(i =>
+    `<div class="dchip ${(p.days||[]).includes(i)?'on':''}" onclick="toggleDay(${i})">${DAYS[i]}</div>`).join('');
+  return `<div class="back" onclick="history.back()">→ رجوع</div>
+    <div class="sec-h"><b>إضافة ورد حفظ</b></div>
+    ${m ? `<div class="chiprow"><span class="chip">${esc(m.n)}</span><span class="chip">${m.size?AR(m.size)+' '+esc(m.unit):'العدد لسه'}</span></div>`
+        : `<div class="card" style="text-align:center">
+             <div style="font-size:14px;font-weight:700;margin-bottom:10px">اختار المتن الأول</div>
+             <div class="row" style="margin-top:0"><a class="btn pri" href="#/pick">اختار من المتون</a></div>
+           </div>`}
+
+    <div class="opt2">
+      <div class="opt ${p.mode==='custom'?'on':''}" onclick="setMode('custom')">أحدد ورد لسه</div>
+      <div class="opt ${p.mode!=='custom'?'on':''}" onclick="setMode('auto')">حفظ حاجة معينة</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">الورد اليومي</div>
+      <div class="wirdrow">
+        <div class="wirdv"><b>${AR(p.amount)}</b> <span>${esc(p.unit||'بيت')}</span></div>
+        <div class="dur">${days?AR(days)+' يوم':'—'}</div>
+      </div>
+      <div class="step" style="margin-top:10px">
+        <button onclick="bumpAmount(1)">+</button>
+        <div class="v" style="color:var(--dim);font-size:12.5px">زد أو قل الورد اليومي</div>
+        <button onclick="bumpAmount(-1)">−</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">أيام الحفظ</div>
+      <div class="daygrid">
+        <div class="dchip wide ${allOn?'on':''}" onclick="toggleAllDays()">يوميًا</div>
+        ${dayChips}
+      </div>
+    </div>
+
+    <div class="card srow">
+      <div class="slbl">إكمال حفظ قديم</div>
+      <div class="sw ${p.complete?'on':''}" onclick="toggleComplete()"><i></i></div>
+    </div>
+
+    <label class="card srow" style="position:relative;overflow:hidden">
+      <div>
+        <div class="slbl">وقت نزول الورد يوميًا</div>
+        <div class="ssub">${fmtTime(p.time)}</div>
+      </div>
+      <span class="chev2">‹</span>
+      <input type="time" id="planTime" value="${p.time||'00:00'}" onchange="setTime(this.value)"
+        style="position:absolute;inset:0;opacity:0;width:100%;height:100%">
+    </label>
+
+    <div class="card srow">
+      <div class="slbl">خطة بدون إنترنت</div>
+      <div class="sw ${p.offline?'on':''}" onclick="toggleOffline()"><i></i></div>
+    </div>
+
+    <div class="row"><button class="btn pri big" onclick="savePlan()">حفظ الخطة</button></div>
+    <div class="note">«بدون إنترنت» و«إكمال حفظ قديم» لسه مفتاحين شكليين في النموذج. الخطة محفوظة على جهازك بس.</div>`;
+}
+
+/* ================= اختيار القسم والمتن ================= */
+function vPick(cat){
+  if(!cat){
+    return `<div class="back" onclick="history.back()">→ رجوع</div>
+      <div class="sec-h"><b>اختار القسم</b></div>
+      <div class="list">${CATS.map(c=>{
+        const n = catMatns(c.id).length;
+        return `<a class="lvrow" href="#/pick/${c.id}">
+          <span class="num"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--gold2);fill:none;stroke-width:1.8">${ICONS[c.icon]}</svg></span>
+          <span class="tx"><b>${esc(c.n)}</b><small>${AR(n)} ${n===1?'متن':'متون'}</small></span>
+          <span class="chev">‹</span></a>`;
+      }).join('')}</div>`;
+  }
+  const c = catById(cat);
+  const ms = catMatns(cat);
+  return `<div class="back" onclick="location.hash='#/pick'">→ الأقسام</div>
+    <div class="sec-h"><b>${esc(c?c.n:'')}</b></div>
+    <div class="list">${ms.map(m=>`<div class="m" onclick="startPlan('${m.id}')">
+      <div class="top"><div class="n">${esc(m.n)}</div><div class="pct">${m.size?AR(m.size)+' '+esc(m.unit):'—'}</div></div>
+      </div>`).join('')}</div>`;
+}
+
+/* ================= أفعال ================= */
+function newDraft(mid){
+  const m = mid ? matnById(mid) : null;
+  return {matnId: mid||null, amount:1, unit:(m&&m.unit)||'بيت', mode:'auto',
+          days:[0,1,2,3,4,5,6], time:'00:00', offline:false, complete:false, log:{}};
+}
+function ensurePlan(){
+  if(!DRAFT) DRAFT = PLAN ? JSON.parse(JSON.stringify(PLAN)) : newDraft(null);
+  if(!DRAFT.mode) DRAFT.mode = 'auto';
+  if(!DRAFT.days) DRAFT.days = [0,1,2,3,4,5,6];
+  if(!DRAFT.time) DRAFT.time = '00:00';
+  return DRAFT;
+}
+function fmtTime(t){
+  if(!t) return '—';
+  const parts = String(t).split(':');
+  let h = parseInt(parts[0],10), m = parseInt(parts[1]||'0',10);
+  if(isNaN(h)) return '—';
+  const per = h < 12 ? 'ص' : 'م';
+  let hh = h % 12; if(hh === 0) hh = 12;
+  return AR(hh) + ':' + AR(String(m||0).padStart(2,'0')) + ' ' + per;
+}
+function startPlan(mid){ DRAFT = newDraft(mid); location.hash = '#/plan'; route(); }
+function setMode(v){ const p = ensurePlan(); p.mode = v; route(); }
+function toggleComplete(){ const p = ensurePlan(); p.complete = !p.complete; route(); }
+function toggleAllDays(){
+  const p = ensurePlan();
+  p.days = (p.days||[]).length === 7 ? [] : [0,1,2,3,4,5,6];
+  route();
+}
+function toggleDay(i){
+  const p = ensurePlan();
+  const ix = p.days.indexOf(i);
+  if(ix>=0) p.days.splice(ix,1); else p.days.push(i);
+  p.days.sort((a,b)=>a-b);
+  route();
+}
+function bumpAmount(d){
+  const p = ensurePlan();
+  p.amount = Math.max(1, Math.min(2000, p.amount + d));
+  route();
+}
+function setTime(v){ const p = ensurePlan(); p.time = v; route(); }
+function toggleOffline(){ const p = ensurePlan(); p.offline = !p.offline; route(); }
+function markDay(){
+  const p = PLAN; if(!p) return;
+  const k = todayKey();
+  p.log = p.log || {};
+  const cur = p.log[k] || {};
+  if(cur.h) delete p.log[k]; else p.log[k] = {h:true, r:true};
+  LS.set('mt_plan', PLAN); route();
+  toast(cur.h ? 'اتشال تسجيل النهاردة' : 'تسجّل ورد النهاردة');
+}
+function savePlan(){
+  const d = ensurePlan();
+  if(!d.matnId){ toast('اختار المتن الأول'); location.hash = '#/pick'; return; }
+  const m = matnById(d.matnId);
+  d.unit = (m && m.unit) || d.unit;
+  PLAN = d; DRAFT = null;
+  LS.set('mt_plan', PLAN);
+  toast('اتحفظت الخطة');
+  location.hash = '#/memorize'; route(); window.scrollTo(0,0);
+}
+function newPlan(){
+  PLAN = null; LS.set('mt_plan', null); DRAFT = null;
+  location.hash = '#/pick'; return false;
+}
+function resetPlan(){ PLAN = null; DRAFT = null; LS.set('mt_plan', null); }
+
+/* ================= التوجيه ================= */
+function nav(){
+  const h = location.hash || '#/';
+  const on = /^#\/(mutun|cat|matn|read|view|chap|talib|level|madhhab)/.test(h) ? 'mutun'
+           : h.indexOf('#/plan')===0 ? 'plan'
+           : h.indexOf('#/memorize')===0 ? 'memo'
+           : h.indexOf('#/review')===0 ? 'memo'
+           : h.indexOf('#/settings')===0 ? 'set'
+           : h.indexOf('#/downloads')===0 ? 'dl'
+           : h.indexOf('#/pick')===0 ? 'plan' : 'home';
+  $('#nav').innerHTML = `
+    <a href="https://mehrabalilm.github.io/" class="${on==='home'?'on':''}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v11h5v-6h4v6h5V10"/></svg>الرئيسية</a>
+    <a href="#/mutun" class="${on==='mutun'?'on':''}"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>المتون</a>
+    <a href="#/downloads" class="${on==='dl'?'on':''}"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 12l5 5 5-5"/><path d="M5 20h14"/></svg>التحميلات</a>
+    <a href="#/memorize" class="${on==='memo'?'on':''}"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-4.2-2-7-2v13c2.8 0 5 .4 7 2"/><path d="M12 6c2-1.6 4.2-2 7-2v13c-2.8 0-5 .4-7 2"/><path d="M12 6v13"/></svg>المراجعة</a>
+    <a href="#/plan" class="${on==='plan'?'on':''}"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>الخطة</a>
+    <a href="#/plan" class="plus" onclick="return newPlan()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>جديدة</a>`;
+}
+
+/* ==== عرض النص للنسخ والبحث (نسخة تجريبية على البريفيو) ==== */
+let TXT = null, TXTQ = '', TXTHITS = [], TXTI = 0;
+function esc2(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hl(txt, q){
+  const e = esc2(txt);
+  if(!q) return e;
+  try{
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'g');
+    return e.replace(re, '<mark>$1</mark>');
+  }catch(err){ return e; }
+}
+function txtRender(){
+  const q = TXTQ;
+  let hits = 0;
+  const parts = TXT.pages.map(function(pg){
+    let body = '';
+    for(const ln of pg.l){
+      if(ln[0] === 'h'){ body += '<h3 class="txh">' + hl(ln[1], q) + '</h3>'; }
+      else if(ln[0] === 'n'){ body += '<div class="txn">' + hl(ln[1], q) + '</div>'; }
+      else { body += '<p class="txp">' + hl(ln[1].replace(/ \* /g, ' \u2756 '), q) + '</p>'; }
+    }
+    if(q){ hits += (body.match(/<mark>/g) || []).length; }
+    return '<section class="txpg" data-p="' + pg.p + '">' + body + '</section>';
+  }).join('');
+  TXTHITS = []; TXTI = 0;
+  return '<div class="txwrap">' +
+    '<div class="txbar"><input id="txq" placeholder="ابحث في نص الكتاب…" value="' + esc2(q) + '">' +
+    '<button id="txgo">بحث</button>' +
+    '<span id="txcount">' + (q ? AR(hits) + ' نتيجة' : '') + '</span></div>' +
+    '<div id="txbody">' + parts + '</div></div>';
+}
+function txtBind(){
+  const inp = document.getElementById('txq');
+  const go = document.getElementById('txgo');
+  if(!inp || !go) return;
+  const run = function(){
+    TXTQ = inp.value.trim();
+    const box = document.getElementById('txbody');
+    if(!box) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = txtRender();
+    const nb = tmp.querySelector('#txbody');
+    box.innerHTML = nb ? nb.innerHTML : '';
+    const ms = box.querySelectorAll('mark');
+    if(ms.length){ ms[0].scrollIntoView({block:'center'}); }
+    else { window.scrollTo(0, 0); }
+    const c = document.getElementById('txcount');
+    if(c) c.textContent = TXTQ ? (ms.length ? AR(ms.length) + ' نتيجة' : 'مفيش نتيجة') : '';
+  };
+  go.addEventListener('click', run);
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); run(); } });
+}
+function vText(id){
+  const m = matnById(id);
+  if(!m) return vMutun();
+  if(HAVEJSON_READY && HAVEJSON[id] === false) return noJsonCard(m);
+  if(!window.__txtFor || window.__txtFor !== id){
+    window.__txtFor = id;
+    TXT = null; TXTQ = '';
+    fetch('/books/t/' + id + '.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+      TXT = j; const app = document.getElementById('app');
+      if(app){ app.innerHTML = vText(id); txtBind(); }
+    }).catch(function(){ const app = document.getElementById('app'); if(app) app.innerHTML = '<div style="padding:24px">مفيش نص متاح للكتاب ده.</div>'; });
+  }
+  const head = '<div class="txhead"><a class="btn" href="#/view/' + m.id + '">‹ رجوع للصفحات</a>' +
+    '<div class="txttl">' + esc(m.n) + '</div></div>';
+  const css = '<style>' +
+    '.txwrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}' + 'body.txtmode .pv{display:none}' +
+    '.txhead{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;margin-top:0}' +
+    '.txttl{font-weight:700;font-size:16px;line-height:1.4}' +
+    '.txbar{position:static;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0d1f1b;padding:10px;border-radius:12px;margin-bottom:12px}' +
+    '.txbar input{flex:1;min-width:0;padding:9px 12px;border-radius:9px;border:1px solid #2c4a42;background:#0a1714;color:#eee;font-family:inherit;font-size:15px}' +
+    '.txbar button{padding:9px 14px;border-radius:9px;border:1px solid #b99a4a;background:#b99a4a;color:#12211d;font-family:inherit;font-weight:700}' +
+    '#txcount{color:#b99a4a;font-size:13px;white-space:nowrap;flex:0 0 100%;text-align:center;padding-top:6px;line-height:1.4}' +
+    '.txpg{background:#fdfcf8;color:#1a1a1a;border-radius:10px;padding:14px 16px;margin:0 0 12px}' +
+    '.txpg+.txpg{margin-top:16px}' +
+    '.txp{font-size:17px;line-height:2.05;margin:0 0 8px;text-align:justify}' +
+    '.txh{font-size:16px;color:#8a6d1f;margin:10px 0 6px;font-weight:700}' +
+    '.txn{color:#7a5f16;background:#f6efd9;border-right:3px solid #b99a4a;border-radius:6px;padding:7px 12px;margin:4px 0 12px;font-size:14px;line-height:1.85}' +
+    'mark{background:#ffe680;color:#111;padding:0 1px;border-radius:2px}' +
+    '.btn{display:inline-block;padding:6px 12px;border-radius:8px;border:1px solid #2c4a42;color:#b99a4a;text-decoration:none;font-size:14px}' +
+    '</style>';
+  if(!TXT) return css + head + '<div style="padding:24px;text-align:center">بنحمّل النص…</div>';
+  return css + head + txtRender();
+}
+
+function route(){
+  if(typeof vProgHide === 'function') vProgHide();
+  const h = location.hash || '#/';
+  const p = h.replace(/^#\//,'').split('?')[0].split('/');
+  let html;
+  if(p[0]==='') html = vHome();
+  else if(p[0]==='mutun') html = vMutun();
+  else if(p[0]==='talib') html = vTalib();
+  else if(p[0]==='level') html = vLevel(p[1]);
+  else if(p[0]==='cat') html = vCat(p[1]);
+  else if(p[0]==='madhhab') html = vMadhhab(p[1]);
+  else if(p[0]==='usul') html = vUsul(p[1]);
+  else if(p[0]==='matn') html = vMatn(p[1]);
+  else if(p[0]==='read') html = vRead(p[1]);
+  else if(p[0]==='view') html = vView(p[1]);
+  else if(p[0]==='text') html = vText(p[1]);
+  else if(p[0]==='chap') html = vChap(p[1], p[2]);
+  else if(p[0]==='memorize') html = vMemorize();
+  else if(p[0]==='review') html = vReview();
+  else if(p[0]==='settings') html = vSettings();
+  else if(p[0]==='plan') html = vPlan();
+  else if(p[0]==='downloads') html = vDownloads();
+  else if(p[0]==='pick') html = vPick(p[1]);
+  else html = vHome();
+  $('#app').innerHTML = html;
+  document.body.classList.toggle('reading', p[0]==='chap' || p[0]==='read' || p[0]==='view' || p[0]==='text');
+  document.body.classList.toggle('txtmode', p[0]==='text');
+  let bleed = false;
+  if(p[0]==='view'){ const vm = matnById(p[1]); bleed = !!(vm && ((vm.pdf && !vm.pdfFailed) || (vm.pages||[]).length)); }
+  document.body.classList.toggle('bleed', bleed);
+  initViewer();
+  initPdf();
+  if(p[0]==='view'){ const tw = document.getElementById('txtwrap'); if(tw) loadBookTxt(matnById(p[1]), tw); }
+  if(p[0]==='text'){ txtBind(); }
+  VDIR = 0;
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>window.scrollTo(0,0));
+  nav();
+}
+applySet();
+window.addEventListener('hashchange', route);
+route();
+
+/* تسجيل service worker عشان التطبيق يفتح بدون نت */
+if('serviceWorker' in navigator){
+  addEventListener('load', function(){ navigator.serviceWorker.register('/mutoon/sw.js', {scope:'/mutoon/'}).catch(function(){}); });
+}
+</script>
+
+<script>
+/* اضغط على منطقة القراءة => الشريط العلوي يختفي، واضغط تاني => يرجع. الشريط اللي تحت زي ما هو. */
+(function(){
+  var sx=0, sy=0, st=0, moved=false, active=false, multi=false;
+  function ignored(t){
+    if(!t || !t.closest) return false;
+    return !!t.closest('.mtbar,.tabs2,nav.b,.pgstrip,.setbtn,.toast,.pv,.icb,button,a,input,textarea,select,label,#menu,#panel,#top');
+  }
+  document.addEventListener('pointerdown', function(e){
+    if(e.pointerType==='mouse' && e.button!==0){ active=false; return; }
+    if(e.isPrimary===false){ multi=true; active=false; return; }
+    multi=false; active=true; moved=false; sx=e.clientX; sy=e.clientY; st=Date.now();
+  }, {passive:true});
+  document.addEventListener('pointermove', function(e){
+    if(!active) return;
+    if(Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10) moved=true;
+  }, {passive:true});
+  document.addEventListener('pointercancel', function(){ active=false; });
+  document.addEventListener('pointerup', function(e){
+    if(!active) return; active=false;
+    if(multi||moved||(Date.now()-st)>450) return;
+    if(!document.querySelector('.mtbar')) return;
+    if(ignored(e.target)) return;
+    document.body.classList.toggle('chromeoff');
+  }, {passive:true});
+})();
+</script>
+<script>
+/* محراب العلم — تنزيل المكتبة كلها للعمل بدون نت */
+(function () {
+  var WIFI = false;
+  try { var c = navigator.connection; WIFI = !!(c && !c.saveData && c.type === 'wifi'); } catch (e) {}
+
+  function sw() { return navigator.serviceWorker && navigator.serviceWorker.controller; }
+
+  window.offlineCard = function () {
+    return '<div class="card" style="margin-bottom:10px">' +
+      '<div style="font-size:15px;font-weight:700;margin-bottom:6px">نزّل المكتبة كلها</div>' +
+      '<div style="color:var(--dim);font-size:13px;line-height:1.9">' +
+      (WIFI ? 'بتنزل لوحدها في الخلفية على الواي فاي.' : 'على الواي فاي بتنزل لوحدها في الخلفية. على بيانات الموبايل اضغط الزرار.') +
+      '</div>' +
+      '<div id="ofc-prog" style="color:var(--gold);font-size:13px;margin-top:6px"></div>' +
+      '<div class="row"><button class="btn pri" onclick="downloadAllBooks()">نزّل كل الكتب (٣٣٢ ميجا)</button></div>' +
+      '</div>';
+  };
+
+  window.downloadAllBooks = function () {
+    var s = sw();
+    if (!s) { alert('اقفل الصفحة وافتحها تاني وجرّب'); return; }
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    var el = document.getElementById('ofc-prog');
+    if (el) el.textContent = 'بيبدأ التنزيل…';
+    s.postMessage({ type: 'BOOKS_DOWNLOAD' });
+  };
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {}, el = document.getElementById('ofc-prog');
+      if (!el) return;
+      if (d.type === 'books-progress') el.textContent = 'بيتنزّل… ' + d.done + ' من ' + d.total + ' كتاب';
+      if (d.type === 'books-done') {
+        if (d.full) el.textContent = 'المساحة على جهازك خلصت — اتمسح ' + d.added + ' ملف بس. فضّي مساحة وجرّب تاني.';
+        else if (d.failed) el.textContent = 'خلص مع ' + d.failed + ' ملف ما نزلش — جرّب تاني على نت أحسن.';
+        else el.textContent = 'خلص — ' + d.added + ' ملف جديد اتخزن';
+      }
+    });
+  }
+
+  // تنزيل تدريجي تلقائي على الواي فاي: دفعة صغيرة كل مرة يفتح التطبيق
+  if (WIFI) {
+    setTimeout(function () { var s = sw(); if (s) s.postMessage({ type: 'BOOKS_DOWNLOAD', mode: 'texts' }); }, 8000);
+  }
+})();
+</script>
+</body>
+</html>
