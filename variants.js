@@ -148,7 +148,7 @@
   var NAVS={
     '1':[['home','#/','الرئيسية',I.home],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]],
     '2':[['home','#/','الرئيسية',I.home],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['prayer','#/prayer','المواقيت',I.clock]],
-    '3':[['home','#/','الرئيسية',I.home],['mutun',MIRROR+'/mutun/','المتون',I.matn],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
+    '3':[['home','#/','الرئيسية',I.home],['mutun','/mutoon/','المتون',I.matn],['mushaf','./mushaf/','المصحف',I.book],['adhkar','#/adhkar','الأذكار',I.beads],['more','#/more','المزيد',I.more]]
   };
   function buildNav(){
     var nav=$('nav.bottom'); if(!nav) return;
