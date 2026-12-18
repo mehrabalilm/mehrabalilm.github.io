@@ -176,7 +176,7 @@
         '<a class="v1-btn" href="'+mushafHref(r.s,r.a)+'">افتح المصحف</a>'
       : '<div class="v1-lbl">آية اليوم</div><div class="v1-surah">سورة '+esc(v?v.surah:'')+'</div>'+
         '<div class="v1-aya">﴿ '+esc(v?v.text:'')+' ﴾</div>'+
-        '<a class="v1-btn" href="'+MIRROR+'/mushaf/">افتح المصحف</a>';
+        '<a class="v1-btn" href="'+'./mushaf/">افتح المصحف</a>';
     var rows=[['#/prayer','مواقيت الصلاة',p?esc(p.city):''],['#/adhkar','الأذكار',''],['#/hifz','الحفظ والورد',w.done?AR(w.done)+'/'+AR(w.plan):''],
       ['#/goals','أهدافي اليومية',''],['#/qibla','اتجاه القبلة',''],['#/tuhfa','المتون','']];
     return '<div class="v1">'+
@@ -263,7 +263,7 @@
         '<div class="v3-brand">'+svg(I.beads)+'<b>محراب العلم</b></div>'+
         '<div class="v3-hi">'+greet()+'</div>'+
         '<div class="v3-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
-        '<div class="v3-cta"><a class="pri" href="#/adhkar">تابع أذكارك</a><a class="sec" href="'+MIRROR+'/mushaf/">المصحف</a></div>'+
+        '<div class="v3-cta"><a class="pri" href="#/adhkar">تابع أذكارك</a><a class="sec" href="'+'./mushaf/">المصحف</a></div>'+
       '</div>'+
       '<div class="v3-dialwrap"><div class="v3-dial">'+dots+
         '<div class="lbl">الصلاة القادمة</div>'+
