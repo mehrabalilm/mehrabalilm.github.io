@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v81';
+const VERSION = 'v82';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -24,7 +24,7 @@ const CORE = [
 ];
 
 const MUSHAF_TOTAL = 604;
-const pageUrl = n => '/mushaf/pages/p' + ('00' + n).slice(-3) + '.webp';
+const pageUrl = n => './mushaf/pages/p' + ('00' + n).slice(-3) + '.webp';
 
 /* ملفات لازم تفضل طازة (كود التطبيق) */
 const CODE = /\/(v3\.js|goals\.js|features\.js|variants\.js|style2\.js|owner-bg\.js|numeral\.js|offline\.js|sw\.js|index\.html|themes\/[a-z0-9]+\.css)?$/;
@@ -133,11 +133,12 @@ async function broadcast(msg) {
 
 let downloading = false;
 
-async function downloadMushaf() {
+async function downloadMushaf(limit) {
   if (downloading) return;
   downloading = true;
   const c = await caches.open(MUSHAF);
-  let done = 0, failed = 0;
+  let done = 0, failed = 0, added = 0;
+  const max = limit > 0 ? limit : 0;   // 0 = الكل
   try {
     for (let n = 1; n <= MUSHAF_TOTAL; n++) {
       const u = pageUrl(n);
@@ -146,11 +147,12 @@ async function downloadMushaf() {
         const have = await c.match(abs);
         if (!have) {
           const res = await fetch(abs, { cache: 'reload' });
-          if (res && res.ok) await c.put(abs, res);
+          if (res && res.ok) { await c.put(abs, res); added++; }
           else failed++;
         }
       } catch (err) { failed++; }
       done++;
+      if (max && added >= max) break;
       if (done % 3 === 0 || done === MUSHAF_TOTAL) {
         broadcast({ type: 'mushaf-progress', done, total: MUSHAF_TOTAL, failed });
       }
@@ -178,7 +180,7 @@ self.addEventListener('message', e => {
     return;
   }
   if (d.type === 'MUSHAF_DOWNLOAD') {
-    e.waitUntil(downloadMushaf());
+    e.waitUntil(downloadMushaf(d.limit || 0));
     return;
   }
   if (d.type === 'MUSHAF_CLEAR') {
