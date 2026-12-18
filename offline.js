@@ -1,5 +1,5 @@
 /* محراب العلم — العمل بدون نت
-   صفحة واحدة: حالة الحفظ على الجهاز، وتحميل صفحات المصحف كاملة.
+   صفحة واحدة: الموقع شغال بدون نت، والتنزيل بيحصل لوحده في الخلفية.
    بتشتغل مع sw.js: بتبعتله رسائل وبتستقبل منه التقدّم. */
 (function () {
   'use strict';
@@ -24,50 +24,18 @@
   function render() {
     var app = document.getElementById('app');
     if (!app) return;
-    var pct = Math.round(state.pages / TOTAL * 100);
-    var full = state.pages >= TOTAL;
     var inner =
       '<div class="p-head"><h2>العمل بدون نت</h2></div>' +
-      card('<b style="color:var(--gold2)">الموقع محفوظ على جهازك</b><br>' +
-        'الأذكار والمواقيت والقبلة والتحفة والجزرية والورد — كلها بتفتح من غير نت بعد أول زيارة.') +
-      card('<b>صفحات المصحف</b><br>' +
-        '<span id="of-n">' + (full ? 'كاملة محفوظة' : state.pages + ' من ' + TOTAL + ' صفحة محفوظة') + '</span>' +
-        '<div style="height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:10px 0 6px">' +
-        '<i id="of-bar" style="display:block;height:100%;width:' + pct + '%;background:var(--gold);border-radius:99px;transition:width .3s"></i></div>' +
-        '<small style="color:var(--ink-faint)">بيتنزّل لوحده في الخلفية على الواي فاي، ٤٠ صفحة كل مرة تفتح فيها التطبيق. على بيانات الموبايل ما بيتنزّلش لوحده — بس اللي تقراه والزرار.</small>' +
-        '<div id="of-msg" style="margin-top:8px;color:var(--gold2);font-size:13.5px"></div>') +
-      (full ? btn('of-clear', 'مسح صفحات المصحف من الجهاز') : btn('of-dl', state.downloading ? 'جارٍ التحميل…' : 'تحميل المصحف كامل', true)) +
-      '<div id="of-size" style="text-align:center;color:var(--ink-faint);font-size:12.5px;margin-top:4px"></div>' +
-      card('<b>المتون</b><br>ليها تنزيلها جوه تطبيق المتون نفسه: افتح «المتون» ← «التحميلات» ← حمّل الكتب. المكتبة كلها ٣٣٢ ميجا.') +
-      card('<b>اللي محتاج نت</b><br>التلاوات الصوتية (بتتحمّل من صفحة كل سورة) وسؤال «المحراب» — دول محتاجين اتصال.') +
+      card('<b style="color:var(--gold2)">الموقع بيفتح بدون نت</b><br>' +
+        'الأذكار والمواقيت والقبلة والتحفة والجزرية والورد والمصحف — كلها بتشتغل من غير اتصال بعد أول زيارة.') +
+      card('<b>بيتنزّل لوحده</b><br>المصحف بينزل في الخلفية على الواي فاي من غير ما تعمل حاجة. على بيانات الموبايل ما بينزلش لوحده.') +
+      card('<b>اللي محتاج نت</b><br>التلاوات الصوتية وسؤال «المحراب» — دول محتاجين اتصال.') +
       '<div class="p-note">محراب العلم · يعمل بدون اتصال</div>';
     app.innerHTML = inner;
     document.body.classList.remove('is-home');
     try { setNav('more'); } catch (e) {}
     window.scrollTo(0, 0);
-    wire();
     askStatus();
-    estimate();
-  }
-
-  function wire() {
-    var dl = $('#of-dl');
-    if (dl) dl.onclick = function () {
-      var c = sw();
-      if (!c) { $('#of-msg').textContent = 'سجّل الخدمة لسه بيجهز — اقفل الصفحة وافتحها تاني.'; return; }
-      if (!confirm('هيتم تحميل ' + TOTAL + ' صفحة مصحف على جهازك، حجمها حوالي ١٨٠ ميجا. تحب تكمل؟')) return;
-      state.downloading = true;
-      this.textContent = 'جارٍ التحميل…';
-      this.disabled = true;
-      try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-      c.postMessage({ type: 'MUSHAF_DOWNLOAD' });
-    };
-    var cl = $('#of-clear');
-    if (cl) cl.onclick = function () {
-      var c = sw(); if (!c) return;
-      if (!confirm('مسح صفحات المصحف المحفوظة؟ هتحتاج نت تاني عشان تقراها.')) return;
-      c.postMessage({ type: 'MUSHAF_CLEAR' });
-    };
   }
 
   function askStatus() {

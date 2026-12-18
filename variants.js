@@ -208,7 +208,7 @@
     var dotsN=(w.plan>1)?Math.min(7,w.plan):0, dotHtml='';
     for(var i=0;i<dotsN;i++) dotHtml+='<i class="'+(i<Math.round(w.done/Math.max(1,w.plan)*dotsN)?'on':'')+'"></i>';
     var tiles=[['./mushaf/','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
-      ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock],['#/offline','أوفلاين','حمّل المصحف على جهازك',I.dl]];
+      ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock],['#/offline','أوفلاين','بيشتغل بدون نت',I.dl]];
     return '<div class="v2">'+
       '<div class="v2-hi">'+greet()+'</div>'+
       '<div class="v2-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
@@ -303,7 +303,7 @@
         row('#/hifz',I.leaf,'الحفظ والورد','وردك اليومي ومراجعتك')+
         row('#/goals',I.target,'أهدافي اليومية','خطة قراءة بمقدار وموعد')+
         row('#/share',I.share,'بطاقة مشاركة','آية أو فائدة مع رابط التطبيق')+
-        row('#/offline',I.dl,'العمل بدون نت','حمّل المصحف كامل على جهازك')+
+        row('#/offline',I.dl,'العمل بدون نت','الموقع بيشتغل من غير اتصال')+
       '</div>'+
       '<div class="p-list">'+
         row('./event/',I.cup,'مسابقة الذكر','ترتيب المشاركين والنتيجة')+
