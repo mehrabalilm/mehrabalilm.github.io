@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v83';
+const VERSION = 'v84';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -20,7 +20,9 @@ const CORE = [
   './icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/badge-96.png',
   './takbeer.mp3', './adhan.mp3',
   './event/', './event/index.html',
-  './mushaf/', './mushaf/index.html', './mushaf/safemap.json'
+  './mushaf/', './mushaf/index.html', './mushaf/safemap.json',
+  './mushaf/pages/p001.webp', './mushaf/pages/p002.webp', './mushaf/pages/p003.webp',
+  './mushaf/pages/p004.webp', './mushaf/pages/p005.webp'
 ];
 
 const MUSHAF_TOTAL = 604;
