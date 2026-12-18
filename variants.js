@@ -209,7 +209,7 @@
     var tiles=[[MIRROR+'/mushaf/','المصحف','اقرأ بالصفحة أو بالسورة',I.book],['#/adhkar','الأذكار','أذكار الصباح والمساء',I.beads],
       ['#/hifz','الحفظ والورد','وردك ومراجعتك',I.leaf],['#/prayer','المواقيت','مدينتك والتنبيه',I.clock]];
     return '<div class="v2">'+
-      '<div class="v2-hi">'+greet()+'، محمد</div>'+
+      '<div class="v2-hi">'+greet()+'</div>'+
       '<div class="v2-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
       '<div class="v2-dial">'+dots+
         '<div class="lbl">الصلاة القادمة</div>'+
@@ -260,7 +260,7 @@
     return '<div class="v3">'+
       '<div class="v3-hero">'+
         '<div class="v3-brand">'+svg(I.beads)+'<b>محراب العلم</b></div>'+
-        '<div class="v3-hi">'+greet()+'، محمد</div>'+
+        '<div class="v3-hi">'+greet()+'</div>'+
         '<div class="v3-sub">'+esc(todayLine())+' · '+esc(pl.city?pl.city[0]:'')+'</div>'+
         '<div class="v3-cta"><a class="pri" href="#/adhkar">تابع أذكارك</a><a class="sec" href="'+MIRROR+'/mushaf/">المصحف</a></div>'+
       '</div>'+
