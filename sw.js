@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v86';
+const VERSION = 'v87';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -134,17 +134,32 @@ async function broadcast(msg) {
 }
 
 let downloading = false;
+/* آخر حاجة الصفحة قالتها عن الاتصال: true/false، و null يعني مش عارفين */
+let netWifi = null;
+
+/* هل إحنا على واي فاي؟ null = مش عارف */
+function wifiNow() {
+  if (netWifi !== null) return netWifi;
+  try {
+    const c = self.navigator && self.navigator.connection;
+    if (!c) return null;
+    if (c.saveData) return false;
+    return c.type ? c.type === 'wifi' : null;
+  } catch (e) { return null; }
+}
 
 async function downloadMushaf(limit) {
   if (downloading) return;
   downloading = true;
   const c = await caches.open(MUSHAF);
-  let done = 0, failed = 0, added = 0, full = false;
+  let done = 0, failed = 0, added = 0, full = false, stopped = false;
   const max = limit > 0 ? limit : 0;   // 0 = الكل
   try {
     for (let n = 1; n <= MUSHAF_TOTAL; n++) {
       const u = pageUrl(n);
       const abs = new URL(u, self.registration.scope).href;
+      /* وقف قبل الصفحة دي لو الاتصال بقى مش واي فاي */
+      if (wifiNow() === false) { stopped = true; break; }
       try {
         const have = await c.match(abs);
         if (!have) {
@@ -163,7 +178,7 @@ async function downloadMushaf(limit) {
     }
   } finally {
     downloading = false;
-    broadcast({ type: 'mushaf-done', pages: await mushafCount(), done, total: MUSHAF_TOTAL, failed, full });
+    broadcast({ type: 'mushaf-done', pages: await mushafCount(), done, total: MUSHAF_TOTAL, failed, full, stopped, net: wifiNow() });
   }
 }
 
@@ -183,7 +198,12 @@ self.addEventListener('message', e => {
     })());
     return;
   }
+  if (d.type === 'MUSHAF_NET') {
+    netWifi = !!d.wifi;
+    return;
+  }
   if (d.type === 'MUSHAF_DOWNLOAD') {
+    if (typeof d.wifi === 'boolean') netWifi = d.wifi;
     e.waitUntil(downloadMushaf(d.limit || 0));
     return;
   }

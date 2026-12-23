@@ -19,16 +19,31 @@
       ';color:' + (primary ? '#1a1206' : 'var(--ink)') + ';font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">' + label + '</button>';
   }
 
-  var state = { pages: 0, downloading: false, usage: 0 };
+  var state = { pages: 0, downloading: false, usage: 0, persist: null };
+
+  /* المتصفح بيقول نوع الاتصال ولا لأ؟ (سفاري مش بيقول) */
+  function connKnown() {
+    try {
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return !!(c && c.type);
+    } catch (e) { return false; }
+  }
+  function onOfflineRoute() { return (location.hash || '').indexOf('#/offline') === 0; }
 
   function render() {
     var app = document.getElementById('app');
     if (!app) return;
+    var auto = connKnown()
+      ? 'المصحف بينزل في الخلفية على الواي فاي من غير ما تعمل حاجة. على بيانات الموبايل ما بينزلش لوحده.'
+      : 'التنزيل التلقائي مش مضمون على الجهاز ده، لأن المتصفح مش بيقول نوع الاتصال. صفحات المصحف بتتخزن لوحدها أول ما تفتحها والنت شغال.';
+    var space = state.persist === false
+      ? '<br>المتصفح مش ضامن يحفظ المساحة على الجهاز ده، فممكن يمسح الصفحات لو المساحة قلت.'
+      : '';
     var inner =
       '<div class="p-head"><h2>العمل بدون نت</h2></div>' +
       card('<b style="color:var(--gold2)">الموقع بيفتح بدون نت</b><br>' +
         'الأذكار والمواقيت والقبلة والتحفة والجزرية والورد والمصحف — كلها بتشتغل من غير اتصال بعد أول زيارة.') +
-      card('<b>بيتنزّل لوحده</b><br>المصحف بينزل في الخلفية على الواي فاي من غير ما تعمل حاجة. على بيانات الموبايل ما بينزلش لوحده.') +
+      card('<b>بيتنزّل لوحده</b><br>' + auto + space) +
       card('<b>اللي محتاج نت</b><br>التلاوات الصوتية وسؤال «المحراب» — دول محتاجين اتصال.') +
       '<div class="p-note">محراب العلم · يعمل بدون اتصال</div>';
     app.innerHTML = inner;
@@ -67,9 +82,11 @@
     if (msg.type === 'mushaf-done') {
       state.downloading = false;
       if (typeof msg.pages === 'number') state.pages = msg.pages;
-      if (msg.full) driving = false;
-      render();
-      if (!msg.full && state.pages < TOTAL) nextBatch();
+      /* وقفنا عشان النت اتغيّر أو المساحة خلصت: مانكملش لوحدنا */
+      if (msg.full || msg.net === false || state.pages >= TOTAL) driving = false;
+      /* مانغيّرش الشاشة اللي المستخدم واقف عليها، إلا لو هو في صفحة الأوفلاين */
+      if (onOfflineRoute()) render();
+      if (!msg.full && msg.net !== false && state.pages < TOTAL) nextBatch();
       if (msg.full) {
         var el = $('#of-msg');
         if (el) el.textContent = 'المساحة على جهازك خلصت — اتمسح ' + state.pages + ' صفحة بس. فضّي شوية مساحة وجرّب تاني.';
@@ -81,7 +98,7 @@
     }
     if (msg.type === 'mushaf-cleared') {
       state.pages = 0;
-      render();
+      if (onOfflineRoute()) render();
       return;
     }
     var pct = Math.round(state.pages / TOTAL * 100);
@@ -115,14 +132,32 @@
       return c.type === 'wifi';
     } catch (e) { return false; }
   }
-  var driving = false;
-  function autoPrefetch() {
-    if (!isWifi()) return;
-    var c = sw(); if (!c) return;
-    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  var driving = false, retryTimer = null, statusAsked = false;
+
+  function startDownload() {
+    var c = sw();
+    if (!c || !isWifi()) return false;
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().then(function (ok) { state.persist = !!ok; }).catch(function () {});
+      }
+    } catch (e) {}
     driving = true;
-    c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20 });
+    c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20, wifi: true });
+    return true;
   }
+
+  /* أول زيارة على نت بطيء: الـSW بيتفعّل بعد الخمس ثواني، فبنعيد المحاولة بدل ما نسيبها */
+  function tryStart(tries) {
+    tries = tries || 0;
+    var c = sw();
+    if (c && !statusAsked) { statusAsked = true; c.postMessage({ type: 'OFFLINE_STATUS' }); }
+    if (driving || state.pages >= TOTAL) return;
+    if (startDownload()) return;
+    if (tries >= 24 || retryTimer) return;
+    retryTimer = setTimeout(function () { retryTimer = null; tryStart(tries + 1); }, 5000);
+  }
+
   /* يكمّل لوحده لحد ما الـ604 تخلص، طول ما الصفحة مفتوحة وعلى الواي فاي */
   function nextBatch() {
     if (!driving) return;
@@ -131,11 +166,29 @@
     if (state.pages >= TOTAL) { driving = false; return; }
     setTimeout(function () {
       var c = sw();
-      if (c) c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20 });
+      if (c) c.postMessage({ type: 'MUSHAF_DOWNLOAD', limit: 20, wifi: isWifi() });
     }, 1200);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(autoPrefetch, 5000); });
-  else setTimeout(autoPrefetch, 5000);
+
+  /* الاتصال اتغيّر: بلّغ الـSW عشان يوقف جوه الدفعة، وابدأ تاني لو رجع واي فاي */
+  function reportNet() {
+    var c = sw();
+    if (c) c.postMessage({ type: 'MUSHAF_NET', wifi: isWifi() });
+    if (isWifi() && !driving) tryStart();
+  }
+  try {
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && conn.addEventListener) conn.addEventListener('change', reportNet);
+  } catch (e) {}
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (driving) { if (state.pages < TOTAL) nextBatch(); }
+    else tryStart();
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(tryStart, 5000); });
+  else setTimeout(tryStart, 5000);
 
   /* فتح الصفحة مباشرة على #/offline (مش عن طريق التنقل) */
   function boot() {
