@@ -5,7 +5,7 @@
    - أي ملف تاني من نفس الموقع يتخزن أول ما يتحمّل.
    - الصوت والـAPIs (اسأل المحراب، المسابقة، لوحة المالك) بتيجي من النت مباشرة ومش بتتخزن.
 */
-const VERSION = 'v87';
+const VERSION = 'v88';
 const CACHE = 'mehrab-' + VERSION;      // قشرة التطبيق
 const MUSHAF = 'mehrab-mushaf';          // صفحات المصحف
 const AUDIO = 'mal-audio';               // صوت التلاوات (تحميل يدوي موجود أصلاً)
@@ -150,6 +150,12 @@ function wifiNow() {
 
 async function downloadMushaf(limit) {
   if (downloading) return;
+  /* ما فيش تنزيل كامل غير على واي فاي مؤكد: أي شك (null) = مفيش تنزيل */
+  if (wifiNow() !== true) {
+    broadcast({ type: 'mushaf-done', pages: await mushafCount(), done: 0, total: MUSHAF_TOTAL,
+                failed: 0, full: false, stopped: true, net: wifiNow() });
+    return;
+  }
   downloading = true;
   const c = await caches.open(MUSHAF);
   let done = 0, failed = 0, added = 0, full = false, stopped = false;
@@ -159,7 +165,7 @@ async function downloadMushaf(limit) {
       const u = pageUrl(n);
       const abs = new URL(u, self.registration.scope).href;
       /* وقف قبل الصفحة دي لو الاتصال بقى مش واي فاي */
-      if (wifiNow() === false) { stopped = true; break; }
+      if (wifiNow() !== true) { stopped = true; break; }
       try {
         const have = await c.match(abs);
         if (!have) {
