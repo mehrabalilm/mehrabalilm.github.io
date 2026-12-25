@@ -21,21 +21,43 @@
 
   var state = { pages: 0, downloading: false, usage: 0, persist: null };
 
-  /* المتصفح بيقول نوع الاتصال ولا لأ؟ (سفاري مش بيقول) */
-  function connKnown() {
+  function connApi() {
+    try { return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null; } catch (e) { return null; }
+  }
+
+  /* نوع الشبكة: 'wifi' مؤكد، 'metered' بيانات، 'unknown' المتصفح مش بيقول.
+     كروم أندرويد وفايرفوكس بيعرضوا connection.type، وكروم على الكمبيوتر لأ.
+     أي شك = unknown، وunknown معناه مفيش تنزيل تلقائي خالص. */
+  function netKind() {
     try {
-      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      return !!(c && c.type);
-    } catch (e) { return false; }
+      var c = connApi();
+      if (!c) return 'unknown';
+      if (c.saveData) return 'metered';                       /* وضع توفير البيانات */
+      var t = c.type;
+      if (t === 'wifi' || t === 'ethernet' || t === 'wimax') return 'wifi';
+      if (t === 'cellular' || t === 'bluetooth' || t === 'none') return 'metered';
+      return 'unknown';                                        /* مفيش type أو 'unknown' */
+    } catch (e) { return 'unknown'; }
+  }
+  function netLabel() {
+    var c = connApi();
+    if (c && c.saveData) return 'بيانات (توفير البيانات مفعّل)';
+    var k = netKind();
+    if (k === 'wifi') return 'واي فاي';
+    if (k === 'metered') return 'بيانات الموبايل';
+    return 'المتصفح مش بيقول نوعها';
   }
   function onOfflineRoute() { return (location.hash || '').indexOf('#/offline') === 0; }
 
   function render() {
     var app = document.getElementById('app');
     if (!app) return;
-    var auto = connKnown()
+    var kind = netKind();
+    var auto = kind === 'wifi'
       ? 'المصحف بينزل في الخلفية على الواي فاي من غير ما تعمل حاجة. على بيانات الموبايل ما بينزلش لوحده.'
-      : 'التنزيل التلقائي مش مضمون على الجهاز ده، لأن المتصفح مش بيقول نوع الاتصال. صفحات المصحف بتتخزن لوحدها أول ما تفتحها والنت شغال.';
+      : kind === 'metered'
+        ? 'انت على بيانات الموبايل (أو وضع توفير البيانات شغال)، فالمصحف مش بينزل لوحده. صفحات المصحف بتتخزن لوحدها أول ما تفتحها.'
+        : 'المتصفح مش بيقول نوع الاتصال، فمش بننزّل المصحف كامل لوحده. صفحات المصحف بتتخزن لوحدها أول ما تفتحها والنت شغال.';
     var space = state.persist === false
       ? '<br>المتصفح مش ضامن يحفظ المساحة على الجهاز ده، فممكن يمسح الصفحات لو المساحة قلت.'
       : '';
@@ -43,7 +65,8 @@
       '<div class="p-head"><h2>العمل بدون نت</h2></div>' +
       card('<b style="color:var(--gold2)">الموقع بيفتح بدون نت</b><br>' +
         'الأذكار والمواقيت والقبلة والتحفة والجزرية والورد والمصحف — كلها بتشتغل من غير اتصال بعد أول زيارة.') +
-      card('<b>بيتنزّل لوحده</b><br>' + auto + space) +
+      card('<b>بيتنزّل لوحده</b><br>' + auto + space +
+        '<br><span style="opacity:.7;font-size:13px">حالة الشبكة دلوقتي: ' + netLabel() + '</span>') +
       card('<b>اللي محتاج نت</b><br>التلاوات الصوتية وسؤال «المحراب» — دول محتاجين اتصال.') +
       '<div class="p-note">محراب العلم · يعمل بدون اتصال</div>';
     app.innerHTML = inner;
@@ -124,14 +147,7 @@
   window.malOfflinePage = render;
 
   /* ---------- تنزيل تدريجي تلقائي على الواي فاي ---------- */
-  function isWifi() {
-    try {
-      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (!c) return false;
-      if (c.saveData) return false;
-      return c.type === 'wifi';
-    } catch (e) { return false; }
-  }
+  function isWifi() { return netKind() === 'wifi'; }
   var driving = false, retryTimer = null, statusAsked = false;
 
   function startDownload() {
@@ -154,7 +170,10 @@
     if (c && !statusAsked) { statusAsked = true; c.postMessage({ type: 'OFFLINE_STATUS' }); }
     if (driving || state.pages >= TOTAL) return;
     if (startDownload()) return;
-    if (tries >= 24 || retryTimer) return;
+    if (retryTimer) return;
+    /* الكنترولر لسه مجاش (أول زيارة) أو نوع الشبكة لسه بيتحدد: نعيد شوية، وبعدين نستنى
+       تغيير الاتصال بدل ما نلفّ على الفاضي كل ٥ ثواني للأبد */
+    if (tries >= 6) return;
     retryTimer = setTimeout(function () { retryTimer = null; tryStart(tries + 1); }, 5000);
   }
 
@@ -180,6 +199,8 @@
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && conn.addEventListener) conn.addEventListener('change', reportNet);
   } catch (e) {}
+  window.addEventListener('online', reportNet);
+  window.addEventListener('offline', reportNet);
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
